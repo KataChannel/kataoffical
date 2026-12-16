@@ -87,6 +87,7 @@ export class DonhangController {
     return this.donhangService.dongbogiaPreview(params);
   }
   @Post('dongbogia')
+  @CacheInvalidate(['donhang', 'khachhang'])
   async dongbogia(@Body() params: any) {
     return this.donhangService.dongbogia(params);
   }

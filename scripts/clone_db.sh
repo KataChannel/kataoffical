@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Cấu hình Database
-SERVER="root@116.118.49.243"
+SERVER="root@180.93.3.104"
 DB_USER="AWois79wFA1bxMK"
 DB_PASS="7bhNHJcSEbWln9v"
 DB_SOURCE="rausachfinal"

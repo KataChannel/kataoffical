@@ -122,7 +122,7 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
   private _GoogleSheetService: GoogleSheetService = inject(GoogleSheetService);
   private _GraphqlService: GraphqlService = inject(GraphqlService);
   private _router: Router = inject(Router);
-  Listphieugiaohang: any = signal<any>({});
+  Listphieugiaohang = signal<any[]>([]);
   dataSource = new MatTableDataSource<any>([]);
   donhangId: any = this._DonhangService.donhangId;
   _snackBar: MatSnackBar = inject(MatSnackBar);
@@ -143,6 +143,11 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
     pageNumber: 1,
   };
   nsthuveFilterState = signal<number>(0); // 0: All, 1: Empty, 2: Has Data
+  searchKeyword: string = '';
+  activeStatusFilter: string = 'all';
+  columnFilterActive: boolean = false;
+  columnSearchQuery: Record<string, string> = {};
+  private filteredOrders: any[] = [];
 
   countHasNSThuVe = computed(() => {
     const orders = this.Listphieugiaohang();
@@ -226,34 +231,121 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
     // Kết nối MatSort với dataSource sau khi view đã init
     if (this.sort) {
       this.dataSource.sort = this.sort;
-      
-      // Configure custom sort accessor for complex fields
-      this.dataSource.sortingDataAccessor = (item: any, property: string) => {
-        switch (property) {
-          case 'khachhang':
-            return item.khachhang?.name || '';
-          case 'sanpham':
-            return item.sanpham?.length || 0;
-          case 'ngaygiao':
-          case 'createdAt':
-          case 'updatedAt':
-            return new Date(item[property]).getTime();
-          default:
-            return item[property];
-        }
-      };
+      this.configureSortingDataAccessor();
     }
+  }
+
+  private configureSortingDataAccessor(): void {
+    this.dataSource.sortingDataAccessor = (item: any, property: string) => {
+      switch (property) {
+        case 'khachhang':
+          return item.khachhang?.name || '';
+        case 'sanpham':
+          return item.sanpham?.length || 0;
+        case 'ngaygiao':
+        case 'createdAt':
+        case 'updatedAt':
+          return new Date(item[property]).getTime();
+        default:
+          return item[property];
+      }
+    };
+  }
+
+  private getColumnFilterValue(item: any, column: string): string {
+    switch (column) {
+      case 'khachhang':
+        return item.khachhang?.name || '';
+      case 'sanpham':
+        return item.sanpham?.length ? `${item.sanpham.length} sản phẩm` : '';
+      case 'ngaygiao':
+      case 'createdAt':
+      case 'updatedAt':
+        return item[column] ? moment(item[column]).format('DD/MM/YYYY HH:mm') : '';
+      case 'status':
+        return this.Trangthaidon[item[column]] || item[column] || '';
+      default:
+        return item[column] !== null && item[column] !== undefined ? item[column].toString() : '';
+    }
+  }
+
+  private updateTableView(resetPage: boolean = false): void {
+    const rawOrders = this.Listphieugiaohang();
+    const allOrders = Array.isArray(rawOrders) ? rawOrders : [];
+
+    let filtered = allOrders;
+
+    // 1. Status filter
+    if (this.activeStatusFilter === 'chuagiao') {
+      filtered = filtered.filter((item: any) => ['dadat', 'huy'].includes(item.status));
+    } else if (this.activeStatusFilter !== 'all') {
+      filtered = filtered.filter((item: any) => item.status === this.activeStatusFilter);
+    }
+
+    // 2. NS Thu Về filter
+    const nsState = this.nsthuveFilterState();
+    if (nsState === 1) {
+      filtered = filtered.filter((item: any) => !item.nsthuve || item.nsthuve.toString().trim() === '');
+    } else if (nsState === 2) {
+      filtered = filtered.filter((item: any) => item.nsthuve && item.nsthuve.toString().trim() !== '');
+    }
+
+    // 3. Column header filter
+    if (this.columnFilterActive) {
+      const selectedIds = new Set(this.ListFilter.map((v: any) => v.id));
+      filtered = filtered.filter((item: any) => selectedIds.has(item.id));
+    }
+
+    // 4. Free-text search across ALL records
+    if (this.searchKeyword && this.searchKeyword.trim() !== '') {
+      const searchText = removeVietnameseAccents(this.searchKeyword.toLowerCase().trim());
+      filtered = filtered.filter((item: any) =>
+        this.displayedColumns.some((column) => {
+          const value = this.getColumnFilterValue(item, column);
+          if (!value) return false;
+          return removeVietnameseAccents(value.toLowerCase()).includes(searchText);
+        })
+      );
+    }
+
+    this.filteredOrders = filtered;
+    const pSize = Math.max(1, Number(this.SearchParams.pageSize) || 200);
+    const pCount = Math.ceil(filtered.length / pSize) || 1;
+
+    if (resetPage) {
+      this.SearchParams.pageNumber = 1;
+    }
+    this.SearchParams.pageNumber = Math.min(Math.max(1, this.SearchParams.pageNumber || 1), pCount);
+
+    this.total.set(filtered.length);
+    this.pageSize.set(pSize);
+    this.page.set(this.SearchParams.pageNumber);
+    this.pageCount.set(pCount);
+
+    const startIndex = (this.SearchParams.pageNumber - 1) * pSize;
+    const pagedData = filtered.slice(startIndex, startIndex + pSize);
+
+    this.dataSource = new MatTableDataSource(pagedData);
+    this.dataSource.paginator = null;
+    if (this.sort) {
+      this.dataSource.sort = this.sort;
+    }
+    this.configureSortingDataAccessor();
   }
 
   async onPageChange(event: any): Promise<void> {
     console.log('Page change event:', event);
 
-    // Show loading indicator during page change
-    this.isLoading.set(true);
-
     try {
-      this.SearchParams.pageSize = event.pageSize;
-      this.SearchParams.pageNumber = event.page;
+      this.SearchParams.pageSize = Math.max(1, Number(event.pageSize) || 200);
+      this.SearchParams.pageNumber = event.page || 1;
+
+      if (Array.isArray(this.Listphieugiaohang()) && this.Listphieugiaohang().length > 0) {
+        this.updateTableView(false);
+        return;
+      }
+
+      this.isLoading.set(true);
       await this.LoadData();
     } catch (error) {
       console.error('Error changing page:', error);
@@ -275,43 +367,15 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
         // Fetch paginated data from server
         const data: any = await this.searchDonhang();
         console.log(data);
-        
-        this.Listphieugiaohang.set(data);
-        this.total.set(Number(data.length || 0));
-        this.nsthuveFilterState.set(0); // Reset filter state when loading new data
-        const pSize = this.SearchParams.pageSize || 200;
-        this.pageSize.set(pSize);
-        this.page.set(this.SearchParams.pageNumber);
-        this.pageCount.set(Math.ceil(data.length / pSize) || 1);
-        
-        // Since we fetch everything (take: 999999), we must slice for client-side display
-        // to match the pagination UI
-        const startIndex = (this.SearchParams.pageNumber - 1) * pSize;
-        const pagedData = data.slice(startIndex, startIndex + pSize);
 
-        // Set data to table
-        this.dataSource = new MatTableDataSource(pagedData);
-        // Keep sorting enabled for client-side, but disable pagination
-        this.dataSource.paginator = null;
-        if (this.sort) {
-          this.dataSource.sort = this.sort;
-        }
-        
-        // Configure custom sort accessor for complex fields
-        this.dataSource.sortingDataAccessor = (item: any, property: string) => {
-          switch (property) {
-            case 'khachhang':
-              return item.khachhang?.name || '';
-            case 'sanpham':
-              return item.sanpham?.length || 0;
-            case 'ngaygiao':
-            case 'createdAt':
-            case 'updatedAt':
-              return new Date(item[property]).getTime();
-            default:
-              return item[property];
-          }
-        };
+        const orders = Array.isArray(data) ? data : [];
+        this.Listphieugiaohang.set(orders);
+        this.activeStatusFilter = 'all';
+        this.nsthuveFilterState.set(0); // Reset filter state when loading new data
+        this.columnFilterActive = false;
+        this.ListFilter = [];
+        this.columnSearchQuery = {};
+        this.updateTableView(false);
       } catch (error) {
         console.error('Error loading data:', error);
         this._snackBar.open('Lỗi khi tải dữ liệu', '', {
@@ -322,6 +386,8 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
         });
 
         // Set empty state on error
+        this.Listphieugiaohang.set([]);
+        this.filteredOrders = [];
         this.total.set(0);
         this.pageSize.set(200);
         this.page.set(1);
@@ -345,10 +411,14 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
       where.khachhang = { loaikh: this.SearchParams.Type };
     }
 
+    this._GraphqlService.clearCache('donhang');
     const Donhangs = await this._GraphqlService.findAll('donhang', {
       aggressiveCache: true,
       enableParallelFetch: true,
-      take:999999,
+      maxConcurrency: 4,
+      batchSize: 3000,
+      take: 999999,
+      orderBy: { createdAt: 'desc' },
       where,
       select:{
         id:true,
@@ -379,53 +449,14 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
   }
   
   async applyFilter(event: Event) {
-    const filterValue = (event.target as HTMLInputElement).value;
-    if (!filterValue.trim()) {
-      // If filter is empty, show all data
-      this.dataSource.filter = '';
-      return;
-    }
-
+    const filterValue = (event.target as HTMLInputElement).value || '';
     this.isSearching.set(true);
-    
-    // Apply filter to current data source with Vietnamese accent removal and case insensitive search
-    this.dataSource.filterPredicate = (data: any, filter: string) => {
-      const searchText = removeVietnameseAccents(filter.toLowerCase().trim());
-      
-      // Search across all displayed columns with proper handling of nested objects
-      return this.displayedColumns.some(column => {
-        let value;
-        
-        // Handle special cases for nested objects
-        switch (column) {
-          case 'khachhang':
-            value = data.khachhang?.name || '';
-            break;
-          case 'sanpham':
-            value = data.sanpham?.length ? `${data.sanpham.length} sản phẩm` : '';
-            break;
-          case 'ngaygiao':
-          case 'createdAt':
-          case 'updatedAt':
-            value = data[column] ? moment(data[column]).format('DD/MM/YYYY HH:mm') : '';
-            break;
-          case 'status':
-            value = this.Trangthaidon[data[column]] || data[column] || '';
-            break;
-          default:
-            value = data[column] || '';
-        }
-        
-        if (value) {
-          const normalizedValue = removeVietnameseAccents(value.toString().toLowerCase());
-          return normalizedValue.includes(searchText);
-        }
-        return false;
-      });
-    };
-    
-    this.dataSource.filter = filterValue.trim();
-    this.isSearching.set(false);
+    try {
+      this.searchKeyword = filterValue;
+      this.updateTableView(true);
+    } finally {
+      this.isSearching.set(false);
+    }
   }
   
   private searchTimeout: any;
@@ -511,76 +542,59 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
       this.updateDisplayedColumns();
     }
   }
-  FilterHederColumn(list: any, column: any) {
-    // Use the current data source data instead of the full list for filtering
-    const dataToFilter = this.dataSource.data || [];
-    
+  FilterHederColumn(_list: any, column: any) {
+    // Use the full dataset (Listphieugiaohang) instead of the current page slice
+    const fullList = Array.isArray(this.Listphieugiaohang()) ? this.Listphieugiaohang() : [];
+    const query = (this.columnSearchQuery[column] || '').trim();
+    const dataToFilter = query
+      ? fullList.filter((v: any) => {
+          const val = this.getColumnFilterValue(v, column);
+          if (!val) return false;
+          return (
+            removeVietnameseAccents(val).toLowerCase().includes(removeVietnameseAccents(query)) ||
+            val.toLowerCase().includes(query)
+          );
+        })
+      : fullList;
+
     // Handle special columns with objects
     if (column === 'sanpham') {
       // Group by product count
-      const uniqueList = dataToFilter.filter(
+      return dataToFilter.filter(
         (obj: any, index: number, self: any) =>
           index === self.findIndex((t: any) => 
             (t[column]?.length || 0) === (obj[column]?.length || 0)
           )
       );
-      return uniqueList;
     } else if (column === 'khachhang') {
       // Group by customer name
-      const uniqueList = dataToFilter.filter(
+      return dataToFilter.filter(
         (obj: any, index: number, self: any) =>
           index === self.findIndex((t: any) => 
             (t[column]?.name || '') === (obj[column]?.name || '')
           )
       );
-      return uniqueList;
     } else {
       // Standard comparison for primitive values
-      const uniqueList = dataToFilter.filter(
+      return dataToFilter.filter(
         (obj: any, index: number, self: any) =>
           index === self.findIndex((t: any) => t[column] === obj[column])
       );
-      return uniqueList;
     }
   }
   doFilterHederColumn(event: any, column: any): void {
-    // Since we're using server-side pagination, this should filter within current page data
-    const query = event.target.value.toLowerCase();
-    const filteredData = this.dataSource.data.filter((v: any) => {
-      let value: any;
-      
-      // Handle special columns with objects
-      if (column === 'sanpham') {
-        value = `${v[column]?.length || 0} sản phẩm`;
-      } else if (column === 'khachhang') {
-        value = v[column]?.name || '';
-      } else {
-        value = v[column];
-      }
-      
-      if (value) {
-        return (
-          removeVietnameseAccents(value.toString())
-            .toLowerCase()
-            .includes(query) || value.toString().toLowerCase().includes(query)
-        );
-      }
-      return false;
-    });
-
-    // Update the displayed data temporarily for the filter menu
-    this.dataSource.filteredData = filteredData;
-    console.log(query, column, filteredData);
+    this.columnSearchQuery[column] = (event.target.value || '').toLowerCase().trim();
   }
   ListFilter: any[] = [];
   ChosenItem(item: any, column: any) {
+    const fullList = Array.isArray(this.Listphieugiaohang()) ? this.Listphieugiaohang() : [];
     let CheckItem: any[] = [];
     let CheckItem1: any[] = [];
     
     // Handle special columns with objects
     if (column === 'sanpham') {
       // Filter by product count
-      CheckItem = this.dataSource.data.filter(
+      CheckItem = fullList.filter(
         (v: any) => (v[column]?.length || 0) === (item[column]?.length || 0)
       );
       CheckItem1 = this.ListFilter.filter(
@@ -588,7 +602,7 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
       );
     } else if (column === 'khachhang') {
       // Filter by customer name
-      CheckItem = this.dataSource.data.filter(
+      CheckItem = fullList.filter(
         (v: any) => (v[column]?.name || '') === (item[column]?.name || '')
       );
       CheckItem1 = this.ListFilter.filter(
@@ -596,7 +610,7 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
       );
     } else {
       // Standard comparison for primitive values
-      CheckItem = this.dataSource.data.filter(
+      CheckItem = fullList.filter(
         (v: any) => v[column] === item[column]
       );
       CheckItem1 = this.ListFilter.filter(
@@ -620,7 +634,9 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
         );
       }
     } else {
-      this.ListFilter = [...this.ListFilter, ...CheckItem];
+      const existingIds = new Set(this.ListFilter.map((v: any) => v.id));
+      const additions = CheckItem.filter((v: any) => !existingIds.has(v.id));
+      this.ListFilter = [...this.ListFilter, ...additions];
     }
   }
   ChosenAll(list: any) {
@@ -629,20 +645,17 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
         ? true
         : false;
       if (CheckItem) {
-        this.ListFilter = this.ListFilter.filter((v) => v.id !== v.id);
+        this.ListFilter = this.ListFilter.filter((v1) => v1.id !== v.id);
       } else {
         this.ListFilter.push(v);
       }
     });
   }
   ResetFilter() {
-    // Reset to original data from signal
-    const originalData = this.Listphieugiaohang() || [];
-    console.log('ResetFilter - Original data length:', originalData.length);
-    this.ListFilter = [...originalData];
-    this.dataSource.data = [...originalData];
-    this.dataSource.filteredData = [...originalData];
-    console.log('ResetFilter - After reset, dataSource.data length:', this.dataSource.data.length);
+    this.columnFilterActive = false;
+    this.ListFilter = [];
+    this.columnSearchQuery = {};
+    this.updateTableView(true);
   }
   EmptyFiter() {
     this.ListFilter = [];
@@ -775,18 +788,8 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
    * Filter by status
    */
   filterByStatus(status: string): void {
-    const orders = this.Listphieugiaohang();
-    if (!Array.isArray(orders)) return;
-    
-    if (status === 'all') {
-      this.dataSource.data = orders;
-    } else {
-      this.dataSource.data = orders.filter((item: any) => item.status === status);
-    }
-    
-    if (this.dataSource.paginator) {
-      this.dataSource.paginator.firstPage();
-    }
+    this.activeStatusFilter = status;
+    this.updateTableView(true);
   }
 
   /**
@@ -800,27 +803,16 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
    * Filter by undelivered status (dadat, dagiao)
    */
   filterChuagiao(): void {
-    const orders = this.Listphieugiaohang();
-    console.log('Filtering undelivered orders', orders);
-    if (!Array.isArray(orders)) return;
-    
-    this.dataSource.data = orders.filter((item: any) => 
-      ['dadat', 'huy'].includes(item.status)
-    );
-    
-    if (this.dataSource.paginator) {
-      this.dataSource.paginator.firstPage();
-    }
+    this.activeStatusFilter = 'chuagiao';
+    this.updateTableView(true);
   }
 
   /**
    * Reset filter to show all orders
    */
   resetStatusFilter(): void {
-    const orders = this.Listphieugiaohang();
-    if (!Array.isArray(orders)) return;
-    
-    this.dataSource.data = orders;
+    this.activeStatusFilter = 'all';
+    this.updateTableView(true);
   }
 
   cycleNSThuVeFilter(): void {
@@ -829,33 +821,19 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
   }
 
   applyNSThuVeFilter(): void {
-    const orders = this.Listphieugiaohang();
-    if (!Array.isArray(orders)) return;
-    
-    const state = this.nsthuveFilterState();
-    let filtered = orders;
-    
-    if (state === 1) { // Empty
-      filtered = orders.filter((item: any) => !item.nsthuve || item.nsthuve.toString().trim() === '');
-    } else if (state === 2) { // Has Data
-      filtered = orders.filter((item: any) => item.nsthuve && item.nsthuve.toString().trim() !== '');
-    }
-    
-    this.dataSource.data = filtered;
-    if (this.dataSource.paginator) {
-      this.dataSource.paginator.firstPage();
-    }
+    this.updateTableView(true);
   }
 
   getNSThuVeLabel(): string {
     const state = this.nsthuveFilterState();
-    const total = this.total();
+    const orders = this.Listphieugiaohang();
+    const allTotal = Array.isArray(orders) ? orders.length : 0;
     if (state === 1) {
-      return `Trống NS Thu Về (${this.countEmptyNSThuVe()}/${total})`;
+      return `Trống NS Thu Về (${this.countEmptyNSThuVe()}/${allTotal})`;
     } else if (state === 2) {
-      return `Có NS Thu Về (${this.countHasNSThuVe()}/${total})`;
+      return `Có NS Thu Về (${this.countHasNSThuVe()}/${allTotal})`;
     }
-    return `NS Thu Về (${total}/${total})`;
+    return `NS Thu Về (${allTotal}/${allTotal})`;
   }
 
   getNSThuVeTooltip(): string {
@@ -866,12 +844,8 @@ export class ListPhieugiaohangComponent implements AfterViewInit, OnDestroy {
   }
 
   ApplyFilterColum(menu: any) {
-    // Filter based on selected items in ListFilter
-    const originalData = this.Listphieugiaohang() || [];
-    this.dataSource.data = originalData.filter((v: any) =>
-      this.ListFilter.some((v1) => v1.id === v.id)
-    );
-    console.log('ApplyFilterColum - Filtered data length:', this.dataSource.data.length, 'from', originalData.length);
+    this.columnFilterActive = true;
+    this.updateTableView(true);
     menu.closeMenu();
   }
   private updateDisplayedColumns(): void {

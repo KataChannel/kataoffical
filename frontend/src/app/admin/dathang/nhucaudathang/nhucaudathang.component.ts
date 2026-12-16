@@ -1076,28 +1076,23 @@ export class NhucaudathangComponent {
         }
 
         // Validate và transform dữ liệu
-        const validData: Array<{ masp: string; slton: number; slhuy: number }> = [];
+        const validData: Array<{ masp: string; slton: number | null; slhuy: number }> = [];
         const errors: string[] = [];
         console.log(excelData);
 
         excelData.forEach((row: any, index: number) => {
           const masp = row.masp?.toString().trim() || row.ITEMCODE?.toString().trim();
-          let slton = parseFloat(row.slton || row.QUANTITY || '0');
+          const rawSlton = row.slton ?? row.QUANTITY;
+          const parsedSlton = parseFloat(rawSlton);
+          const slton: number | null = (rawSlton === undefined || rawSlton === null || rawSlton === '' || isNaN(parsedSlton))
+            ? null
+            : Math.max(0, parsedSlton);
           let slhuy = parseFloat(row.slhuy || '0');
 
           // Validate required fields
           if (!masp) {
             errors.push(`Dòng ${index + 1}: Thiếu mã sản phẩm`);
             return;
-          }
-
-          // Xử lý slton: nếu NaN, null, undefined hoặc <= 0 thì set về 0
-          if (isNaN(slton) || slton == null || slton <= 0) {
-            slton = 0;
-            console.log(
-              `Dòng ${index + 1} - ${masp}: slton được set về 0 (giá trị gốc: ${row.slton
-              })`
-            );
           }
           
           if (isNaN(slhuy) || slhuy == null || slhuy < 0) {
@@ -1123,8 +1118,8 @@ export class NhucaudathangComponent {
           return;
         }
 
-        // Get all existing TonKho and Sanpham data
-        const [tonkhoResponse, sanphamResponse] = await Promise.all([
+        // Get all existing TonKho, Sanpham data and Chotkho rules config
+        const [tonkhoResponse, sanphamResponse, rulesConfig] = await Promise.all([
           this._GraphqlService.findAll('tonkho', {
             take: 999999,
             select: {
@@ -1173,7 +1168,10 @@ export class NhucaudathangComponent {
               dvt: true,
             },
           }),
+          this._ChotkhoService.getRulesConfig(),
         ]);
+
+        const emptySltonAction = rulesConfig?.emptySltonAction || 'RESET_ZERO';
 
         const allTonkho = tonkhoResponse.data || [];
         const allSanpham = sanphamResponse.data || [];
@@ -1199,7 +1197,6 @@ export class NhucaudathangComponent {
         const danhSachCanhBao: StockWarningItem[] = [];
 
         for (const [masp, parsedData] of validDataMap.entries()) {
-          const slton = parsedData.slton;
           const slhuy = parsedData.slhuy;
           
           const tonkho = tonkhoMap.get(masp);
@@ -1211,6 +1208,9 @@ export class NhucaudathangComponent {
           }
 
           const currentSltontt = Number(tonkho ? (tonkho.sltontt || 0) : 0);
+          const slton = parsedData.slton !== null
+            ? parsedData.slton
+            : (emptySltonAction === 'AUTO_CARRY' ? currentSltontt : 0);
 
           if (slton > currentSltontt) {
             phieuNhapDetails.push({
@@ -1333,7 +1333,11 @@ export class NhucaudathangComponent {
           danhSachXuat: phieuXuatDetails,
           danhSachExcel: validData.map(item => {
             const sp = sanphamMap.get(item.masp);
-            return { sanphamId: sp ? sp.id : '', soluong: Number(item.slton || 0) };
+            const tk = tonkhoMap.get(item.masp);
+            const resolvedSlton = item.slton !== null
+              ? item.slton
+              : (emptySltonAction === 'AUTO_CARRY' ? Number(tk?.sltontt || 0) : 0);
+            return { sanphamId: sp ? sp.id : '', soluong: Number(resolvedSlton || 0) };
           }).filter(item => item.sanphamId),
         };
 

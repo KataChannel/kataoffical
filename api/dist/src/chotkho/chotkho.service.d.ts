@@ -1,10 +1,38 @@
 import { PrismaService } from '../../prisma/prisma.service';
 import { Decimal } from '@prisma/client/runtime/library';
 import { NotificationService } from '../notification/notification.service';
+export interface ChotkhoRulesConfig {
+    autoCarry: {
+        enabled: boolean;
+        keywords: string[];
+        excludeKeywords: string[];
+        productCodes: string[];
+        excludeProductCodes?: string[];
+    };
+    consolidation: {
+        enabled: boolean;
+        groups: Array<{
+            id: string;
+            name: string;
+            targetMasp: string;
+            sourceKeywords: string[];
+            excludeKeywords: string[];
+            sourceMasps?: string[];
+            excludeProductCodes?: string[];
+            ratio?: number;
+        }>;
+    };
+    resetNegativeStock: boolean;
+    defaultMissingAction: 'RESET_ZERO' | 'AUTO_CARRY';
+    emptySltonAction: 'RESET_ZERO' | 'AUTO_CARRY';
+}
 export declare class ChotkhoService {
     private prisma;
     private notificationService;
     constructor(prisma: PrismaService, notificationService: NotificationService);
+    getDefaultRulesConfig(): ChotkhoRulesConfig;
+    getRulesConfig(): Promise<ChotkhoRulesConfig>;
+    updateRulesConfig(config: ChotkhoRulesConfig): Promise<ChotkhoRulesConfig>;
     calculateStockFromLogs(sanphamId: string, khoId: string, endTime?: Date, tx?: any): Promise<{
         initialQty: number;
         lastClosingDate: Date;
@@ -99,6 +127,10 @@ export declare class ChotkhoService {
         khoId: string;
         userId?: string;
         confirmOrderIds?: string[];
+        missingProductOverrides?: Array<{
+            sanphamId: string;
+            action: 'RESET_ZERO' | 'AUTO_CARRY';
+        }>;
         details: Array<{
             sanphamId: string;
             sltonhethong: number;

@@ -298,4 +298,6 @@ export declare class ChotkhoResolver {
             totalPages: number;
         };
     }>;
+    getRulesConfig(): Promise<import("./chotkho.service").ChotkhoRulesConfig>;
+    updateRulesConfig(config: any): Promise<import("./chotkho.service").ChotkhoRulesConfig>;
 }

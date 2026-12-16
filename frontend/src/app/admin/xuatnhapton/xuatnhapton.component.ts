@@ -383,7 +383,7 @@ export class XuatnhaptonComponent implements OnDestroy {
         const dsMaspFromExcel = validData.map(item => item.masp);
 
         // 🚀 OPTIMIZED: Parallel queries for performance
-        const [tonkhoBasicResponse, tonkhoDetailResponse, sanphamResponse] = await Promise.all([
+        const [tonkhoBasicResponse, tonkhoDetailResponse, sanphamResponse, rulesConfig] = await Promise.all([
           this._GraphqlService.findAll('tonkho', {
             take: 99999,
             select: {
@@ -417,7 +417,10 @@ export class XuatnhaptonComponent implements OnDestroy {
             take: 10000,
             select: { id: true, masp: true, title: true, dvt: true },
           }),
+          this._ChotkhoService.getRulesConfig(),
         ]);
+
+        const emptySltonAction = rulesConfig?.emptySltonAction || 'RESET_ZERO';
 
         const allTonkhoBasic = tonkhoBasicResponse.data || [];
         const allTonkhoDetails = tonkhoDetailResponse.data || [];
@@ -455,7 +458,9 @@ export class XuatnhaptonComponent implements OnDestroy {
 
           const currentSlton = Number(tonkho ? (tonkho.slton || 0) : 0);
           const currentSltontt = Number(tonkho ? (tonkho.sltontt || 0) : 0);
-          let slton = parsedData.slton ?? currentSlton;
+          let slton = parsedData.slton !== null
+            ? parsedData.slton
+            : (emptySltonAction === 'AUTO_CARRY' ? currentSlton : 0);
           const slhuy = parsedData.slhuy;
 
           if (slton > currentSlton) {
@@ -536,7 +541,11 @@ export class XuatnhaptonComponent implements OnDestroy {
           danhSachLoi: danhSachMaspLoi,
           danhSachExcel: validData.map(item => {
             const sp = sanphamMap.get(item.masp);
-            return { sanphamId: sp ? sp.id : '', soluong: Number(item.slton || 0) };
+            const tk = tonkhoMap.get(item.masp);
+            const resolvedSlton = item.slton !== null
+              ? item.slton
+              : (emptySltonAction === 'AUTO_CARRY' ? Number(tk?.slton || 0) : 0);
+            return { sanphamId: sp ? sp.id : '', soluong: Number(resolvedSlton || 0) };
           }).filter(item => item.sanphamId),
         };
 

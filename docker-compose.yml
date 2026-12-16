@@ -16,10 +16,10 @@ services:
     shm_size: '256mb' # 🚀 Nâng shm_size để thực hiện VACUUM ANALYZE cho bảng lớn
     environment:
       POSTGRES_USER: AWois79wFA1bxMK
-      POSTGRES_PASSWORD: 7bhNHJcSEbWln9v
+      POSTGRES_PASSWORD: K7x9mR2vT8qP4wN7xL1jB5dF3hY6cW0a
       POSTGRES_DB: rausachfinal
     ports:
-      - "55432:5432"
+      - "127.0.0.1:55432:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
     command: >
@@ -40,9 +40,9 @@ services:
     restart: always
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@rausachtrangia.com
-      PGADMIN_DEFAULT_PASSWORD: 7bhNHJcSEbWln9v
+      PGADMIN_DEFAULT_PASSWORD: K7x9mR2vT8qP4wN7xL1jB5dF3hY6cW0a
     ports:
-      - "55050:80"
+      - "127.0.0.1:55050:80"
     depends_on:
       - postgres
     deploy:
@@ -57,7 +57,7 @@ services:
     container_name: rausach-redis
     restart: always
     ports:
-      - "56379:6379"
+      - "127.0.0.1:56379:6379"
     volumes:
       - redis_data:/data
     command: [ "redis-server", "--appendonly", "yes" ]
@@ -76,7 +76,7 @@ services:
       - "53331:3331"
     environment:
       # 🌐 Chuyển sang kết nối nội bộ (postgres:5432) thay vì IP Public
-      - DATABASE_URL=postgresql://AWois79wFA1bxMK:7bhNHJcSEbWln9v@postgres:5432/rausachfinal?schema=public&connection_limit=25&pool_timeout=60&connect_timeout=20
+      - DATABASE_URL=postgresql://AWois79wFA1bxMK:K7x9mR2vT8qP4wN7xL1jB5dF3hY6cW0a@postgres:5432/rausachfinal?schema=public&connection_limit=25&pool_timeout=60&connect_timeout=20
       - GOOGLE_CLIENT_ID=897974685698-efprsqffgop935h5d5l2lidle1go9i17.apps.googleusercontent.com
       - GOOGLE_CLIENT_SECRET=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
       - FACEBOOK_CLIENT_ID=your-facebook-client-id

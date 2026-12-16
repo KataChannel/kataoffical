@@ -174,7 +174,7 @@ export class CreateKhachhangInput {
   @Field({ nullable: true })
   ghichu?: string;
 
-  @Field({ defaultValue: false })
+  @Field({ defaultValue: true })
   hiengia: boolean;
 
   @Field({ defaultValue: false })
@@ -183,7 +183,7 @@ export class CreateKhachhangInput {
   @Field({ defaultValue: false })
   istitle2: boolean;
 
-  @Field({ defaultValue: false })
+  @Field({ defaultValue: true })
   isPhieugiao2: boolean;
 
   @Field({ defaultValue: true })

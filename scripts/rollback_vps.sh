@@ -3,7 +3,7 @@
 # 🔄 Script Rollback Nhanh VPS: Quay lại Image :stable gần nhất
 # =============================================================
 
-SERVER_IP="116.118.49.243"
+SERVER_IP="180.93.3.104"
 SERVER_USER="root"
 PROJECT_DIR="rausachfinal"
 

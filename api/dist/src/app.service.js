@@ -225,10 +225,10 @@ let AppService = class AppService {
                 code: 'TNHH',
                 companyName: 'CÔNG TY TNHH NÔNG SẢN THỰC PHẨM TRẦN GIA',
                 subName: 'Hợp Tác Xã Nông Nghiệp Công Nghệ Cao Trần Gia Farm',
-                addressHtx: 'Ấp Lộc Tiến, Xã Mỹ Lộc, Huyện Cần Giuộc, Tỉnh Long An',
-                addressOffice: 'Tầng 3, An Phú Plaza, 117-119 Lý Chính Thắng, P. Võ Thị Sáu, Q. 3, TPHCM',
-                addressKho1: '22 - 30 Kha Vạn Cân, P. Hiệp Bình Chánh, TP. Thủ Đức, TPHCM',
-                addressKho2: '61 Lạc Long Quân, TT. Liên Nghĩa, Huyện Đức Trọng, Tỉnh Lâm Đồng',
+                addressHtx: 'Ấp Lộc Trung, Xã Mỹ Lộc, Tỉnh Tây Ninh',
+                addressOffice: '30 Kha Vạn Cân, Phường Hiệp Bình, TP.HCM',
+                addressKho1: '30 Kha Vạn Cân, Phường Hiệp Bình, TP.HCM',
+                addressKho2: '59 Lạc Long Quân, Xã Đức Trọng, Tỉnh Lâm Đồng',
                 hotline: '0868614214 – 0902458081',
                 website: 'http://rausachtrangia.com',
                 logoUrl: '/images/logo-dark.svg',
@@ -236,16 +236,16 @@ let AppService = class AppService {
             },
             company2: {
                 code: 'COPHAN',
-                companyName: 'CÔNG TY CỔ PHẦN NÔNG SẢN THỰC PHẨM TRẦN GIA',
-                subName: '',
-                addressHtx: '',
-                addressOffice: 'Tầng 3, An Phú Plaza, 117-119 Lý Chính Thắng, P. Võ Thị Sáu, Q. 3, TPHCM',
-                addressKho1: '22 - 30 Kha Vạn Cân, P. Hiệp Bình Chánh, TP. Thủ Đức, TPHCM',
-                addressKho2: '61 Lạc Long Quân, TT. Liên Nghĩa, Huyện Đức Trọng, Tỉnh Lâm Đồng',
+                companyName: 'CÔNG TY CỔ PHẦN NÔNG NGHIỆP THỰC PHẨM TRẦN GIA',
+                subName: 'Hợp Tác Xã Nông Nghiệp Công Nghệ Cao Trần Gia Farm',
+                addressHtx: 'Ấp Lộc Trung, Xã Mỹ Lộc, Tỉnh Tây Ninh',
+                addressOffice: '30 Kha Vạn Cân, Phường Hiệp Bình, TP.HCM',
+                addressKho1: '30 Kha Vạn Cân, Phường Hiệp Bình, TP.HCM',
+                addressKho2: '59 Lạc Long Quân, Xã Đức Trọng, Tỉnh Lâm Đồng',
                 hotline: '0868614214 – 0902458081',
                 website: 'http://rausachtrangia.com',
                 logoUrl: '/images/logo-dark.svg',
-                qrUrl: '/images/qrcodedonhang.svg'
+                qrUrl: '/images/qr-congty2.jpg'
             }
         };
     }

@@ -297,14 +297,22 @@ async function start() {
 
   if (isSse) {
     const app = express();
-    const PORT = 3002;
+    const PORT = Number(process.env.MCP_PORT || 3002);
     const API_KEY = "RS_SECRET_DEVELOPER_KEY_2026";
+    const HEARTBEAT_INTERVAL_MS = 25_000;
 
     // CRITICAL: Parse JSON body for POST /messages (MCP JSON-RPC protocol)
-    app.use(express.json());
+    app.use(express.json({ limit: "4mb" }));
 
-    // Store active sessions: Map of sessionId -> { serverInstance, transportInstance }
-    const sessions = new Map<string, { server: Server; transport: SSEServerTransport }>();
+    // Store active sessions: Map of sessionId -> { server, transport, heartbeat }
+    const sessions = new Map<
+      string,
+      {
+        server: Server;
+        transport: SSEServerTransport;
+        heartbeat: ReturnType<typeof setInterval>;
+      }
+    >();
 
     app.get("/sse", async (req: any, res: any) => {
       // Validate API Key strictly inside GET /sse route
@@ -314,30 +322,59 @@ async function start() {
         return;
       }
 
+      // Prevent idle timeout on long-lived SSE connections
+      req.setTimeout?.(0);
+      res.setTimeout?.(0);
+
       const transport = new SSEServerTransport("/messages", res);
       const sessionId = transport.sessionId;
-      
+
       // Create a fresh Server instance dedicated to this connection
       const serverInstance = createMcpServer();
-      sessions.set(sessionId, { server: serverInstance, transport });
 
-      console.error(`📡 SSE: Client connected (sessionId: ${sessionId})`);
+      let cleanedUp = false;
+      const cleanup = () => {
+        if (cleanedUp) return;
+        cleanedUp = true;
 
-      // Clean up resources on close
-      res.on("close", async () => {
-        console.error(`📡 SSE: Client disconnected (sessionId: ${sessionId})`);
         const session = sessions.get(sessionId);
         if (session) {
-          try {
-            await session.server.close();
-          } catch (e) {
-            // Ignore error if already closed
-          }
+          clearInterval(session.heartbeat);
           sessions.delete(sessionId);
+          console.error(`📡 SSE: Client disconnected (sessionId: ${sessionId}, active: ${sessions.size})`);
+          session.server.close().catch(() => {
+            // Ignore error if already closed
+          });
         }
-      });
+      };
 
-      await serverInstance.connect(transport);
+      // Send SSE comment heartbeat to keep proxies alive and detect half-open/dead sockets in Bun
+      const heartbeat = setInterval(() => {
+        if (res.writableEnded || res.destroyed) {
+          cleanup();
+          return;
+        }
+        try {
+          res.write(": ping\n\n");
+        } catch {
+          cleanup();
+        }
+      }, HEARTBEAT_INTERVAL_MS);
+
+      sessions.set(sessionId, { server: serverInstance, transport, heartbeat });
+      console.error(`📡 SSE: Client connected (sessionId: ${sessionId}, active: ${sessions.size})`);
+
+      // Listen on both req and res close/error so Bun + Express always cleans up disconnected sessions
+      req.on("close", cleanup);
+      res.on("close", cleanup);
+      res.on("error", cleanup);
+
+      try {
+        await serverInstance.connect(transport);
+      } catch (err) {
+        console.error(`📡 SSE: Failed to connect session ${sessionId}:`, err);
+        cleanup();
+      }
     });
 
     app.post("/messages", async (req: any, res: any) => {
@@ -358,8 +395,15 @@ async function start() {
         return;
       }
 
-      // Pass req.body (parsed JSON-RPC message) instead of full Express req object to prevent Zod validation crash
-      await session.transport.handleMessage(req.body, res);
+      try {
+        // Use handlePostMessage so Express sends HTTP 202 Accepted instead of hanging forever
+        await session.transport.handlePostMessage(req, res, req.body);
+      } catch (err: any) {
+        console.error(`📡 POST /messages error (sessionId: ${sessionId}):`, err?.message || err);
+        if (!res.headersSent) {
+          res.status(500).json({ error: err?.message || "Internal MCP message handling error" });
+        }
+      }
     });
 
     // Health check endpoint

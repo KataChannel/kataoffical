@@ -255,9 +255,10 @@ async function start() {
     const isSse = process.argv.includes("--sse");
     if (isSse) {
         const app = (0, express_1.default)();
-        const PORT = 3002;
+        const PORT = Number(process.env.MCP_PORT || 3002);
         const API_KEY = "RS_SECRET_DEVELOPER_KEY_2026";
-        app.use(express_1.default.json());
+        const HEARTBEAT_INTERVAL_MS = 25_000;
+        app.use(express_1.default.json({ limit: "4mb" }));
         const sessions = new Map();
         app.get("/sse", async (req, res) => {
             const apiKey = req.headers["x-api-key"] || req.query.apiKey;
@@ -265,24 +266,49 @@ async function start() {
                 res.status(401).send("Unauthorized: Invalid API Key");
                 return;
             }
+            req.setTimeout?.(0);
+            res.setTimeout?.(0);
             const transport = new sse_js_1.SSEServerTransport("/messages", res);
             const sessionId = transport.sessionId;
             const serverInstance = createMcpServer();
-            sessions.set(sessionId, { server: serverInstance, transport });
-            console.error(`📡 SSE: Client connected (sessionId: ${sessionId})`);
-            res.on("close", async () => {
-                console.error(`📡 SSE: Client disconnected (sessionId: ${sessionId})`);
+            let cleanedUp = false;
+            const cleanup = () => {
+                if (cleanedUp)
+                    return;
+                cleanedUp = true;
                 const session = sessions.get(sessionId);
                 if (session) {
-                    try {
-                        await session.server.close();
-                    }
-                    catch (e) {
-                    }
+                    clearInterval(session.heartbeat);
                     sessions.delete(sessionId);
+                    console.error(`📡 SSE: Client disconnected (sessionId: ${sessionId}, active: ${sessions.size})`);
+                    session.server.close().catch(() => {
+                    });
                 }
-            });
-            await serverInstance.connect(transport);
+            };
+            const heartbeat = setInterval(() => {
+                if (res.writableEnded || res.destroyed) {
+                    cleanup();
+                    return;
+                }
+                try {
+                    res.write(": ping\n\n");
+                }
+                catch {
+                    cleanup();
+                }
+            }, HEARTBEAT_INTERVAL_MS);
+            sessions.set(sessionId, { server: serverInstance, transport, heartbeat });
+            console.error(`📡 SSE: Client connected (sessionId: ${sessionId}, active: ${sessions.size})`);
+            req.on("close", cleanup);
+            res.on("close", cleanup);
+            res.on("error", cleanup);
+            try {
+                await serverInstance.connect(transport);
+            }
+            catch (err) {
+                console.error(`📡 SSE: Failed to connect session ${sessionId}:`, err);
+                cleanup();
+            }
         });
         app.post("/messages", async (req, res) => {
             const sessionId = req.query.sessionId;
@@ -300,7 +326,15 @@ async function start() {
                 });
                 return;
             }
-            await session.transport.handleMessage(req.body, res);
+            try {
+                await session.transport.handlePostMessage(req, res, req.body);
+            }
+            catch (err) {
+                console.error(`📡 POST /messages error (sessionId: ${sessionId}):`, err?.message || err);
+                if (!res.headersSent) {
+                    res.status(500).json({ error: err?.message || "Internal MCP message handling error" });
+                }
+            }
         });
         app.get("/health", (_req, res) => {
             res.json({

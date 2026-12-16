@@ -169,7 +169,7 @@ async function performBaselineChot10June() {
           sltonhethong = 0;
           sltonthucte = 0;
           slhuy = 0;
-          note = 'Tự động reset kho âm về 0 (Rules.md)';
+          note = 'Tự động reset kho âm về 0';
         } else if (isAutoCarryGeneral) {
           sltonthucte = sltonhethong;
           slhuy = 0;
@@ -184,12 +184,12 @@ async function performBaselineChot10June() {
           } else {
             sltonthucte = 0;
             slhuy = 0;
-            note = 'Thơm khác reset về 0 (không có trong Excel - Rules.md)';
+            note = 'Thơm khác reset về 0 (không có trong Excel)';
           }
         } else {
           sltonthucte = 0;
           slhuy = 0;
-          note = 'Reset về 0 (không có trong Excel - Rules.md)';
+          note = 'Reset về 0 (không có trong Excel)';
         }
       }
 
@@ -233,7 +233,7 @@ async function performBaselineChot10June() {
             p.slton = 0;
             p.sltonhethong = 0;
             p.slhuy = 0;
-            p.note = `Quy đổi tồn kho về Thơm trái xanh [${TARGET_THOM_XANH_MASP}] (Rules.md)`;
+            p.note = `Quy đổi tồn kho về Thơm trái xanh [${TARGET_THOM_XANH_MASP}]`;
           }
         }
       }

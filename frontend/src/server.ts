@@ -6,6 +6,8 @@ import {
 } from '@angular/ssr/node';
 import { ɵsetAngularAppEngineManifest, ɵsetAngularAppManifest } from '@angular/ssr';
 import express from 'express';
+import http from 'node:http';
+import https from 'node:https';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -45,6 +47,65 @@ const initPromise = (async () => {
  * });
  * ```
  */
+
+/**
+ * Optional internal Docker reverse proxy (enabled only when INTERNAL_API_URL / INTERNAL_MINIO_URL is set).
+ * Keeps old deployments completely unchanged when these env vars are not provided.
+ */
+function createInternalProxy(targetBaseUrl: string) {
+  const target = new URL(targetBaseUrl);
+  const client = target.protocol === 'https:' ? https : http;
+  const basePath = target.pathname.replace(/\/$/, '');
+
+  return (req: express.Request, res: express.Response) => {
+    const upstreamPath = `${basePath}${req.url.startsWith('/') ? req.url : `/${req.url}`}`;
+    const headers: http.OutgoingHttpHeaders = {
+      ...req.headers,
+      host: target.host,
+      'x-forwarded-host': req.headers['x-forwarded-host'] || req.headers.host || '',
+      'x-forwarded-proto': req.headers['x-forwarded-proto'] || req.protocol || 'http',
+    };
+
+    const proxyReq = client.request(
+      {
+        hostname: target.hostname,
+        port: target.port || (target.protocol === 'https:' ? 443 : 80),
+        path: upstreamPath,
+        method: req.method,
+        headers,
+      },
+      (proxyRes) => {
+        res.writeHead(proxyRes.statusCode || 502, proxyRes.headers);
+        proxyRes.pipe(res);
+      },
+    );
+
+    proxyReq.on('error', (err) => {
+      console.error(`[Internal Proxy Error -> ${targetBaseUrl}${upstreamPath}]:`, err.message);
+      if (!res.headersSent) {
+        res.status(502).json({ message: 'Bad Gateway: Internal upstream unavailable' });
+      }
+    });
+
+    req.on('aborted', () => {
+      proxyReq.destroy();
+    });
+
+    req.pipe(proxyReq);
+  };
+}
+
+const internalApiUrl = process.env['INTERNAL_API_URL'];
+if (internalApiUrl) {
+  console.log(`🔁 Internal API proxy enabled: /api-proxy -> ${internalApiUrl}`);
+  app.use('/api-proxy', createInternalProxy(internalApiUrl));
+}
+
+const internalMinioUrl = process.env['INTERNAL_MINIO_URL'];
+if (internalMinioUrl) {
+  console.log(`🔁 Internal MinIO proxy enabled: /media-proxy -> ${internalMinioUrl}`);
+  app.use('/media-proxy', createInternalProxy(internalMinioUrl));
+}
 
 /**
  * Serve static files from /browser

@@ -127,12 +127,15 @@ export class DetailDathangComponent {
   // Computed signals for filtering
   filterNhacungcap = computed(() => {
     const allNcc = this._NhacungcapService.ListNhacungcap() || [];
-    const query = this.nhacungcapSearchQuery().trim().toLowerCase();
+    const query = this.nhacungcapSearchQuery().trim();
     if (!query) return allNcc;
     const cleanQuery = removeVietnameseAccents(query);
-    return allNcc.filter((v: any) => 
-      removeVietnameseAccents(v.name).toLowerCase().includes(cleanQuery)
-    );
+    return allNcc.filter((v: any) => {
+      const name = removeVietnameseAccents(v?.name || '');
+      const mancc = removeVietnameseAccents(v?.mancc || '');
+      const sdt = removeVietnameseAccents(v?.sdt || '');
+      return name.includes(cleanQuery) || mancc.includes(cleanQuery) || sdt.includes(cleanQuery);
+    });
   });
 
   filterKho = computed(() => {
@@ -147,7 +150,7 @@ export class DetailDathangComponent {
   filterSanpham = computed(() => {
     const allSp = this._SanphamService.ListSanpham() || [];
     const currentSp = this.DetailDathang()?.sanpham || [];
-    const currentSpIds = new Set(currentSp.map((item: any) => item.id));
+    const currentSpIds = new Set(currentSp.map((item: any) => item.id || item.idSP));
     
     const availableSp = allSp.filter((v: any) => !currentSpIds.has(v.id));
     const query = this.sanphamSearchQuery().trim().toLowerCase();
@@ -155,8 +158,10 @@ export class DetailDathangComponent {
     
     const cleanQuery = removeVietnameseAccents(query);
     return availableSp.filter((v: any) => {
-      const cleanTitle = removeVietnameseAccents(v.title.toLowerCase());
-      return cleanTitle.includes(cleanQuery) || v.masp?.toLowerCase().includes(cleanQuery);
+      const cleanTitle = removeVietnameseAccents(v.title || '');
+      const cleanTitle2 = removeVietnameseAccents(v.title2 || '');
+      const cleanMasp = removeVietnameseAccents(v.masp || '');
+      return cleanTitle.includes(cleanQuery) || cleanTitle2.includes(cleanQuery) || cleanMasp.includes(cleanQuery);
     });
   });
 
@@ -188,6 +193,7 @@ export class DetailDathangComponent {
   }
 
   async ngOnInit() {
+    this.setupTableFilterPredicate();
     const promises: Promise<any>[] = [];
 
     if (!this._NhacungcapService.ListNhacungcap()?.length) {
@@ -196,8 +202,8 @@ export class DetailDathangComponent {
     if (!this._KhoService.ListKho()?.length) {
       promises.push(this._KhoService.getAllKho());
     }
-    if (!this._SanphamService.ListSanpham()?.length) {
-      promises.push(this._SanphamService.getAllSanpham({ pageSize: 99999 }));
+    if (!this._SanphamService.ListSanpham()?.length || this._SanphamService.ListSanpham().length < 200) {
+      promises.push(this._SanphamService.getAllSanpham({ page: 1, pageSize: 99999 }));
     }
 
     if (promises.length > 0) {
@@ -267,8 +273,11 @@ export class DetailDathangComponent {
   }
   private async createDathang() {
     try {
+      // Sắp xếp sản phẩm theo order khi lưu đơn
+      const sortedSanpham = [...this.dataSource.data].sort((a: any, b: any) => (a.order || 0) - (b.order || 0));
+      this.dataSource.data = sortedSanpham;
       this.DetailDathang.update((v: any) => {
-        v.sanpham = this.dataSource.data;
+        v.sanpham = sortedSanpham;
         v.ngaynhan = v.ngaynhan ? moment(v.ngaynhan).format('YYYY-MM-DD') : null;
         v.ngaynhanEnd = null;
         return v;
@@ -374,8 +383,11 @@ export class DetailDathangComponent {
   }
 
   private prepareDathangData(status?: string) {
+    // Sắp xếp sản phẩm theo order khi lưu đơn
+    const sortedSanpham = [...this.dataSource.data].sort((a: any, b: any) => (a.order || 0) - (b.order || 0));
+    this.dataSource.data = sortedSanpham;
     this.DetailDathang.update((v: any) => {
-      v.sanpham = this.dataSource.data.map((item: any) => {
+      v.sanpham = sortedSanpham.map((item: any) => {
         const { TonKho, ...rest } = item;
         return rest;
       });
@@ -539,7 +551,7 @@ export class DetailDathangComponent {
     type: 'number' | 'string'
   ) {
     // Convert order to index for shared service
-    const index = this.dataSource.data.findIndex((item: any) => item.order === order);
+    const index = this.dataSource.data.findIndex((item: any) => (element?.id && item.id === element.id) || item.order === order);
     
     this._SharedInputService.updateValue(
       event,
@@ -562,7 +574,7 @@ export class DetailDathangComponent {
     type: 'number' | 'string'
   ) {
     // Convert order to index for shared service
-    const index = this.dataSource.data.findIndex((item: any) => item.order === order);
+    const index = this.dataSource.data.findIndex((item: any) => (element?.id && item.id === element.id) || item.order === order);
     
     this._SharedInputService.updateBlurValue(
       event,
@@ -687,9 +699,19 @@ export class DetailDathangComponent {
     // })
     this.dataSource.data = this.DetailDathang().sanpham;
   }
+  setupTableFilterPredicate(): void {
+    this.dataSource.filterPredicate = (data: any, filter: string) => {
+      const cleanFilter = removeVietnameseAccents(filter);
+      if (!cleanFilter) return true;
+      const dataStr = removeVietnameseAccents(
+        `${data.title || ''} ${data.title2 || ''} ${data.masp || ''} ${data.dvt || ''} ${data.ghichu || ''}`
+      );
+      return dataStr.includes(cleanFilter);
+    };
+  }
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
+    this.dataSource.filter = filterValue.trim();
   }
   EmptyCart() {
     this.DetailDathang.update((v: any) => {
@@ -797,12 +819,12 @@ export class DetailDathangComponent {
       }
     });
     
-    this.dataSource.data = this.ListFilter;
+    this.dataSource.data = [...this.ListFilter];
     this.DetailDathang.update((v: any) => {
-      v.sanpham = this.ListFilter;
+      v.sanpham = [...this.ListFilter];
       return v;
     });
-    this.dataSource.data.sort((a, b) => a.order - b.order);
+    // Không sort trong quá trình thêm món; khi lưu đơn mới sort
     if (menu) {
       menu.closeMenu();
     } else if (this.spMenuTrigger) {

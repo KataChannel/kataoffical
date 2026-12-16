@@ -978,12 +978,18 @@ export class ListDathangComponent {
 
   // Find supplier by typing
   DoFindNhacungcap(event: any, index: number) {
-    const searchTerm = event.target.value.toLowerCase();
-    // Filter suppliers based on search term
-    this.suppliers = this.suppliers.filter(
+    const rawSearch = event.target.value || '';
+    const searchTerm = removeVietnameseAccents(rawSearch);
+    const allSuppliers = this._NhacungcapService.ListNhacungcap() || [];
+    if (!searchTerm) {
+      this.suppliers = allSuppliers;
+      return;
+    }
+    // Filter suppliers based on search term without accents
+    this.suppliers = allSuppliers.filter(
       (supplier) =>
-        supplier.name?.toLowerCase().includes(searchTerm) ||
-        supplier.manhacungcap?.toLowerCase().includes(searchTerm)
+        removeVietnameseAccents(supplier.name || '').includes(searchTerm) ||
+        removeVietnameseAccents(supplier.manhacungcap || supplier.mancc || '').includes(searchTerm)
     );
   }
 

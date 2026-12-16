@@ -237,6 +237,9 @@ type Query {
     filters: JSON
   ): JSON!
 
+  """Get closing rules configuration"""
+  chotkhoRulesConfig: JSON!
+
   """
   Enhanced dynamic findMany with intelligent field selection and DataLoader optimization
   """
@@ -418,6 +421,9 @@ type Mutation {
     """Chotkho ID"""
     id: String!
   ): JSON!
+
+  """Update closing rules configuration"""
+  chotkhoUpdateRulesConfig(config: JSON!): JSON!
   createRecord(modelName: String!, data: JSON!): JSON!
   updateRecord(modelName: String!, where: JSON!, data: JSON!, include: JSON, select: JSON): JSON!
   deleteRecord(modelName: String!, where: JSON!): JSON!

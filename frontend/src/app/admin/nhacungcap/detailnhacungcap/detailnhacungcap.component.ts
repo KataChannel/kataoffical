@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, inject, signal, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, effect, inject, signal, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -41,6 +41,7 @@ import { removeVietnameseAccents } from '../../../shared/utils/texttransfer.util
     _route:ActivatedRoute = inject(ActivatedRoute)
     _router:Router = inject(Router)
     _snackBar:MatSnackBar = inject(MatSnackBar)
+    cdr: ChangeDetectorRef = inject(ChangeDetectorRef)
     constructor(){
       this._route.paramMap.subscribe((params) => {
         const id = params.get('id');
@@ -57,6 +58,8 @@ import { removeVietnameseAccents } from '../../../shared/utils/texttransfer.util
         if(id === 'new'){
           this.DetailNhacungcap.set(
             {Sanpham: [], isActive: true });
+          this.ChosenListSanpham = [];
+          this.cdr.markForCheck();
           this._ListnhacungcapComponent.drawer.open();
           this.isEdit.update(value => !value);
           this._router.navigate(['/admin/nhacungcap', "new"]);
@@ -64,6 +67,7 @@ import { removeVietnameseAccents } from '../../../shared/utils/texttransfer.util
         else{
             await this._NhacungcapService.getNhacungcapBy({id: id,isOne: true});
             this.ChosenListSanpham = this.DetailNhacungcap()?.Sanpham||[];
+            this.cdr.markForCheck();
             this._ListnhacungcapComponent.drawer.open();
             console.log(id);
             
@@ -162,6 +166,7 @@ import { removeVietnameseAccents } from '../../../shared/utils/texttransfer.util
       const query = event.target.value.toLowerCase();
       await this._SanphamService.getSanphamBy({subtitle: query,title: query,pageSize: 1000});
       this.FilterSanpham = this._SanphamService.ListSanpham();
+      this.cdr.markForCheck();
      }
         ChosenAll() {
           this.FilterSanpham.forEach((item: any) => {
@@ -172,13 +177,16 @@ import { removeVietnameseAccents } from '../../../shared/utils/texttransfer.util
             this.ChosenListSanpham = [...this.ChosenListSanpham, item];
           }
           });
+          this.cdr.markForCheck();
         }
         EmptyFiter() {
          this.ChosenListSanpham = [];
+         this.cdr.markForCheck();
         }
         async ResetFilter(){
          await this._SanphamService.getSanphamBy({subtitle: '',title: '',pageSize: 1000});
          this.ChosenListSanpham = this._SanphamService.ListSanpham();
+         this.cdr.markForCheck();
         }
         ChosenItem(item: any) {
           const isItemInFilterList = this.ChosenListSanpham.some((v: any) => v.id === item.id);
@@ -190,6 +198,7 @@ import { removeVietnameseAccents } from '../../../shared/utils/texttransfer.util
             this.ChosenListSanpham = [...this.ChosenListSanpham, itemToAdd];
           }
           }
+          this.cdr.markForCheck();
         }
         CheckItem(item: any) {
          return this.ChosenListSanpham.some((v: any) => v.id === item.id);
@@ -199,6 +208,7 @@ import { removeVietnameseAccents } from '../../../shared/utils/texttransfer.util
               v.Sanpham = this.ChosenListSanpham
               return v;
             })
+            this.cdr.markForCheck();
             menu.closeMenu();
         }
   }

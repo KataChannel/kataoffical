@@ -28,6 +28,7 @@ import { UserService } from '../../user/user.service';
 import { KhoService } from '../../kho/kho.service';
 import { ReconciliationDialogComponent } from '../reconciliation-dialog/reconciliation-dialog.component';
 import { ProductTimelineDialogComponent } from '../product-timeline-dialog/product-timeline-dialog.component';
+import { ChotkhoRulesDialogComponent } from '../chotkho-rules-dialog/chotkho-rules-dialog.component';
   @Component({
     selector: 'app-detailchotkho',
     imports: [
@@ -1258,6 +1259,8 @@ import { ProductTimelineDialogComponent } from '../product-timeline-dialog/produ
 
         const processedData: any[] = [];
         const notFoundProducts: string[] = [];
+        const rulesConfig = await this._ChotkhoService.getRulesConfig();
+        const emptySltonAction = rulesConfig?.emptySltonAction || 'RESET_ZERO';
 
         // Process data rows (skip header)
         for (let i = 1; i < rawData.length; i++) {
@@ -1284,10 +1287,10 @@ import { ProductTimelineDialogComponent } from '../product-timeline-dialog/produ
           // Use server data for sltonhethong (system stock)
           const sltonhethong = serverProduct.sltonhethong || 0;
 
-          // Determine sltonthucte: if valid in Excel use it, otherwise use system stock (min 0)
+          // Determine sltonthucte: if valid in Excel use it, otherwise follow emptySltonAction rule
           const sltonthucte = this.isValidNumber(rawSlton) 
             ? this.parseNumber(rawSlton) 
-            : Math.max(0, sltonhethong);
+            : (emptySltonAction === 'AUTO_CARRY' ? Math.max(0, sltonhethong) : 0);
 
           const slhuy = this.isValidNumber(rawSlhuy) 
             ? this.parseNumber(rawSlhuy) 
@@ -1373,6 +1376,11 @@ import { ProductTimelineDialogComponent } from '../product-timeline-dialog/produ
       if (isNaN(parsed)) return 0;
       
       return Math.max(0, Math.floor(parsed));
+    }
+
+    cleanGhichu(text: string | null | undefined): string {
+      if (!text) return '';
+      return text.replace(/\s*-\s*Rules\.md/gi, '').replace(/\s*\(\s*Rules\.md\s*\)/gi, '').replace(/Rules\.md/gi, '').trim();
     }
 
     private calculateChenhLech(sltonhethong: number, sltonthucte: number, slhuy: number): number {
@@ -1652,5 +1660,59 @@ import { ProductTimelineDialogComponent } from '../product-timeline-dialog/produ
         }
       });
       return list;
+    }
+
+    openRulesConfigDialog() {
+      this._dialog.open(ChotkhoRulesDialogComponent, {
+        width: '1200px',
+        maxWidth: '96vw',
+        maxHeight: '92vh',
+        disableClose: false
+      });
+    }
+
+    bulkSetMissingAction(action: 'reset_zero' | 'keep_stock') {
+      const missing = this.missingStockList();
+      if (!missing || missing.length === 0) {
+        this._snackBar.open('Không có sản phẩm nào trong danh sách bỏ sót', 'Đóng', { duration: 3000 });
+        return;
+      }
+
+      const missingIds = new Set(missing.map((m: any) => m.sanphamId));
+
+      this.DetailChotkho.update((v: any) => {
+        const details = (v.details || []).map((item: any) => {
+          if (missingIds.has(item.sanphamId)) {
+            const sltonhethong = Number(item.sltonhethong) || 0;
+            const sltonthucte = action === 'keep_stock' ? Math.max(0, sltonhethong) : 0;
+            const slhuy = 0;
+            const chenhlech = this.calculateChenhLech(sltonhethong, sltonthucte, slhuy);
+            return {
+              ...item,
+              sltonthucte,
+              slhuy,
+              chenhlech,
+              ghichu: action === 'keep_stock' 
+                ? 'Can thiệp thủ công: Giữ nguyên tồn hệ thống' 
+                : 'Can thiệp thủ công: Đặt về 0'
+            };
+          }
+          return item;
+        });
+        return { ...v, details };
+      });
+
+      this.dataSource.update(ds => {
+        ds.data = [...this.DetailChotkho().details];
+        return ds;
+      });
+
+      this._snackBar.open(
+        action === 'keep_stock' 
+          ? `Đã chuyển ${missing.length} sản phẩm giữ nguyên tồn hệ thống` 
+          : `Đã chuyển ${missing.length} sản phẩm chốt về 0`,
+        'Đóng',
+        { duration: 3000, panelClass: ['snackbar-success'] }
+      );
     }
   }

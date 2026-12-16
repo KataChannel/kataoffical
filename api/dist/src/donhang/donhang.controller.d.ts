@@ -222,13 +222,14 @@ export declare class DonhangController {
     }[]>;
     dongbogiaPreview(params: any): Promise<{
         previews: any[];
+        useCustomerBanggia: boolean;
     }>;
     dongbogia(params: any): Promise<{
         status: string;
         message: string;
         updatedCount: number;
         errorCount: number;
-        totalProcessed: any;
+        totalProcessed: number;
     }>;
     getchogiao(params: any): Promise<{
         idSP: string;

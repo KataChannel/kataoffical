@@ -251,6 +251,7 @@ __decorate([
 ], DonhangController.prototype, "dongbogiaPreview", null);
 __decorate([
     (0, common_1.Post)('dongbogia'),
+    (0, cache_interceptor_1.CacheInvalidate)(['donhang', 'khachhang']),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),

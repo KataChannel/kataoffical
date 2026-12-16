@@ -1095,36 +1095,40 @@ export class GraphqlService {
       });
     };
 
-    // Process batches with controlled concurrency
+    // Process batches with controlled concurrency while preserving batch index order
     const executeInParallel = async (): Promise<T[]> => {
-      const allResults: T[] = [];
-      const executing: Promise<void>[] = [];
+      const batchResults: T[][] = new Array(batches);
+      const active = new Set<Promise<void>>();
 
       for (let i = 0; i < batches; i++) {
         const skip = i * batchSize;
         const take = Math.min(batchSize, totalCount - skip);
 
-        const batchPromise = processBatch(skip, take).then(batchResult => {
-          allResults.push(...batchResult);
-        });
+        const batchPromise = processBatch(skip, take)
+          .then(batchResult => {
+            batchResults[i] = batchResult;
+          })
+          .finally(() => {
+            active.delete(batchPromise);
+          });
 
-        executing.push(batchPromise);
+        active.add(batchPromise);
 
         // Control concurrency
-        if (executing.length >= maxConcurrency) {
-          await Promise.race(executing);
-          // Remove completed promises
-          const stillRunning = executing.filter(p => {
-            // Check if promise is still pending
-            return p && typeof (p as any).isPending !== 'boolean';
-          });
-          executing.length = 0;
-          executing.push(...stillRunning);
+        if (active.size >= maxConcurrency) {
+          await Promise.race(active);
         }
       }
 
       // Wait for all remaining promises
-      await Promise.all(executing);
+      await Promise.all(active);
+
+      const allResults: T[] = [];
+      for (let i = 0; i < batches; i++) {
+        if (batchResults[i]?.length) {
+          allResults.push(...batchResults[i]);
+        }
+      }
       return allResults;
     };
 

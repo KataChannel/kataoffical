@@ -23,6 +23,7 @@ import { memoize, Debounce } from '../../../shared/utils/decorators';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { ChotkhoRulesDialogComponent } from '../chotkho-rules-dialog/chotkho-rules-dialog.component';
 @Component({
   selector: 'app-listchotkho',
   standalone: true,
@@ -148,6 +149,15 @@ export class ListChotkhoComponent implements OnInit {
       ...metrics,
       loadTime: endTime - startTime
     }));
+  }
+
+  openRulesConfigDialog() {
+    this._dialog.open(ChotkhoRulesDialogComponent, {
+      width: '1200px',
+      maxWidth: '96vw',
+      maxHeight: '92vh',
+      disableClose: false
+    });
   }
 
   private initializeColumns(): void {

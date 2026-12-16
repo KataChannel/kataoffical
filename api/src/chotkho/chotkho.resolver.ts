@@ -142,4 +142,24 @@ export class ChotkhoResolver {
   ) {
     return await this.chotkhoService.search(filters || {});
   }
+
+  @Query(() => GraphQLJSON, { 
+    name: 'chotkhoRulesConfig',
+    description: 'Get closing rules configuration'
+  })
+  async getRulesConfig() {
+    return await this.chotkhoService.getRulesConfig();
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Mutation(() => GraphQLJSON, { 
+    name: 'chotkhoUpdateRulesConfig',
+    description: 'Update closing rules configuration'
+  })
+  @Audit({ entity: 'Chotkho', action: AuditAction.UPDATE, includeResponse: true })
+  async updateRulesConfig(
+    @Args('config', { type: () => GraphQLJSON }) config: any
+  ) {
+    return await this.chotkhoService.updateRulesConfig(config);
+  }
 }

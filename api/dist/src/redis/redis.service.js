@@ -97,10 +97,18 @@ let RedisService = RedisService_1 = class RedisService {
     }
     async deletePattern(pattern) {
         try {
-            const keys = await this.client.keys(pattern);
-            if (keys.length > 0) {
-                await this.client.del(keys);
-                this.logger.debug(`Cache pattern deleted: ${pattern} (${keys.length} keys)`);
+            let cursor = '0';
+            let totalDeleted = 0;
+            do {
+                const [nextCursor, keys] = await this.client.scan(cursor, 'MATCH', pattern, 'COUNT', 200);
+                cursor = nextCursor;
+                if (keys.length > 0) {
+                    await this.client.unlink(...keys);
+                    totalDeleted += keys.length;
+                }
+            } while (cursor !== '0');
+            if (totalDeleted > 0) {
+                this.logger.debug(`Cache pattern deleted: ${pattern} (${totalDeleted} keys)`);
             }
         }
         catch (error) {

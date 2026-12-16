@@ -11,7 +11,7 @@ echo "⏰ Current UTC time: $current_time"
 echo "⏰ Rate limit expires: 2025-08-30 06:21:28 UTC"
 
 # Remote server operations
-ssh root@116.118.49.243 << 'EOF'
+ssh root@180.93.3.104 << 'EOF'
 echo "🔒 Starting SSL configuration..."
 
 # Kiểm tra nginx đang chạy

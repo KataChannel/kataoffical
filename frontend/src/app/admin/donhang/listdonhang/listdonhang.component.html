@@ -104,7 +104,7 @@
                 <button mat-icon-button color="primary" 
                         (click)="DongboVat()" 
                         [disabled]="isLoading() || Listdonhang().length === 0"
-                        matTooltip="Đồng bộ giá từ bảng giá cho tất cả đơn hàng">
+                        matTooltip="Đồng bộ giá cho các đơn hàng đã chọn">
                     <mat-icon>currency_exchange</mat-icon>
                 </button>
 
@@ -665,139 +665,161 @@
 </ng-template>
 
 <ng-template #ConfirmDongboDialog>
-    <div mat-dialog-title class="flex items-center space-x-2">
-        <mat-icon color="primary">currency_exchange</mat-icon>
-        <span class="font-semibold text-xl">Xác nhận đồng bộ giá và VAT</span>
+    <!-- Compact Header -->
+    <div class="flex items-center justify-between px-4 py-2 border-b bg-white">
+        <div class="flex items-center gap-2 min-w-0">
+            <mat-icon color="primary" class="!w-5 !h-5 !text-xl shrink-0">currency_exchange</mat-icon>
+            <span class="font-semibold text-base text-gray-800 truncate">Xác nhận đồng bộ giá &amp; VAT</span>
+            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-blue-100 text-blue-700 shrink-0">
+                {{EditList.length}} đơn
+            </span>
+        </div>
+        <button mat-icon-button mat-dialog-close="false" class="!w-8 !h-8 !p-0 flex items-center justify-center shrink-0" aria-label="Đóng">
+            <mat-icon class="!text-lg">close</mat-icon>
+        </button>
     </div>
-    
-    <mat-dialog-content class="mat-typography">
-        <div class="flex flex-col space-y-4 py-4">
-            <!-- Info header -->
-            <div class="flex items-start space-x-3 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
-                <mat-icon class="text-blue-600 mt-1">info</mat-icon>
-                <div class="flex-1">
-                    <h4 class="font-semibold text-blue-800 mb-2">Thông tin đồng bộ</h4>
-                    <p class="text-sm text-blue-700">
-                        Đồng bộ giá và VAT cho <strong class="font-semibold">{{EditList.length}} đơn hàng</strong> được chọn
-                    </p>
-                </div>
-            </div>
 
-            <!-- Preview Loading -->
-            @if (isPreviewLoading()) {
-            <div class="flex items-center justify-center p-6">
-                <mat-spinner diameter="32" class="mr-3"></mat-spinner>
-                <span class="text-gray-600">Đang tải thông tin giá...</span>
-            </div>
-            }
+    <!-- Pinned Option Bar (Option A) -->
+    <div class="flex items-center justify-between gap-2 px-4 py-1.5 bg-indigo-50/80 border-b border-indigo-100">
+        <mat-checkbox
+            [checked]="useCustomerBanggia()"
+            [disabled]="isPreviewLoading()"
+            (change)="onToggleUseCustomerBanggia($event.checked)"
+            color="primary"
+            class="text-xs">
+            <span class="font-medium text-indigo-900 text-xs">
+                Ưu tiên bảng giá hiện tại của Khách hàng &amp; cập nhật bảng giá đơn
+            </span>
+        </mat-checkbox>
+        <mat-icon
+            class="!w-4 !h-4 !text-base text-indigo-500 cursor-help shrink-0"
+            matTooltip="Mặc định giữ bảng giá gắn trên đơn (ví dụ BG_DEAL). Tích chọn nếu muốn áp dụng bảng giá mới nhất của Khách hàng cho các đơn cũ.">
+            help_outline
+        </mat-icon>
+    </div>
 
-            <!-- Preview Data -->
-            @if (dongboPreviewData?.previews?.length > 0) {
-            <div class="space-y-4 max-h-[50vh] overflow-auto">
-                @for (preview of dongboPreviewData.previews; track preview.donhangId) {
-                <div class="border rounded-lg overflow-hidden">
-                    <!-- Order header -->
-                    <div class="bg-gray-50 p-3 border-b">
-                        <div class="flex items-center justify-between flex-wrap gap-2">
-                            <div class="flex items-center gap-2">
-                                <span class="font-bold text-blue-700">{{preview.madonhang}}</span>
-                                <span class="text-sm text-gray-600">- {{preview.khachhang}}</span>
-                            </div>
-                            <div class="flex items-center gap-2 text-xs">
-                                @if (preview.banggiaOnDon) {
-                                <span class="px-2 py-1 bg-green-100 text-green-800 rounded-full">
-                                    📋 BG Đơn: {{preview.banggiaOnDon.mabanggia}}
-                                </span>
-                                }
-                                @if (preview.banggiaOnKH) {
-                                <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full">
-                                    👤 BG KH: {{preview.banggiaOnKH.mabanggia}}
-                                </span>
-                                }
-                                <span class="px-2 py-1 rounded-full font-semibold" 
-                                    [ngClass]="preview.banggiaOnDon && preview.banggiaOnKH && preview.banggiaOnDon.mabanggia !== preview.banggiaOnKH.mabanggia ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-700'">
-                                    → Dùng: {{preview.banggiaUsed.mabanggia}} ({{preview.banggiaUsed.source}})
-                                </span>
-                            </div>
+    <!-- Maximized Content Area -->
+    <mat-dialog-content class="!p-3 !m-0 !max-h-[70vh] overflow-y-auto bg-gray-50/40">
+        <!-- Preview Loading -->
+        @if (isPreviewLoading()) {
+        <div class="flex items-center justify-center py-8">
+            <mat-spinner diameter="28" class="mr-3"></mat-spinner>
+            <span class="text-sm text-gray-600">Đang tải thông tin giá...</span>
+        </div>
+        }
+
+        <!-- Preview Data -->
+        @if (dongboPreviewData()?.previews?.length > 0) {
+        <div class="space-y-2.5">
+            @for (preview of dongboPreviewData().previews; track preview.donhangId) {
+            <div class="border rounded-lg overflow-hidden bg-white shadow-xs">
+                <!-- Compact Order Header -->
+                <div class="bg-gray-50 px-3 py-1.5 border-b">
+                    <div class="flex items-center justify-between flex-wrap gap-1.5">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="font-bold text-sm text-blue-700">{{preview.madonhang}}</span>
+                            <span class="text-xs text-gray-600 truncate">- {{preview.khachhang}}</span>
                         </div>
-                        @if (preview.banggiaOnDon && preview.banggiaOnKH && preview.banggiaOnDon.mabanggia !== preview.banggiaOnKH.mabanggia) {
-                        <div class="mt-2 text-xs text-amber-700 bg-amber-50 p-2 rounded flex items-center gap-1">
-                            <mat-icon class="!text-sm !w-4 !h-4">warning</mat-icon>
-                            BG trên đơn ({{preview.banggiaOnDon.mabanggia}}) khác với BG khách hàng ({{preview.banggiaOnKH.mabanggia}}). Sẽ ưu tiên dùng BG trên đơn.
+                        <div class="flex items-center gap-1.5 text-[11px] flex-wrap">
+                            @if (preview.banggiaOnDon) {
+                            <span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full">
+                                BG Đơn: {{preview.banggiaOnDon.mabanggia}}
+                            </span>
+                            }
+                            @if (preview.banggiaOnKH) {
+                            <span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full">
+                                BG KH: {{preview.banggiaOnKH.mabanggia}}
+                            </span>
+                            }
+                            <span class="px-2 py-0.5 rounded-full font-semibold"
+                                [ngClass]="preview.banggiaOnDon && preview.banggiaOnKH && preview.banggiaOnDon.mabanggia !== preview.banggiaOnKH.mabanggia ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-700'">
+                                → Dùng: {{preview.banggiaUsed.mabanggia}} ({{preview.banggiaUsed.source}})
+                            </span>
+                        </div>
+                    </div>
+                    @if (preview.banggiaOnDon && preview.banggiaOnKH && preview.banggiaOnDon.mabanggia !== preview.banggiaOnKH.mabanggia) {
+                        @if (!useCustomerBanggia()) {
+                        <div class="mt-1.5 text-xs text-amber-700 bg-amber-50 px-2 py-1 rounded flex items-center gap-1">
+                            <mat-icon class="!text-sm !w-4 !h-4 shrink-0">warning</mat-icon>
+                            <span>BG đơn ({{preview.banggiaOnDon.mabanggia}}) khác BG KH ({{preview.banggiaOnKH.mabanggia}}). Đang ưu tiên BG đơn — tích tùy chọn phía trên nếu muốn đổi sang {{preview.banggiaOnKH.mabanggia}}.</span>
+                        </div>
+                        } @else {
+                        <div class="mt-1.5 text-xs text-indigo-700 bg-indigo-50 px-2 py-1 rounded flex items-center gap-1">
+                            <mat-icon class="!text-sm !w-4 !h-4 shrink-0">sync</mat-icon>
+                            <span>Sẽ cập nhật bảng giá đơn {{preview.banggiaOnDon.mabanggia}} → {{preview.banggiaOnKH.mabanggia}} và đồng bộ giá theo BG khách hàng.</span>
                         </div>
                         }
-                    </div>
-                    
-                    <!-- Products table -->
-                    <table class="w-full text-sm">
-                        <thead class="bg-gray-100">
-                            <tr>
-                                <th class="px-3 py-2 text-left font-medium text-gray-600">Sản phẩm</th>
-                                <th class="px-3 py-2 text-left font-medium text-gray-600">Mã SP</th>
-                                <th class="px-3 py-2 text-right font-medium text-gray-600">Giá cũ</th>
-                                <th class="px-3 py-2 text-center font-medium text-gray-600"></th>
-                                <th class="px-3 py-2 text-right font-medium text-gray-600">Giá mới</th>
-                                <th class="px-3 py-2 text-left font-medium text-gray-600">Nguồn</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-100">
-                            @for (p of preview.products; track p.masp) {
-                            <tr [ngClass]="p.changed ? 'bg-yellow-50' : ''" class="hover:bg-gray-50">
-                                <td class="px-3 py-2 max-w-[200px] truncate">{{p.title}}</td>
-                                <td class="px-3 py-2 font-mono text-xs">{{p.masp}}</td>
-                                <td class="px-3 py-2 text-right" [ngClass]="p.changed ? 'text-red-600 line-through' : 'text-gray-600'">
-                                    {{p.oldPrice | number:'1.0-0'}}
-                                </td>
-                                <td class="px-3 py-2 text-center">
-                                    @if (p.changed) {
-                                    <mat-icon class="!text-sm !w-4 !h-4 text-amber-500">arrow_forward</mat-icon>
-                                    } @else {
-                                    <mat-icon class="!text-sm !w-4 !h-4 text-green-500">check</mat-icon>
-                                    }
-                                </td>
-                                <td class="px-3 py-2 text-right font-semibold" [ngClass]="p.changed ? 'text-green-700' : 'text-gray-600'">
-                                    {{p.newPrice | number:'1.0-0'}}
-                                </td>
-                                <td class="px-3 py-2 text-xs text-gray-500">{{p.giaSource}}</td>
-                            </tr>
-                            }
-                        </tbody>
-                    </table>
-
-                    @if (!preview.hasChanges) {
-                    <div class="p-2 bg-green-50 text-center text-xs text-green-700">
-                        ✅ Giá không thay đổi
-                    </div>
                     }
+                </div>
+
+                <!-- Compact Products Table -->
+                <table class="w-full text-xs">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-2.5 py-1.5 text-left font-medium text-gray-600">Sản phẩm</th>
+                            <th class="px-2.5 py-1.5 text-left font-medium text-gray-600">Mã SP</th>
+                            <th class="px-2.5 py-1.5 text-right font-medium text-gray-600">Giá cũ</th>
+                            <th class="px-2.5 py-1.5 text-center font-medium text-gray-600 w-7"></th>
+                            <th class="px-2.5 py-1.5 text-right font-medium text-gray-600">Giá mới</th>
+                            <th class="px-2.5 py-1.5 text-left font-medium text-gray-600">Nguồn</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        @for (p of preview.products; track p.masp) {
+                        <tr [ngClass]="p.changed ? 'bg-yellow-50' : ''" class="hover:bg-gray-50">
+                            <td class="px-2.5 py-1.5 max-w-[220px] truncate">{{p.title}}</td>
+                            <td class="px-2.5 py-1.5 font-mono text-[11px]">{{p.masp}}</td>
+                            <td class="px-2.5 py-1.5 text-right" [ngClass]="p.changed ? 'text-red-600 line-through' : 'text-gray-600'">
+                                {{p.oldPrice | number:'1.0-0'}}
+                            </td>
+                            <td class="px-2.5 py-1.5 text-center">
+                                @if (p.changed) {
+                                <mat-icon class="!text-sm !w-4 !h-4 text-amber-500">arrow_forward</mat-icon>
+                                } @else {
+                                <mat-icon class="!text-sm !w-4 !h-4 text-green-500">check</mat-icon>
+                                }
+                            </td>
+                            <td class="px-2.5 py-1.5 text-right font-semibold" [ngClass]="p.changed ? 'text-green-700' : 'text-gray-600'">
+                                {{p.newPrice | number:'1.0-0'}}
+                            </td>
+                            <td class="px-2.5 py-1.5 text-[11px] text-gray-500">{{p.giaSource}}</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+                @if (!preview.hasPriceChanges && preview.willUpdateOrderBanggia) {
+                <div class="py-1 px-2 bg-indigo-50 text-center text-xs text-indigo-700 border-t">
+                    🔄 Giá sản phẩm không đổi — sẽ cập nhật bảng giá đơn hàng ({{preview.banggiaOnDon?.mabanggia}} → {{preview.banggiaOnKH?.mabanggia}})
+                </div>
+                } @else if (!preview.hasChanges) {
+                <div class="py-1 px-2 bg-green-50 text-center text-xs text-green-700 border-t">
+                    ✅ Giá không thay đổi
                 </div>
                 }
             </div>
             }
-            
-            <!-- Warning -->
-            <div class="flex items-start space-x-3 p-4 bg-amber-50 rounded-lg border-l-4 border-amber-400">
-                <mat-icon class="text-amber-600 mt-1">warning</mat-icon>
-                <div class="flex-1">
-                    <h4 class="font-semibold text-amber-800 mb-2">Lưu ý quan trọng</h4>
-                    <p class="text-sm text-amber-700">
-                        Thao tác này sẽ thay đổi dữ liệu hiện tại và không thể hoàn tác. 
-                        Vui lòng đảm bảo bạn đã kiểm tra kỹ trước khi thực hiện.
-                    </p>
-                </div>
-            </div>
         </div>
+        }
     </mat-dialog-content>
-    
-    <mat-dialog-actions class="border-t px-6 py-4" align="end">
-        <button mat-button mat-dialog-close="false" class="mr-2">
-            <mat-icon class="mr-1">cancel</mat-icon>
-            Hủy bỏ
-        </button>
-        <button mat-flat-button color="primary" mat-dialog-close="true" [disabled]="isPreviewLoading()">
-            <mat-icon class="mr-1">currency_exchange</mat-icon>
-            Xác nhận đồng bộ
-        </button>
-    </mat-dialog-actions>
+
+    <!-- Compact Footer -->
+    <div mat-dialog-actions class="!px-4 !py-2 !min-h-0 border-t bg-white flex items-center justify-between gap-3 flex-wrap">
+        <span class="text-xs text-amber-700 flex items-center gap-1">
+            <mat-icon class="!w-4 !h-4 !text-sm text-amber-600 shrink-0">warning</mat-icon>
+            Thao tác không thể hoàn tác, vui lòng kiểm tra kỹ trước khi xác nhận.
+        </span>
+        <div class="flex items-center gap-2 ml-auto">
+            <button mat-stroked-button mat-dialog-close="false" class="!h-8 !text-xs !px-3">
+                <mat-icon class="!text-base !w-4 !h-4 mr-1">cancel</mat-icon>
+                Hủy bỏ
+            </button>
+            <button mat-flat-button color="primary" mat-dialog-close="true" [disabled]="isPreviewLoading()" class="!h-8 !text-xs !px-3">
+                <mat-icon class="!text-base !w-4 !h-4 mr-1">currency_exchange</mat-icon>
+                Xác nhận đồng bộ
+            </button>
+        </div>
+    </div>
 </ng-template>
 
 <ng-template #ConfirmDuplicateDialog>

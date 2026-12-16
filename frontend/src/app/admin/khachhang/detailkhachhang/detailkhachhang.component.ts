@@ -7,6 +7,7 @@ import {
   signal,
   ViewChild,
   TemplateRef,
+  ElementRef,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -51,6 +52,7 @@ import { GraphqlService } from '../../../shared/services/graphql.service';
 })
 export class DetailKhachhangComponent {
   @ViewChild('createNhomkhachhangDialog') createNhomkhachhangDialogRef!: TemplateRef<any>;
+  @ViewChild('banggiaInput') banggiaInputRef?: ElementRef<HTMLInputElement>;
   
   _ListkhachhangComponent: ListKhachhangComponent = inject(
     ListKhachhangComponent
@@ -77,6 +79,7 @@ export class DetailKhachhangComponent {
   khachhangId: any = this._KhachhangService.khachhangId;
   
   // Autocomplete properties
+  ListBanggia = signal<any[]>([]);
   filteredBanggia = signal<any[]>([]);
   selectedBanggia = signal<any>(null);
   
@@ -106,8 +109,16 @@ export class DetailKhachhangComponent {
         return;
       }
       if (id === 'new') {
-        this.DetailKhachhang.set({ loaikh: 'khachsi' });
+        this.DetailKhachhang.set({
+          loaikh: 'khachsi',
+          isActive: true,
+          hiengia: true,
+          istitle2: false,
+          isPhieugiao2: true,
+          isshowvat: true,
+        });
         this.selectedNhomkhachhangIds.set([]);
+        this.selectedBanggia.set(null);
         this.isEdit.set(true);
         this._ListkhachhangComponent.drawer.open();
         this._cdr.markForCheck();
@@ -117,8 +128,11 @@ export class DetailKhachhangComponent {
           this.ListFilter = kh?.banggia || [];
           const nhomIds = kh?.nhomkhachhang?.map((n: any) => n.id) || [];
           this.selectedNhomkhachhangIds.set(nhomIds);
-          if (kh?.banggiaId && this.filteredBanggia()?.length) {
-            const selected = this.filteredBanggia().find((item: any) => item.id === kh.banggiaId);
+          if (kh?.banggia && !Array.isArray(kh.banggia)) {
+            this.selectedBanggia.set(kh.banggia);
+          } else if (kh?.banggiaId) {
+            const list = this.ListBanggia()?.length ? this.ListBanggia() : this.filterItem;
+            const selected = list?.find((item: any) => item.id === kh.banggiaId);
             if (selected) this.selectedBanggia.set(selected);
           }
         } catch (e) {
@@ -152,10 +166,12 @@ export class DetailKhachhangComponent {
       });
       const list = data || [];
       this.filterItem = list;
+      this.ListBanggia.set(list);
       this.filteredBanggia.set(list);
+      this._BanggiaService.ListBanggia.set(list);
       
       // Set selected banggia if exists
-      if (this.DetailKhachhang()?.banggiaId) {
+      if (!this.selectedBanggia() && this.DetailKhachhang()?.banggiaId) {
         const selected = list.find((item: any) => item.id === this.DetailKhachhang().banggiaId);
         if (selected) this.selectedBanggia.set(selected);
       }
@@ -363,49 +379,104 @@ export class DetailKhachhangComponent {
   }
 
   // Autocomplete methods for Banggia
+  private normalizeSearch(text: any): string {
+    if (!text) return '';
+    return text
+      .toString()
+      .toLowerCase()
+      .replace(/[đĐ]/g, 'd')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+  }
+
+  onBanggiaFocus() {
+    this.filteredBanggia.set(this.ListBanggia());
+  }
+
   onBanggiaInput(event: any) {
-    const value = event.target.value.toLowerCase();
-    const filtered = this._BanggiaService.ListBanggia().filter((item: any) => 
-      item.title.toLowerCase().includes(value) || 
-      item.mabanggia?.toLowerCase().includes(value)
-    );
+    const value = event?.target?.value || '';
+    const query = this.normalizeSearch(value);
+    const source = this.ListBanggia().length ? this.ListBanggia() : this.filterItem;
+
+    if (!query) {
+      this.filteredBanggia.set(source);
+      return;
+    }
+
+    const words = query.split(/\s+/).filter(Boolean);
+    const filtered = source.filter((item: any) => {
+      const titleNorm = this.normalizeSearch(item?.title);
+      const maNorm = this.normalizeSearch(item?.mabanggia);
+      const combined = `${titleNorm} ${maNorm}`;
+      return words.every((word: string) => combined.includes(word));
+    });
     this.filteredBanggia.set(filtered);
+  }
+
+  onBanggiaOptionSelected(event: any) {
+    const banggia = event?.option?.value;
+    this.onBanggiaSelected(banggia);
   }
 
   onBanggiaSelected(banggia: any) {
     console.log('banggia selected:', banggia);
-    
     if (banggia) {
       this.selectedBanggia.set(banggia);
       this.DetailKhachhang.update((v: any) => ({
         ...v,
-        banggiaId: banggia.id
+        banggiaId: banggia.id,
+        banggia: banggia
       }));
     }
+  }
+
+  clearBanggia(event?: MouseEvent) {
+    if (event) {
+      event.stopPropagation();
+    }
+    this.selectedBanggia.set(null);
+    this.DetailKhachhang.update((v: any) => ({
+      ...v,
+      banggiaId: null,
+      banggia: null
+    }));
+    this.filteredBanggia.set(this.ListBanggia());
+    if (this.banggiaInputRef?.nativeElement) {
+      this.banggiaInputRef.nativeElement.value = '';
+    }
+    this._cdr.markForCheck();
   }
 
   getSelectedBanggiaTitle(): string {
     const selected = this.selectedBanggia();
     if (selected) {
-      return `${selected.title} - ${selected.mabanggia}`;
+      return `${selected.title}${selected.mabanggia ? ' - ' + selected.mabanggia : ''}`;
     }
     
-    // Fallback: find by ID from DetailKhachhang without modifying signals during render
+    // Fallback: check if DetailKhachhang has banggia object
+    if (this.DetailKhachhang()?.banggia && !Array.isArray(this.DetailKhachhang().banggia)) {
+      const bg = this.DetailKhachhang().banggia;
+      return `${bg.title}${bg.mabanggia ? ' - ' + bg.mabanggia : ''}`;
+    }
+
+    // Fallback: find by ID from ListBanggia or filterItem
     if (this.DetailKhachhang()?.banggiaId) {
-      const banggia = this._BanggiaService.ListBanggia().find((item: any) => 
-        item.id === this.DetailKhachhang().banggiaId
-      );
+      const list = this.ListBanggia().length ? this.ListBanggia() : this.filterItem;
+      const banggia = list.find((item: any) => item.id === this.DetailKhachhang().banggiaId);
       if (banggia) {
-        return `${banggia.title} - ${banggia.mabanggia}`;
+        return `${banggia.title}${banggia.mabanggia ? ' - ' + banggia.mabanggia : ''}`;
       }
     }
     
     return '';
   }
 
-  displayBanggia(banggia: any): string {
-    return banggia ? `${banggia.title} - ${banggia.mabanggia}` : '';
-  }
+  displayBanggia = (banggia: any): string => {
+    if (!banggia) return '';
+    if (typeof banggia === 'string') return banggia;
+    return `${banggia.title}${banggia.mabanggia ? ' - ' + banggia.mabanggia : ''}`;
+  };
 
   // Methods để xử lý slide toggle changes
   updateHiengia(event: any) {

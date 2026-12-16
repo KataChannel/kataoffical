@@ -1,8 +1,9 @@
-import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
+import { Injectable, BadRequestException, NotFoundException, Logger } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
-import { Prisma } from '@prisma/client';
-import Redis from 'ioredis';
-import { TonkhoManagerService } from '../common/tonkho-manager.service';
+import { TonkhoManagerService, TonkhoOperation } from '../common/tonkho-manager.service';
+import { RedisService } from '../redis/redis.service';
+
+const DEFAULT_KHO_ID = '4cc01811-61f5-4bdc-83de-a493764e9258';
 
 export interface CancelOrderDto {
   orderId: string;
@@ -12,20 +13,16 @@ export interface CancelOrderDto {
 
 @Injectable()
 export class CancelOrderService {
-  private redis: Redis;
+  private readonly logger = new Logger(CancelOrderService.name);
 
   constructor(
-    private prisma: PrismaService,
+    private readonly prisma: PrismaService,
     private readonly tonkhoManager: TonkhoManagerService,
-  ) {
-    this.redis = new Redis({
-      host: process.env.REDIS_HOST || 'localhost',
-      port: parseInt(process.env.REDIS_PORT || '6379'),
-    });
-  }
+    private readonly redisService: RedisService,
+  ) {}
 
   /**
-   * Invalidate cache cho đơn hàng
+   * Invalidate cache cho đơn hàng (sử dụng RedisService với SCAN non-blocking)
    */
   private async invalidateDonhangCache(orderId: string): Promise<void> {
     try {
@@ -33,23 +30,17 @@ export class CancelOrderService {
         `*donhang*${orderId}*`,
         `*donhang*`,
         `*tonkho*`,
-        `*phieukho*`
+        `*phieukho*`,
       ];
 
-      for (const pattern of patterns) {
-        const keys = await this.redis.keys(pattern);
-        if (keys && keys.length > 0) {
-          await this.redis.del(...keys);
-          console.log(`[CACHE] Invalidated ${keys.length} keys for pattern: ${pattern}`);
-        }
-      }
+      await Promise.all(patterns.map((pattern) => this.redisService.deletePattern(pattern)));
     } catch (error) {
-      console.error('[CACHE] Error invalidating donhang cache:', error);
+      this.logger.error(`[CACHE] Error invalidating donhang cache: ${error?.message || error}`);
     }
   }
 
   /**
-   * Invalidate cache cho đơn đặt hàng
+   * Invalidate cache cho đơn đặt hàng (sử dụng RedisService với SCAN non-blocking)
    */
   private async invalidateDathangCache(orderId: string): Promise<void> {
     try {
@@ -57,26 +48,136 @@ export class CancelOrderService {
         `*dathang*${orderId}*`,
         `*dathang*`,
         `*tonkho*`,
-        `*phieukho*`
+        `*phieukho*`,
       ];
 
-      for (const pattern of patterns) {
-        const keys = await this.redis.keys(pattern);
-        if (keys && keys.length > 0) {
-          await this.redis.del(...keys);
-          console.log(`[CACHE] Invalidated ${keys.length} keys for pattern: ${pattern}`);
-        }
-      }
+      await Promise.all(patterns.map((pattern) => this.redisService.deletePattern(pattern)));
     } catch (error) {
-      console.error('[CACHE] Error invalidating dathang cache:', error);
+      this.logger.error(`[CACHE] Error invalidating dathang cache: ${error?.message || error}`);
     }
+  }
+
+  /**
+   * Kiểm tra xem phiếu kho có thuộc kỳ đã chốt kho hay không (nhất quán với PhieukhoService)
+   */
+  private async shouldSkipInventory(
+    phieuKho: { ngay: Date | null; createdAt: Date; khoId: string | null },
+    fallbackKhoId: string | null | undefined,
+    tx: any,
+    chotkhoCache: Map<string, Date | null>,
+  ): Promise<boolean> {
+    const effectiveKhoId = phieuKho.khoId || fallbackKhoId || DEFAULT_KHO_ID;
+
+    let latestChotDate: Date | null;
+    if (chotkhoCache.has(effectiveKhoId)) {
+      latestChotDate = chotkhoCache.get(effectiveKhoId)!;
+    } else {
+      const latestChot = await tx.chotkho.findFirst({
+        where: { khoId: effectiveKhoId, isActive: true },
+        orderBy: { ngaychot: 'desc' },
+        select: { ngaychot: true },
+      });
+      latestChotDate = latestChot ? new Date(latestChot.ngaychot) : null;
+      chotkhoCache.set(effectiveKhoId, latestChotDate);
+    }
+
+    if (!latestChotDate) {
+      return false;
+    }
+
+    const effectiveDate = new Date(phieuKho.ngay || phieuKho.createdAt);
+    return effectiveDate <= latestChotDate;
+  }
+
+  /**
+   * Hoàn trả tồn kho theo từng phiếu kho thực tế và xóa sạch PhieuKhoSanpham -> PhieuKho
+   * theo đúng danh sách phieuKhoIds trong transaction.
+   */
+  private async revertAndDeletePhieuKhos(
+    phieuKhos: any[],
+    fallbackKhoId: string | null | undefined,
+    orderLabel: string,
+    tx: any,
+  ): Promise<{ restoredItems: any[]; inventoryRestored: boolean }> {
+    const restoredItems: any[] = [];
+    if (!phieuKhos || phieuKhos.length === 0) {
+      return { restoredItems, inventoryRestored: false };
+    }
+
+    const tonkhoOps: TonkhoOperation[] = [];
+    const chotkhoCache = new Map<string, Date | null>();
+
+    for (const pk of phieuKhos) {
+      const skipInventory = await this.shouldSkipInventory(pk, fallbackKhoId, tx, chotkhoCache);
+      if (skipInventory) {
+        this.logger.log(
+          `[CancelOrder] Bỏ qua hoàn tồn cho phiếu ${pk.maphieu} (${orderLabel}) vì nằm trước kỳ chốt kho gần nhất`,
+        );
+        continue;
+      }
+
+      if (pk.type !== 'xuat' && pk.type !== 'nhap') {
+        continue;
+      }
+
+      const operation: 'increment' | 'decrement' = pk.type === 'xuat' ? 'increment' : 'decrement';
+      const effectiveKhoId = pk.khoId || fallbackKhoId || DEFAULT_KHO_ID;
+
+      for (const item of pk.sanpham || []) {
+        const soluong = Number(item.soluong || 0);
+        if (soluong <= 0) continue;
+
+        tonkhoOps.push({
+          sanphamId: item.sanphamId,
+          khoId: effectiveKhoId,
+          operation,
+          slton: soluong,
+          reason: `${operation === 'increment' ? 'Hoàn kho' : 'Trừ kho'} do hủy ${orderLabel} (phiếu ${pk.maphieu})`,
+        });
+
+        restoredItems.push({
+          maphieu: pk.maphieu,
+          type: pk.type,
+          operation,
+          khoId: effectiveKhoId,
+          masp: item.sanpham?.masp,
+          tensanpham: item.sanpham?.title,
+          soluong,
+        });
+      }
+    }
+
+    if (tonkhoOps.length > 0) {
+      await this.tonkhoManager.updateTonkhoAtomic(tonkhoOps, tx);
+      this.logger.log(
+        `[CancelOrder] Đã cập nhật tồn kho (${tonkhoOps.length} dòng) cho ${orderLabel}`,
+      );
+    }
+
+    const phieuKhoIds = phieuKhos.map((pk) => pk.id);
+
+    // Xóa bản ghi con PhieuKhoSanpham trước để tránh lỗi khóa ngoại PhieuKhoSanpham_phieuKhoId_fkey
+    await tx.phieuKhoSanpham.deleteMany({
+      where: { phieuKhoId: { in: phieuKhoIds } },
+    });
+
+    await tx.phieuKho.deleteMany({
+      where: { id: { in: phieuKhoIds } },
+    });
+
+    this.logger.log(`[CancelOrder] Đã xóa ${phieuKhoIds.length} phiếu kho của ${orderLabel}`);
+
+    return {
+      restoredItems,
+      inventoryRestored: tonkhoOps.length > 0,
+    };
   }
 
   /**
    * Hủy đơn hàng (Donhang)
    * - Validate lý do hủy
    * - Kiểm tra status hiện tại
-   * - Hoàn trả tồn kho nếu đã xuất kho
+   * - Hoàn trả tồn kho theo phiếu kho thực tế (nếu chưa chốt kho) và xóa phiếu kho an toàn
    * - Cập nhật status = 'huy'
    */
   async cancelDonhang(dto: CancelOrderDto): Promise<any> {
@@ -91,17 +192,25 @@ export class CancelOrderService {
       throw new BadRequestException('Lý do hủy phải có ít nhất 10 ký tự');
     }
 
-    // Lấy thông tin đơn hàng
+    // Lấy thông tin đơn hàng kèm chi tiết phiếu kho
     const donhang = await this.prisma.donhang.findUnique({
       where: { id: orderId },
       include: {
         sanpham: {
           include: {
-            sanpham: true
-          }
+            sanpham: true,
+          },
         },
-        PhieuKho: true
-      }
+        PhieuKho: {
+          include: {
+            sanpham: {
+              include: {
+                sanpham: true,
+              },
+            },
+          },
+        },
+      },
     });
 
     if (!donhang) {
@@ -113,117 +222,72 @@ export class CancelOrderService {
       throw new BadRequestException('Đơn hàng đã được hủy trước đó');
     }
 
-    // if (donhang.status === 'hoanthanh') {
-    //   throw new BadRequestException('Không thể hủy đơn hàng đã hoàn thành');
-    // }
-
-    // if (donhang.status === 'danhan') {
-    //   throw new BadRequestException('Không thể hủy đơn hàng đã nhận');
-    // }
-
-    // Kiểm tra xem đã có phiếu xuất kho chưa
-    const hasPhieuXuatKho = donhang.PhieuKho && donhang.PhieuKho.length > 0;
     const oldStatus = donhang.status;
-    const restoredItems: any[] = [];
 
     // Transaction để đảm bảo tính toàn vẹn dữ liệu
-    const result = await this.prisma.$transaction(async (tx) => {
-      // Nếu đơn hàng đã xuất kho (có PhieuKho), cần hoàn trả tồn kho
-      if (hasPhieuXuatKho && donhang.sanpham && donhang.sanpham.length > 0) {
-        console.log(`[CancelOrder] Hoàn trả tồn kho cho đơn hàng ${donhang.madonhang}`);
+    const result = await this.prisma.$transaction(
+      async (tx) => {
+        const { restoredItems, inventoryRestored } = await this.revertAndDeletePhieuKhos(
+          donhang.PhieuKho,
+          donhang.khoId,
+          `đơn hàng ${donhang.madonhang}`,
+          tx,
+        );
 
-        // Hoàn trả từng sản phẩm
-        for (const item of donhang.sanpham) {
-          const slgiao = Number(item.slgiao || 0);
-          if (item.sanpham && slgiao > 0) {
-            // Lấy sanphamId từ relation
-            const sanphamId = item.sanpham.id;
-            
-            // Cập nhật TonKho và SanphamKho: tăng lại số lượng đã xuất (hoàn kho) atomically
-            await this.tonkhoManager.updateTonkhoAtomic([{
-              sanphamId,
-              khoId: donhang.khoId || "4cc01811-61f5-4bdc-83de-a493764e9258",
-              operation: 'increment',
-              slton: slgiao,
-              reason: `Hoàn kho do hủy đơn hàng ${donhang.madonhang}`
-            }], tx);
-
-            restoredItems.push({
-              masp: item.sanpham.masp,
-              tensanpham: item.sanpham.title,
-              soluong: slgiao
-            });
-
-            console.log(
-              `[CancelOrder] Hoàn trả ${slgiao} ${item.sanpham.masp} vào kho`
-            );
-          }
-        }
-
-        // Xóa các phiếu xuất kho liên quan
-        await tx.phieuKho.deleteMany({
-          where: { 
-            donhang: {
-              id: orderId
-            }
-          }
-        });
-
-        console.log(`[CancelOrder] Đã xóa ${donhang.PhieuKho.length} phiếu xuất kho`);
-      }
-
-      // Cập nhật đơn hàng: status = 'huy', thêm lý do hủy
-      const updatedDonhang = await tx.donhang.update({
-        where: { id: orderId },
-        data: {
-          status: 'huy',
-          isActive: false,
-          lydohuy: lydohuy.trim(),
-          updatedAt: new Date()
-        },
-        include: {
-          sanpham: {
-            include: {
-              sanpham: true
-            }
-          },
-          khachhang: true
-        }
-      });
-
-      // Ghi log audit
-      if (userId) {
-        await tx.auditLog.create({
+        // Cập nhật đơn hàng: status = 'huy', thêm lý do hủy
+        const updatedDonhang = await tx.donhang.update({
+          where: { id: orderId },
           data: {
-            userId: userId,
-            action: 'UPDATE',
-            entityName: 'Donhang',
-            entityId: orderId,
-            oldValues: { status: oldStatus },
-            newValues: { status: 'huy', lydohuy: lydohuy.trim() },
-            metadata: {
-              actionType: 'CANCEL',
-              inventoryRestored: hasPhieuXuatKho,
-              restoredItems
-            }
-          }
+            status: 'huy',
+            isActive: false,
+            lydohuy: lydohuy.trim(),
+            updatedAt: new Date(),
+          },
+          include: {
+            sanpham: {
+              include: {
+                sanpham: true,
+              },
+            },
+            khachhang: true,
+          },
         });
-      }
 
-      return {
-        success: true,
-        message: hasPhieuXuatKho 
-          ? 'Đơn hàng đã được hủy và tồn kho đã được hoàn trả'
-          : 'Đơn hàng đã được hủy',
-        data: updatedDonhang,
-        restoredInventory: hasPhieuXuatKho,
-        oldStatus
-      };
-    });
+        // Ghi log audit
+        if (userId) {
+          await tx.auditLog.create({
+            data: {
+              userId,
+              action: 'UPDATE',
+              entityName: 'Donhang',
+              entityId: orderId,
+              oldValues: { status: oldStatus },
+              newValues: { status: 'huy', lydohuy: lydohuy.trim() },
+              metadata: {
+                actionType: 'CANCEL',
+                inventoryRestored,
+                restoredItems,
+              },
+            },
+          });
+        }
+
+        return {
+          success: true,
+          message: inventoryRestored
+            ? 'Đơn hàng đã được hủy và tồn kho đã được hoàn trả'
+            : 'Đơn hàng đã được hủy',
+          data: updatedDonhang,
+          restoredInventory: inventoryRestored,
+          oldStatus,
+        };
+      },
+      { timeout: 15000 },
+    );
 
     // Invalidate cache sau khi hủy đơn hàng thành công
     await this.invalidateDonhangCache(orderId);
-    console.log(`[CancelOrder] Cache invalidated for donhang: ${orderId}`);
+    this.logger.log(`[CancelOrder] Cache invalidated for donhang: ${orderId}`);
 
     return result;
   }
@@ -232,7 +296,7 @@ export class CancelOrderService {
    * Hủy đơn đặt hàng (Dathang)
    * - Validate lý do hủy
    * - Kiểm tra status hiện tại
-   * - Hoàn trả tồn kho nếu đã nhập kho
+   * - Điều chỉnh tồn kho theo phiếu kho thực tế (nếu chưa chốt kho) và xóa phiếu kho an toàn
    * - Cập nhật status = 'huy'
    */
   async cancelDathang(dto: CancelOrderDto): Promise<any> {
@@ -247,17 +311,25 @@ export class CancelOrderService {
       throw new BadRequestException('Lý do hủy phải có ít nhất 10 ký tự');
     }
 
-    // Lấy thông tin đơn đặt hàng
+    // Lấy thông tin đơn đặt hàng kèm chi tiết phiếu kho
     const dathang = await this.prisma.dathang.findUnique({
       where: { id: orderId },
       include: {
         sanpham: {
           include: {
-            sanpham: true
-          }
+            sanpham: true,
+          },
         },
-        PhieuKho: true
-      }
+        PhieuKho: {
+          include: {
+            sanpham: {
+              include: {
+                sanpham: true,
+              },
+            },
+          },
+        },
+      },
     });
 
     if (!dathang) {
@@ -269,124 +341,72 @@ export class CancelOrderService {
       throw new BadRequestException('Đơn đặt hàng đã được hủy trước đó');
     }
 
-    // if (dathang.status === 'hoanthanh') {
-    //   throw new BadRequestException('Không thể hủy đơn đặt hàng đã hoàn thành');
-    // }
-
-    // if (dathang.status === 'danhan') {
-    //   throw new BadRequestException('Không thể hủy đơn đặt hàng đã nhận');
-    // }
-
-    // Kiểm tra xem đã có phiếu nhập kho chưa
-    const hasPhieuNhapKho = dathang.PhieuKho && dathang.PhieuKho.length > 0;
     const oldStatus = dathang.status;
-    const restoredItems: any[] = [];
 
     // Transaction để đảm bảo tính toàn vẹn dữ liệu
-    const result = await this.prisma.$transaction(async (tx) => {
-      // Nếu đơn đặt hàng đã nhập kho (có PhieuKho), cần trừ lại tồn kho
-      if (hasPhieuNhapKho && dathang.sanpham && dathang.sanpham.length > 0) {
-        console.log(`[CancelOrder] Trừ tồn kho cho đơn đặt hàng ${dathang.madncc}`);
+    const result = await this.prisma.$transaction(
+      async (tx) => {
+        const { restoredItems, inventoryRestored } = await this.revertAndDeletePhieuKhos(
+          dathang.PhieuKho,
+          dathang.khoId,
+          `đơn đặt hàng ${dathang.madncc}`,
+          tx,
+        );
 
-        // Trừ từng sản phẩm
-        for (const item of dathang.sanpham) {
-          const slnhan = Number(item.slnhan || 0);
-          if (item.sanpham && slnhan > 0) {
-            const sanphamId = item.sanpham.id;
-            
-            // Cập nhật TonKho và SanphamKho: giảm lại số lượng đã nhập (revert nhập kho)
-            const currentTonKho = await tx.tonKho.findUnique({
-              where: { sanphamId }
-            });
-            const oldStock = currentTonKho ? Number(currentTonKho.slton) : 0;
-            const newStock = Math.max(0, oldStock - slnhan);
-
-            await this.tonkhoManager.updateTonkhoAtomic([{
-              sanphamId,
-              khoId: dathang.khoId || "4cc01811-61f5-4bdc-83de-a493764e9258",
-              operation: 'decrement',
-              slton: slnhan,
-              reason: `Trừ kho do hủy đơn đặt hàng ${dathang.madncc}`
-            }], tx);
-
-            restoredItems.push({
-              masp: item.sanpham.masp,
-              tensanpham: item.sanpham.title,
-              soluong: slnhan,
-              oldTonkho: oldStock,
-              newTonkho: newStock
-            });
-
-            console.log(
-              `[CancelOrder] Trừ ${slnhan} ${item.sanpham.masp} khỏi kho (Tồn kho: ${oldStock} → ${newStock})`
-            );
-          }
-        }
-
-        // Xóa các phiếu nhập kho liên quan
-        await tx.phieuKho.deleteMany({
-          where: { 
-            dathang: {
-              id: orderId
-            }
-          }
-        });
-
-        console.log(`[CancelOrder] Đã xóa ${dathang.PhieuKho.length} phiếu nhập kho`);
-      }
-
-      // Cập nhật đơn đặt hàng: status = 'huy', thêm lý do hủy
-      const updatedDathang = await tx.dathang.update({
-        where: { id: orderId },
-        data: {
-          status: 'huy',
-          isActive: false,
-          lydohuy: lydohuy.trim(),
-          updatedAt: new Date()
-        },
-        include: {
-          sanpham: {
-            include: {
-              sanpham: true
-            }
-          },
-          nhacungcap: true
-        }
-      });
-
-      // Ghi log audit
-      if (userId) {
-        await tx.auditLog.create({
+        // Cập nhật đơn đặt hàng: status = 'huy', thêm lý do hủy
+        const updatedDathang = await tx.dathang.update({
+          where: { id: orderId },
           data: {
-            userId: userId,
-            action: 'UPDATE',
-            entityName: 'Dathang',
-            entityId: orderId,
-            oldValues: { status: oldStatus },
-            newValues: { status: 'huy', lydohuy: lydohuy.trim() },
-            metadata: {
-              actionType: 'CANCEL',
-              inventoryRestored: hasPhieuNhapKho,
-              restoredItems
-            }
-          }
+            status: 'huy',
+            isActive: false,
+            lydohuy: lydohuy.trim(),
+            updatedAt: new Date(),
+          },
+          include: {
+            sanpham: {
+              include: {
+                sanpham: true,
+              },
+            },
+            nhacungcap: true,
+          },
         });
-      }
 
-      return {
-        success: true,
-        message: hasPhieuNhapKho 
-          ? 'Đơn đặt hàng đã được hủy và tồn kho đã được điều chỉnh'
-          : 'Đơn đặt hàng đã được hủy',
-        data: updatedDathang,
-        restoredInventory: hasPhieuNhapKho,
-        oldStatus
-      };
-    });
+        // Ghi log audit
+        if (userId) {
+          await tx.auditLog.create({
+            data: {
+              userId,
+              action: 'UPDATE',
+              entityName: 'Dathang',
+              entityId: orderId,
+              oldValues: { status: oldStatus },
+              newValues: { status: 'huy', lydohuy: lydohuy.trim() },
+              metadata: {
+                actionType: 'CANCEL',
+                inventoryRestored,
+                restoredItems,
+              },
+            },
+          });
+        }
+
+        return {
+          success: true,
+          message: inventoryRestored
+            ? 'Đơn đặt hàng đã được hủy và tồn kho đã được điều chỉnh'
+            : 'Đơn đặt hàng đã được hủy',
+          data: updatedDathang,
+          restoredInventory: inventoryRestored,
+          oldStatus,
+        };
+      },
+      { timeout: 15000 },
+    );
 
     // Invalidate cache sau khi hủy đơn đặt hàng thành công
     await this.invalidateDathangCache(orderId);
-    console.log(`[CancelOrder] Cache invalidated for dathang: ${orderId}`);
+    this.logger.log(`[CancelOrder] Cache invalidated for dathang: ${orderId}`);
 
     return result;
   }
@@ -394,14 +414,17 @@ export class CancelOrderService {
   /**
    * Lấy thông tin đơn hàng đã hủy
    */
-  async getCanceledOrders(type: 'donhang' | 'dathang', options?: {
-    skip?: number;
-    take?: number;
-    startDate?: Date;
-    endDate?: Date;
-  }) {
+  async getCanceledOrders(
+    type: 'donhang' | 'dathang',
+    options?: {
+      skip?: number;
+      take?: number;
+      startDate?: Date;
+      endDate?: Date;
+    },
+  ) {
     const where: any = {
-      status: 'huy'
+      status: 'huy',
     };
 
     if (options?.startDate || options?.endDate) {
@@ -421,15 +444,15 @@ export class CancelOrderService {
           khachhang: true,
           sanpham: {
             include: {
-              sanpham: true
-            }
-          }
+              sanpham: true,
+            },
+          },
         },
         orderBy: {
-          updatedAt: 'desc'
+          updatedAt: 'desc',
         },
         skip: options?.skip || 0,
-        take: options?.take || 50
+        take: options?.take || 50,
       });
     } else {
       return await this.prisma.dathang.findMany({
@@ -438,15 +461,15 @@ export class CancelOrderService {
           nhacungcap: true,
           sanpham: {
             include: {
-              sanpham: true
-            }
-          }
+              sanpham: true,
+            },
+          },
         },
         orderBy: {
-          updatedAt: 'desc'
+          updatedAt: 'desc',
         },
         skip: options?.skip || 0,
-        take: options?.take || 50
+        take: options?.take || 50,
       });
     }
   }

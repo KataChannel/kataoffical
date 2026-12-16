@@ -121,15 +121,19 @@ export declare class DonhangService {
         masp: string;
         slchogiaott: number;
     }[]>;
-    dongbogiaPreview(listdonhang: any): Promise<{
+    private parseDongbogiaParams;
+    private resolveDongbogiaPriceLists;
+    private resolveProductSyncPrice;
+    dongbogiaPreview(params: any): Promise<{
         previews: any[];
+        useCustomerBanggia: boolean;
     }>;
-    dongbogia(listdonhang: any): Promise<{
+    dongbogia(params: any): Promise<{
         status: string;
         message: string;
         updatedCount: number;
         errorCount: number;
-        totalProcessed: any;
+        totalProcessed: number;
     }>;
     phieuchuyen(params: any): Promise<{
         name: string | null | undefined;

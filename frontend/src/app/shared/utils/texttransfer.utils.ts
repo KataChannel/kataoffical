@@ -3,7 +3,8 @@ export function removeVietnameseAccents(text:any) {
         return ""; // Xử lý trường hợp đầu vào rỗng hoặc null
       }
       return text
-        .replace(/đ/g, "d")
+        .toString()
+        .replace(/[đĐ]/g, "d")
         .normalize("NFD") // Chuẩn hóa chuỗi về dạng NFD để tách dấu
         .replace(/[\u0300-\u036f]/g, "") // Loại bỏ các dấu thanh
         .replace(/[^a-zA-Z0-9]/g, "") // Loại bỏ tất cả ký tự không phải chữ cái hoặc số

@@ -247,7 +247,7 @@ __decorate([
     __metadata("design:type", String)
 ], CreateKhachhangInput.prototype, "ghichu", void 0);
 __decorate([
-    (0, graphql_1.Field)({ defaultValue: false }),
+    (0, graphql_1.Field)({ defaultValue: true }),
     __metadata("design:type", Boolean)
 ], CreateKhachhangInput.prototype, "hiengia", void 0);
 __decorate([
@@ -259,7 +259,7 @@ __decorate([
     __metadata("design:type", Boolean)
 ], CreateKhachhangInput.prototype, "istitle2", void 0);
 __decorate([
-    (0, graphql_1.Field)({ defaultValue: false }),
+    (0, graphql_1.Field)({ defaultValue: true }),
     __metadata("design:type", Boolean)
 ], CreateKhachhangInput.prototype, "isPhieugiao2", void 0);
 __decorate([

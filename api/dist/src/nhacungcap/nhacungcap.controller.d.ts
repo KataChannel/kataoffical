@@ -146,7 +146,30 @@ export declare class NhacungcapController {
         error: any;
         data?: undefined;
     }>;
-    findby(param: any): Promise<{
+    findby(param: any): Promise<({
+        Sanpham: {
+            id: string;
+            title: string;
+            ghichu: string | null;
+            order: number | null;
+            isActive: boolean;
+            createdAt: Date;
+            updatedAt: Date;
+            vat: import("@prisma/client/runtime/library").Decimal | null;
+            subtitle: string | null;
+            giaban: import("@prisma/client/runtime/library").Decimal;
+            title2: string | null;
+            slug: string | null;
+            masp: string;
+            giagoc: import("@prisma/client/runtime/library").Decimal;
+            dvt: string | null;
+            hinhanh: string | null;
+            loadpoint: import("@prisma/client/runtime/library").Decimal | null;
+            soluong: import("@prisma/client/runtime/library").Decimal | null;
+            soluongkho: import("@prisma/client/runtime/library").Decimal | null;
+            haohut: import("@prisma/client/runtime/library").Decimal;
+        }[];
+    } & {
         id: string;
         ghichu: string | null;
         isActive: boolean;
@@ -160,7 +183,7 @@ export declare class NhacungcapController {
         tenfile: string | null;
         mancc: string;
         manccold: string | null;
-    } | {
+    }) | {
         data: {
             id: string;
             ghichu: string | null;

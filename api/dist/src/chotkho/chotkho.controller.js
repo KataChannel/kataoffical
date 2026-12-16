@@ -60,6 +60,22 @@ let ChotkhoController = class ChotkhoController {
             throw new common_1.HttpException(error.message || 'Get products failed', common_1.HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+    async getRulesConfig() {
+        try {
+            return await this.chotkhoService.getRulesConfig();
+        }
+        catch (error) {
+            throw new common_1.HttpException(error.message || 'Get rules config failed', common_1.HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+    async updateRulesConfig(config) {
+        try {
+            return await this.chotkhoService.updateRulesConfig(config);
+        }
+        catch (error) {
+            throw new common_1.HttpException(error.message || 'Update rules config failed', common_1.HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
     async getNegativeStockReport() {
         try {
             return await this.chotkhoService.getNegativeStockReport();
@@ -188,6 +204,24 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", Promise)
 ], ChotkhoController.prototype, "getAllProductsByKho", null);
+__decorate([
+    (0, swagger_1.ApiOperation)({ summary: 'Get closing rules configuration' }),
+    (0, common_1.Get)('rules-config'),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], ChotkhoController.prototype, "getRulesConfig", null);
+__decorate([
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, swagger_1.ApiOperation)({ summary: 'Update closing rules configuration' }),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.Post)('rules-config'),
+    (0, audit_decorator_1.Audit)({ entity: 'Chotkho', action: client_1.AuditAction.UPDATE, includeResponse: true }),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ChotkhoController.prototype, "updateRulesConfig", null);
 __decorate([
     (0, swagger_1.ApiOperation)({ summary: 'Get report of products with negative system stock' }),
     (0, common_1.Get)('negative-stock-report'),

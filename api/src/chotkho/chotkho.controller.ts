@@ -95,6 +95,29 @@ export class ChotkhoController {
     }
   }
 
+  @ApiOperation({ summary: 'Get closing rules configuration' })
+  @Get('rules-config')
+  async getRulesConfig() {
+    try {
+      return await this.chotkhoService.getRulesConfig();
+    } catch (error) {
+      throw new HttpException(error.message || 'Get rules config failed', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+  }
+
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Update closing rules configuration' })
+  @UseGuards(JwtAuthGuard)
+  @Post('rules-config')
+  @Audit({ entity: 'Chotkho', action: AuditAction.UPDATE, includeResponse: true })
+  async updateRulesConfig(@Body() config: any) {
+    try {
+      return await this.chotkhoService.updateRulesConfig(config);
+    } catch (error) {
+      throw new HttpException(error.message || 'Update rules config failed', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+  }
+
   @ApiOperation({ summary: 'Get report of products with negative system stock' })
   @Get('negative-stock-report')
   async getNegativeStockReport() {

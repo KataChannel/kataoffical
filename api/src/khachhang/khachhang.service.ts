@@ -82,9 +82,17 @@ export class KhachhangService {
         include: { banggia: true },
       });
     }
-    // Default isshowvat to false for khachsi if not provided
-    if (data.loaikh === 'khachsi' && data.isshowvat === undefined) {
-      data.isshowvat = false;
+    if (data.hiengia === undefined) {
+      data.hiengia = true;
+    }
+    if (data.istitle2 === undefined) {
+      data.istitle2 = false;
+    }
+    if (data.isPhieugiao2 === undefined) {
+      data.isPhieugiao2 = true;
+    }
+    if (data.isshowvat === undefined) {
+      data.isshowvat = true;
     }
 
     return this.prisma.khachhang.create({data});

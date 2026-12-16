@@ -336,18 +336,35 @@
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>Bảng Giá</mat-label>
         <input 
+          #banggiaInput
           matInput 
           [value]="getSelectedBanggiaTitle()"
           [matAutocomplete]="autoBanggia"
           [disabled]="!isEdit()"
+          (focus)="onBanggiaFocus()"
           (input)="onBanggiaInput($event)"
           placeholder="Tìm kiếm bảng giá..."/>
-        <mat-autocomplete #autoBanggia="matAutocomplete" [displayWith]="displayBanggia">
+        <button 
+          *ngIf="isEdit() && (selectedBanggia() || DetailKhachhang()?.banggiaId)" 
+          mat-icon-button 
+          matSuffix 
+          type="button"
+          (click)="clearBanggia($event)" 
+          title="Xóa bảng giá"
+          tabindex="-1">
+          <mat-icon class="!w-4 !h-4 text-xs leading-none">close</mat-icon>
+        </button>
+        <mat-autocomplete 
+          #autoBanggia="matAutocomplete" 
+          [displayWith]="displayBanggia"
+          (optionSelected)="onBanggiaOptionSelected($event)">
           <mat-option 
             *ngFor="let item of filteredBanggia()" 
-            [value]="item"
-            (click)="onBanggiaSelected(item)">
+            [value]="item">
             {{item.title}} - {{item.mabanggia}}
+          </mat-option>
+          <mat-option *ngIf="filteredBanggia().length === 0" disabled>
+            Không tìm thấy bảng giá phù hợp
           </mat-option>
         </mat-autocomplete>
       </mat-form-field>

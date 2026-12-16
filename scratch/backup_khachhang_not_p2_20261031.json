@@ -1,0 +1,5112 @@
+[
+  {
+    "id": "e8d78245-8cef-4726-a3da-ef4f5a413b01",
+    "makh": "TG-KS00382",
+    "name": "Hikari Vegetarian Coffee (Q1)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T07:51:04.780Z"
+  },
+  {
+    "id": "53977783-79b8-4535-b878-4ee2b2bf76d0",
+    "makh": "TG-KS00371",
+    "name": "Hikari Vegetarian Coffee (Q10)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T07:51:48.124Z"
+  },
+  {
+    "id": "5a6e5a52-f365-43ba-b570-c06b21e61a8c",
+    "makh": "TG-KS01157",
+    "name": "VIỆT HƯƠNG 2",
+    "isActive": true,
+    "updatedAt": "2026-01-20T00:46:20.106Z"
+  },
+  {
+    "id": "3be51218-7844-4bea-a96f-829abcd1bcb5",
+    "makh": "TG-KS01318",
+    "name": "NHÀ HÀNG PHỞ CAO CẤP MASTER Y",
+    "isActive": true,
+    "updatedAt": "2026-01-16T14:37:07.341Z"
+  },
+  {
+    "id": "6dfd3a43-0500-465d-9dfa-3296c2817d04",
+    "makh": "TG-KS01319",
+    "name": "Nhà Hàng Sushi O Grand Park",
+    "isActive": true,
+    "updatedAt": "2026-01-17T11:09:37.263Z"
+  },
+  {
+    "id": "4b025b24-96e2-4025-8255-ad4b38f78a38",
+    "makh": "TG-KS00357",
+    "name": "Nhà hàng Chay Làng Ta",
+    "isActive": true,
+    "updatedAt": "2026-03-23T02:22:11.453Z"
+  },
+  {
+    "id": "4a4ee104-0d9f-423c-914a-b303b1893b1e",
+    "makh": "TG-KS01315",
+    "name": "NHÀ HÀNG ỐC GÕ",
+    "isActive": true,
+    "updatedAt": "2026-10-27T03:21:59.918Z"
+  },
+  {
+    "id": "bc6cda51-ee42-4b48-b0d7-ad5e3731eb4b",
+    "makh": "TG-KS00024",
+    "name": "HOMEFOOD",
+    "isActive": true,
+    "updatedAt": "2026-03-21T03:31:17.129Z"
+  },
+  {
+    "id": "eb9755c7-e89a-4f53-aea9-6f14790d6d5e",
+    "makh": "TG-KS00243",
+    "name": "CALI (NGUYỄN HUỆ)",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:30:23.436Z"
+  },
+  {
+    "id": "7078c9d7-752e-474a-853e-ea443c482af8",
+    "makh": "TG-KS00247",
+    "name": "CALI (BAR) NGUYỄN CHÍ THANH",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:31:06.097Z"
+  },
+  {
+    "id": "43a11d06-85d2-4ea5-a1ec-e5c4077ec9fa",
+    "makh": "TG-KS01176",
+    "name": "ROLL STORY (Thủ Đức)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "fb45d043-ca0c-4b17-a13a-d81bc50f23b1",
+    "makh": "TG-KS00583",
+    "name": "La Cafe",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5a5d772d-9b06-423d-91c4-f25c7457dfc6",
+    "makh": "TG-KS01297",
+    "name": "BÚN BÒ VÀ LẨU BÒ 1993",
+    "isActive": true,
+    "updatedAt": "2026-01-06T07:04:45.215Z"
+  },
+  {
+    "id": "9b02e60d-1808-4642-b2d0-9b854c2c4bca",
+    "makh": "TG-KS00058",
+    "name": "BÒ TƠ Q3",
+    "isActive": true,
+    "updatedAt": "2026-01-20T16:53:42.616Z"
+  },
+  {
+    "id": "d71b199c-ae82-40d2-a897-ebcfb3bbbca2",
+    "makh": "TG-KS00249",
+    "name": "CÔNG TY TNHH TÔN PHÚC NHIÊN",
+    "isActive": true,
+    "updatedAt": "2026-01-22T14:52:38.644Z"
+  },
+  {
+    "id": "59dc7c0b-dad7-4b31-926d-6b0a7f6c11c8",
+    "makh": "TG-KS00535",
+    "name": "Nhà Hàng Fenice Cuisine Bar",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:07:27.864Z"
+  },
+  {
+    "id": "5eae6183-84f7-433e-99a6-9ba1af5add63",
+    "makh": "TG-KS01300",
+    "name": "AMAVI VEGAN & KOM",
+    "isActive": true,
+    "updatedAt": "2026-09-03T06:51:25.178Z"
+  },
+  {
+    "id": "65421f04-ab66-4422-88f2-1679e242a59f",
+    "makh": "TG-KS01323",
+    "name": "NHÀ HÀNG BUNSIK",
+    "isActive": true,
+    "updatedAt": "2026-03-14T12:44:36.463Z"
+  },
+  {
+    "id": "0124a729-bcd6-4eee-85a0-b467eaf9bbcf",
+    "makh": "TG-KS00241",
+    "name": "CALI (LÊ THÁNH TÔN)",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:30:00.424Z"
+  },
+  {
+    "id": "d7f6cf89-bf4b-4ddb-8140-8d092adcadc8",
+    "makh": "TG-KS00272",
+    "name": "CALI (BẾP) VÕ VĂN TẦN",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:33:29.193Z"
+  },
+  {
+    "id": "3417bde9-e05b-427a-9dfc-c3dc997c8926",
+    "makh": "TG-KS01322",
+    "name": "Nhà hàng Opus Sài Gòn (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-04-18T08:12:08.562Z"
+  },
+  {
+    "id": "78e5d1f9-9af0-457d-85c4-b765f67bea2e",
+    "makh": "TG-KS00203",
+    "name": "Ký Hòa Mì Gia",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "bd23ec63-219f-4f93-be33-b9b4f4759dd6",
+    "makh": "TG-KS01317",
+    "name": "Nhà hàng Fellini",
+    "isActive": true,
+    "updatedAt": "2026-01-16T07:23:26.601Z"
+  },
+  {
+    "id": "5fb97caf-1c80-41b0-ade8-b86915ad60a5",
+    "makh": "TG-KS01241",
+    "name": "Góc Bếp Dan",
+    "isActive": true,
+    "updatedAt": "2026-03-25T06:42:24.696Z"
+  },
+  {
+    "id": "c4d01ef0-6f64-4188-9b26-4bcbd507a76d",
+    "makh": "TG-KS00263",
+    "name": "CALI (BAR) MEGA MALL",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:32:10.899Z"
+  },
+  {
+    "id": "7f2a1f5a-6c60-463b-98e4-35f8ae737ed9",
+    "makh": "TG-KS00235",
+    "name": "VNG Campus",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f84b3128-eeee-4b5d-ab75-d5931160b475",
+    "makh": "TG-KS00273",
+    "name": "CALI (BAR) VÕ VĂN TẦN",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:33:37.200Z"
+  },
+  {
+    "id": "a74b7dfc-c074-43c0-8b89-f356110ab3fb",
+    "makh": "TG-KS01326",
+    "name": "Le Monde Steak (PXL) (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-02-05T15:46:44.682Z"
+  },
+  {
+    "id": "e2d60bf8-df23-4957-a6f8-0e40b0cd53eb",
+    "makh": "TG-KS01327",
+    "name": "CÔNG TY TNHH SẢN XUẤT VÀ THƯƠNG MẠI UNITED VISION",
+    "isActive": true,
+    "updatedAt": "2026-02-08T10:11:46.376Z"
+  },
+  {
+    "id": "3a93b5b0-4a8d-49fd-9cb3-64c35827c742",
+    "makh": "TG-KS01333",
+    "name": "Olivia's Prime Steakhouse",
+    "isActive": true,
+    "updatedAt": "2026-02-24T04:54:30.265Z"
+  },
+  {
+    "id": "b3e35c0d-13fa-457b-8e42-81dfa970659e",
+    "makh": "TG-KS00232",
+    "name": "NHÀ HÀNG PAPER & I 1 (ĐƠN BAR)",
+    "isActive": true,
+    "updatedAt": "2026-05-05T04:05:55.269Z"
+  },
+  {
+    "id": "20fc8862-8fd6-4f43-9366-39cdab6027ef",
+    "makh": "TG-KS00045",
+    "name": "HOA NẮNG",
+    "isActive": true,
+    "updatedAt": "2026-10-22T07:43:14.257Z"
+  },
+  {
+    "id": "70cb0a51-3f29-4b59-8669-b56ca0df1ac8",
+    "makh": "TG-KS01325",
+    "name": "Big Boss Bistro",
+    "isActive": true,
+    "updatedAt": "2026-09-10T09:27:33.281Z"
+  },
+  {
+    "id": "125c7ca5-7266-40a7-9789-0f5ced77fe13",
+    "makh": "TG-KS00202",
+    "name": "Cung ứng tàu biển",
+    "isActive": true,
+    "updatedAt": "2026-03-23T02:16:01.363Z"
+  },
+  {
+    "id": "db6a4824-bf04-4442-9044-2088e66457fa",
+    "makh": "TG-KS00266",
+    "name": "CALI (BẾP) NGUYỄN VĂN TRỖI",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:32:39.660Z"
+  },
+  {
+    "id": "a33cb632-acff-4cf6-a126-171a93e3225a",
+    "makh": "TG-KS00271",
+    "name": "CALI (BAR) PHẠM NGŨ LÃO",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:33:21.101Z"
+  },
+  {
+    "id": "2d4888f5-2aee-48fa-95eb-ba9b26d96fc6",
+    "makh": "TG-KS01301",
+    "name": "District Q2",
+    "isActive": true,
+    "updatedAt": "2026-01-12T12:55:33.727Z"
+  },
+  {
+    "id": "0f91677e-14f7-4e8b-a0e9-8a8b7fda7d7c",
+    "makh": "TG-KS00346",
+    "name": "KHÈN (NV)",
+    "isActive": true,
+    "updatedAt": "2026-10-15T03:30:39.374Z"
+  },
+  {
+    "id": "f5df88c7-1c39-487a-aae4-547ec461f088",
+    "makh": "TG-KS00568",
+    "name": "Nhà hàng Daiichi Ramen",
+    "isActive": true,
+    "updatedAt": "2026-03-21T04:26:21.108Z"
+  },
+  {
+    "id": "6df00ba4-1755-4559-a715-46c8f3bf96cb",
+    "makh": "TG-KS00960",
+    "name": "CÔNG TY CỔ PHẦN CÔNG NGHIỆP THỰC PHẨM THABICO (Q11)",
+    "isActive": true,
+    "updatedAt": "2026-03-23T01:33:27.340Z"
+  },
+  {
+    "id": "b1afee7c-d814-4ad7-bbd6-0bcc3ca49ff5",
+    "makh": "TG-KS00429",
+    "name": "QUÁN ĂN LA CÀ 2",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2ff81603-317a-427e-bc92-8bec942eb288",
+    "makh": "TG-KS00365",
+    "name": "IZZIBING BINGSU",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ffdce0f9-e659-44df-996c-cc9ff0380e73",
+    "makh": "TG-KS00343",
+    "name": "KHÈN",
+    "isActive": true,
+    "updatedAt": "2026-10-15T03:30:39.374Z"
+  },
+  {
+    "id": "442e3e65-3f48-4db5-af6e-be2f1ee30d30",
+    "makh": "TG-KS00239",
+    "name": "NHÀ HÀNG HÀNG DƯƠNG (QUẬN 4)",
+    "isActive": true,
+    "updatedAt": "2026-10-15T03:30:39.374Z"
+  },
+  {
+    "id": "fbf65ffe-98d8-420e-b561-dbc4f86e2fd8",
+    "makh": "TG-KS00244",
+    "name": "CALI (BAR) Vinhomes Central Park",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:30:47.090Z"
+  },
+  {
+    "id": "bb5489e8-10bc-4679-ab22-d54486b06460",
+    "makh": "TG-KS00248",
+    "name": "CALI (BAR) NGUYỄN HUỆ",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:31:14.124Z"
+  },
+  {
+    "id": "d843a51e-53df-4cca-a7ca-c36e9cdb9ad6",
+    "makh": "TG-KS01160",
+    "name": "NHÀ HÀNG COCOTTE (NTMK)",
+    "isActive": true,
+    "updatedAt": "2026-10-15T03:30:39.374Z"
+  },
+  {
+    "id": "eae14bdd-5b5b-4822-bad1-e4af6fdad6e3",
+    "makh": "TG-KS01343",
+    "name": "TOMMY PIZZA",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:36:25.624Z"
+  },
+  {
+    "id": "15fbfab8-d319-49cb-8414-1e9a6beae921",
+    "makh": "TG-KS00048",
+    "name": "BẾP CỦA PÂC",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:16:53.625Z"
+  },
+  {
+    "id": "61d64020-388d-47ad-bd94-9962d870af51",
+    "makh": "TG-KS01389",
+    "name": "ZUMWHERE",
+    "isActive": true,
+    "updatedAt": "2026-08-04T12:11:32.836Z"
+  },
+  {
+    "id": "dc5a4c41-9d05-4f76-915a-0d9db04b268a",
+    "makh": "TG-KS01341",
+    "name": "SRFOOD",
+    "isActive": true,
+    "updatedAt": "2026-09-07T08:59:06.170Z"
+  },
+  {
+    "id": "aea3b706-2855-4bad-9e6c-17eda9a2a14e",
+    "makh": "TG-KS00089",
+    "name": "Mộc Nhiên (Q7 Bếp Trung Tâm)",
+    "isActive": true,
+    "updatedAt": "2026-04-16T07:54:46.736Z"
+  },
+  {
+    "id": "39a273a7-e431-45ac-87b1-2563d6dd0a1f",
+    "makh": "TG-KS00439",
+    "name": "KRN (Q1)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "bb3cb8d5-487c-42d8-a259-cf816f054f50",
+    "makh": "TG-KS01342",
+    "name": "MERA' S COFFEE & FOOD",
+    "isActive": true,
+    "updatedAt": "2026-03-29T15:04:41.341Z"
+  },
+  {
+    "id": "5990a659-2147-47b2-b932-f6d804564070",
+    "makh": "TG-KS01357",
+    "name": "Hoàng Yến Bếp Sơ Chế (PRK)",
+    "isActive": true,
+    "updatedAt": "2026-04-20T14:24:42.752Z"
+  },
+  {
+    "id": "c03f290c-c055-4766-a046-9db14a9548fe",
+    "makh": "TG-KS01346",
+    "name": "YORI",
+    "isActive": true,
+    "updatedAt": "2026-05-13T02:31:44.001Z"
+  },
+  {
+    "id": "8317fed0-3573-42ec-aa0c-d01167cfffe2",
+    "makh": "TG-KS01348",
+    "name": "Hoa Phố",
+    "isActive": true,
+    "updatedAt": "2026-05-13T02:33:40.460Z"
+  },
+  {
+    "id": "ca00eef2-6df4-4554-aafe-b65704c1576b",
+    "makh": "TG-KS01351",
+    "name": "88Griddle Korean BBQ",
+    "isActive": true,
+    "updatedAt": "2026-05-13T02:32:36.709Z"
+  },
+  {
+    "id": "ddda3582-00db-4cd2-a5d4-4a22dd0cd82b",
+    "makh": "TG-KS00457",
+    "name": "Nhà Hàng Sepia",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ab5eccbb-300b-4aff-970b-2b3cd1a623b8",
+    "makh": "TG-KS01362",
+    "name": "Kho Tổng LMS",
+    "isActive": true,
+    "updatedAt": "2026-04-29T08:10:16.359Z"
+  },
+  {
+    "id": "bad79090-4bb0-4b30-ab37-b3ab058f199a",
+    "makh": "TG-KS00515",
+    "name": "Khách Sạn HuaZhu (Lầu 15)",
+    "isActive": true,
+    "updatedAt": "2026-04-22T14:51:03.743Z"
+  },
+  {
+    "id": "f4bc7bec-cf43-4f3f-98df-ea913f5e6461",
+    "makh": "TG-KS00323",
+    "name": "NHÀ HÀNG HÀNG DƯƠNG (QUẬN 7) (Đơn tách)",
+    "isActive": true,
+    "updatedAt": "2025-12-01T06:23:48.678Z"
+  },
+  {
+    "id": "fc321782-5f2a-4892-80c6-dc06a5d50695",
+    "makh": "TG-KS01340",
+    "name": "Phúc Vị Lầu",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:37:03.627Z"
+  },
+  {
+    "id": "3e310302-744e-4ced-b89f-ede1706e01d2",
+    "makh": "TG-KS01358",
+    "name": "Hoàng Yến Bếp Bánh (PST)",
+    "isActive": true,
+    "updatedAt": "2026-06-02T12:53:05.505Z"
+  },
+  {
+    "id": "a3c2e4a4-b652-415f-9995-ca5a9e752ee0",
+    "makh": "TG-KS01226",
+    "name": "test",
+    "isActive": false,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f35979e1-ae9f-4bbe-b2ec-05110150eb1a",
+    "makh": "TG-KS00580",
+    "name": "MALAPANDA (Tân Phú)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9b277dc6-263b-4f1c-afdb-39a7e57db1a7",
+    "makh": "TG-KS01356",
+    "name": "NAKED SUSHI (BTT)",
+    "isActive": true,
+    "updatedAt": "2026-09-25T10:52:42.561Z"
+  },
+  {
+    "id": "88bdb277-a896-4781-a122-4c2f6f355645",
+    "makh": "TG-KS01355",
+    "name": "NAKED SUSHI (Nhà Hàng)",
+    "isActive": true,
+    "updatedAt": "2026-09-25T10:52:51.595Z"
+  },
+  {
+    "id": "34cfabef-7620-4448-b351-5cfaea33b240",
+    "makh": "TG-KS01364",
+    "name": "OZZY",
+    "isActive": true,
+    "updatedAt": "2026-05-05T04:06:18.884Z"
+  },
+  {
+    "id": "b667e7e7-a2f3-4463-8235-d32f4ed2059a",
+    "makh": "TG-KS00878",
+    "name": "Loving Hut 468",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f95447b5-923b-4708-b13c-b7bf5c091ca5",
+    "makh": "TG-KS01085",
+    "name": "FS LĐT (Lầu 2)",
+    "isActive": true,
+    "updatedAt": "2026-03-21T02:58:46.191Z"
+  },
+  {
+    "id": "ea222aa9-febd-4a52-aee5-8e864d9cacec",
+    "makh": "TG-KS01452",
+    "name": "SSAMJANG AEON BÌNH DƯƠNG",
+    "isActive": true,
+    "updatedAt": "2026-10-29T08:25:20.655Z"
+  },
+  {
+    "id": "80339626-6ced-4bb6-b01b-ecff8d2e46bc",
+    "makh": "TG-KS01236",
+    "name": "Test",
+    "isActive": true,
+    "updatedAt": "2026-07-08T11:45:15.542Z"
+  },
+  {
+    "id": "e1da8206-26bb-4eb4-8bb5-f34880e08ae8",
+    "makh": "TG-KS00579",
+    "name": "LAHAYE (Chi nhánh HB)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6b55f95e-90e5-4bce-a856-503aec4f3357",
+    "makh": "TG-KS01189",
+    "name": "GRAND HOTEL (Sky Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "596cd043-9cd0-44d5-b451-01e56aa8aa3e",
+    "makh": "TG-KS01178",
+    "name": "GRAND HOTEL (Buffet)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "1534602e-fcd5-46a6-b930-8bdc76839afc",
+    "makh": "TG-KS01211",
+    "name": "GRAND HOTEL (Nhà hàng)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2ebc566f-0582-45f5-8615-324b3fa8434c",
+    "makh": "TG-KS01217",
+    "name": "NHÀ HÀNG NĂM LỬA 18",
+    "isActive": true,
+    "updatedAt": "2026-01-06T07:28:35.990Z"
+  },
+  {
+    "id": "1ec253b6-e478-4b7a-9956-beac1676f1f8",
+    "makh": "TG-KS01267",
+    "name": "Khách Sạn HuaZhu (Test)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7fc027d8-f115-4171-9a51-9b6a0972fed7",
+    "makh": "TG-KS01198",
+    "name": "Nhà hàng ROKA FELLA",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3295c59c-13b1-4354-92be-9cedd9360f1c",
+    "makh": "TG-KS00352",
+    "name": "Nhà Hàng NONG (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "afef4e4e-ffd4-4d0d-b4eb-87c8aafc4f27",
+    "makh": "TG-KS01378",
+    "name": "PANDAN LEAF",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:29:27.034Z"
+  },
+  {
+    "id": "5a03756b-fa9c-497f-b298-f478a65c071e",
+    "makh": "TG-KS00544",
+    "name": "NISO Thảo Điền (Xưởng kem)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "17019e1d-0fe7-46c2-a237-9cb10855e064",
+    "makh": "TG-KS00534",
+    "name": "RUNAM TRẦN NGỌC DIỆN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7516bea5-bc8a-47c6-a836-0be8666458b1",
+    "makh": "TG-KS01167",
+    "name": "LAHAYE (Chi nhánh Sala)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2c111968-9e9b-4128-bf10-d2baf4d5370d",
+    "makh": "TG-KS01130",
+    "name": "Nhà hàng Cơm Bắc",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "133f717a-341c-4190-a0e8-d25f261b69f2",
+    "makh": "TG-KS00541",
+    "name": "RUNAM TRẦN NGỌC DIỆN (Test món)",
+    "isActive": true,
+    "updatedAt": "2025-12-01T06:23:48.618Z"
+  },
+  {
+    "id": "e3db584d-97e4-46ff-8aac-75e5cc9bebd0",
+    "makh": "TG-KS00029",
+    "name": "NISO (Tách)",
+    "isActive": true,
+    "updatedAt": "2025-12-01T06:23:48.651Z"
+  },
+  {
+    "id": "e2f94dc2-aff5-415e-92b5-7f78816c3202",
+    "makh": "TG-KS00548",
+    "name": "NHÀ HÀNG PAPER & I 1 (ĐƠN TEST)",
+    "isActive": false,
+    "updatedAt": "2025-12-01T06:23:48.666Z"
+  },
+  {
+    "id": "f97f1518-8a03-45b5-b4e6-c542ca529ca0",
+    "makh": "TG-KS01209",
+    "name": "GRAND HOTEL (Spa)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "84607c40-79f0-43f4-ae24-31c764c11daf",
+    "makh": "TG-KS00526",
+    "name": "LONGWANG 8",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5734de37-de26-4bc9-be06-55c1f4b91710",
+    "makh": "TG-KS00056",
+    "name": "BÒ TƠ Q7",
+    "isActive": true,
+    "updatedAt": "2026-01-20T16:53:58.821Z"
+  },
+  {
+    "id": "07081c35-3fae-46e5-86fe-c3f62394148f",
+    "makh": "TG-KS00556",
+    "name": "TTC (Tách)",
+    "isActive": true,
+    "updatedAt": "2026-07-26T14:45:22.120Z"
+  },
+  {
+    "id": "f0a57e57-2492-40e7-8d78-bc4dcc62b13d",
+    "makh": "TG-KS01199",
+    "name": "TTC (Tách 2)",
+    "isActive": true,
+    "updatedAt": "2026-07-26T14:45:30.200Z"
+  },
+  {
+    "id": "d2a2fc2f-bae4-4457-b67e-b8ecfcdb8df0",
+    "makh": "TG-KS01252",
+    "name": "Siêu Thị CoCo Mart",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "83ec9f0c-64c2-4c9f-9153-f10aac7d1684",
+    "makh": "TG-KS01251",
+    "name": "NHÀ HÀNG GOLDEN BAY",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "cad063ee-309f-46ef-8a82-5465e6bcca49",
+    "makh": "TG-KS01366",
+    "name": "BIG NIGHT OUT",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:32:48.563Z"
+  },
+  {
+    "id": "262aaf2b-3274-4b94-a0a8-a071688d65b4",
+    "makh": "TG-KS01183",
+    "name": "MANMARU (Lê Văn Sỹ)",
+    "isActive": true,
+    "updatedAt": "2026-08-13T20:32:09.332Z"
+  },
+  {
+    "id": "a112dc15-ed8e-408c-9c2e-78ef985dae45",
+    "makh": "TG-KS01180",
+    "name": "TIANLONG 01 (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "81763c6e-a3b9-4719-97fb-98cac76e0e14",
+    "makh": "TG-KS01207",
+    "name": "CÔNG TY TNHH NAP SAIGON (Q3)",
+    "isActive": true,
+    "updatedAt": "2026-03-11T11:54:55.588Z"
+  },
+  {
+    "id": "9e2154d2-9570-424a-9786-3870ef7d423d",
+    "makh": "TG-KS01338",
+    "name": "STAR GAMING",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:37:32.707Z"
+  },
+  {
+    "id": "750a1a69-bed9-4d90-8865-4181db35451c",
+    "makh": "TG-KS00484",
+    "name": "LA MAISON",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "749874f1-1237-448c-9beb-ef1150831b3f",
+    "makh": "TG-KS01279",
+    "name": "Nhà Hàng Cửu Lạc",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:45:13.966Z"
+  },
+  {
+    "id": "73b3eec4-830d-4894-a8b1-d94019bd9b18",
+    "makh": "TG-KS00584",
+    "name": "TIỆM BÁNH DAEBAK",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e1e2d101-9311-45db-bd60-927db0d97ba4",
+    "makh": "TG-KS00785",
+    "name": "HUỆ QUANG CHAY Q3",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a56dfec8-24a1-4dbd-8c3d-48643afd6d75",
+    "makh": "TG-KS01372",
+    "name": "LACASA (Bếp Ốc)",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:31:35.719Z"
+  },
+  {
+    "id": "e00b361d-ada7-4a90-b6ae-87a7ca4e4e33",
+    "makh": "TG-KS01274",
+    "name": "Hyakumi Ramen 5",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:45:41.251Z"
+  },
+  {
+    "id": "bb3eda48-f998-4cda-a3e1-8c2ababbccd1",
+    "makh": "TG-KS00836",
+    "name": "Nhà Hàng The Rán",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3c60d247-c4ae-4893-ae88-088ea9ac1994",
+    "makh": "TG-KS00984",
+    "name": "ASIANA PLAZA (Bình Thạnh)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7ebcd084-d287-47d6-bff2-6efb34b92bda",
+    "makh": "TG-KS00983",
+    "name": "ASIANA PLAZA (Tân Phú)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "cfa446da-9e3b-4e3e-8b8c-a1870a522db4",
+    "makh": "TG-KS01361",
+    "name": "YAKIMONO (Gigamall)",
+    "isActive": true,
+    "updatedAt": "2026-05-05T03:57:58.441Z"
+  },
+  {
+    "id": "20b6313c-2544-4366-8894-952d0c694590",
+    "makh": "TG-KS01072",
+    "name": "Deja Vu",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3b41165d-ac08-44b9-a4a5-b613a2032ff3",
+    "makh": "TG-KS01126",
+    "name": "Tiệm Bánh Kica",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9699aa22-2e90-4062-b557-38307e81c088",
+    "makh": "TG-KS00598",
+    "name": "Hàn Quốc ilmirack (0782844630)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9cacce29-1ba1-4790-a41c-eba55168ae7d",
+    "makh": "TG-KS00458",
+    "name": "TH Group",
+    "isActive": true,
+    "updatedAt": "2026-03-23T02:22:53.147Z"
+  },
+  {
+    "id": "15ae57a6-6269-44af-bfa3-7ac3ad05e54b",
+    "makh": "TG-KS00416",
+    "name": "Công Ty VITACO",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6195a24b-6fc0-425b-9957-48f5455282bb",
+    "makh": "TG-KS00329",
+    "name": "SPA BAR (ĐXH)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2ba0d472-e0d8-48c7-8a88-1ac2f3b02b3c",
+    "makh": "TG-KS00057",
+    "name": "5G BIA VÀ MỒI",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f93045b5-fa4e-4a0e-aaa7-58dc4fb9b84a",
+    "makh": "TG-KS00034",
+    "name": "NOT ONLY",
+    "isActive": true,
+    "updatedAt": "2026-03-21T03:18:10.498Z"
+  },
+  {
+    "id": "79962364-d808-42df-a0e6-bbabb37f5ced",
+    "makh": "TG-KS00460",
+    "name": "Little India Restaurant",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "0c03cc22-aa46-405f-89f0-688e2ca8a5f1",
+    "makh": "TG-KS00682",
+    "name": "KOKOMART",
+    "isActive": true,
+    "updatedAt": "2026-03-23T02:07:29.709Z"
+  },
+  {
+    "id": "0afe7a69-60c6-4ae1-a593-b1bd86745396",
+    "makh": "TG-KS00205",
+    "name": "Mì quảng ếch Bếp Trang",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "aa965ed6-137d-455a-ad19-d0fa6919cc42",
+    "makh": "TG-KS00491",
+    "name": "NHÀ GỖ (NV)",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:29:49.394Z"
+  },
+  {
+    "id": "a5d5f500-213f-460f-8aa1-dbc5fa093947",
+    "makh": "TG-KS00443",
+    "name": "Cason Caphe (Nguyễn Siêu)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "84236d9a-64b0-4986-9d80-055e98f8b866",
+    "makh": "TG-KS01262",
+    "name": "TIANLONG 06 (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ec4f571f-c9df-4d05-9ebc-78fdee405743",
+    "makh": "TG-KS00578",
+    "name": "Catch Up Coffee Thảo Điền",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "0d477157-f3b3-42cc-90aa-49c27dad2a6f",
+    "makh": "TG-KS01271",
+    "name": "Hyakumi Ramen 2",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6ec46783-d98a-4e56-a70b-6fb7a8e9eeed",
+    "makh": "TG-KS01284",
+    "name": "Hộ Kinh Doanh GO ON",
+    "isActive": true,
+    "updatedAt": "2026-01-06T07:09:13.826Z"
+  },
+  {
+    "id": "6cf13fe6-6fe0-42c4-bf6f-17273c003d39",
+    "makh": "TG-KS00582",
+    "name": "HUAZHU (ĐƠN TÁCH)",
+    "isActive": true,
+    "updatedAt": "2026-01-06T07:46:11.205Z"
+  },
+  {
+    "id": "c1f9a250-f5f3-4f3d-b224-4d5aa7e3fd72",
+    "makh": "TG-KS00538",
+    "name": "NGƯU ĐỈNH KÝ ( ĐƠN TÁCH)",
+    "isActive": true,
+    "updatedAt": "2025-12-01T06:23:48.628Z"
+  },
+  {
+    "id": "e038daf9-8b10-4c9f-ba27-f7f9aabb9137",
+    "makh": "TG-KS00431",
+    "name": "Lục Đỉnh Ký (Test)",
+    "isActive": true,
+    "updatedAt": "2025-12-15T07:38:55.749Z"
+  },
+  {
+    "id": "640a8108-c283-4219-94d0-be818d155313",
+    "makh": "TG-KS00109",
+    "name": "HOÀNG TÍN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "122d1321-f228-4215-aae0-1d30ae973997",
+    "makh": "TG-KS00084",
+    "name": "BÒ TƠ Q3 (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ecaa0499-b465-4602-90e1-26c8dbfe92ce",
+    "makh": "TG-KS00589",
+    "name": "BA GÁC",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "126b5f91-af19-41e1-a414-6bf7aaa2d49c",
+    "makh": "TG-KS00251",
+    "name": "Hương Xưa",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ba3b7ebe-e9d5-47d4-b1dd-d68f448d3e8f",
+    "makh": "TG-KS00512",
+    "name": "ITM CAFE (Bếp)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2a8abbd8-8d24-4f34-8897-bd6398fe0a8b",
+    "makh": "TG-KS01314",
+    "name": "NHÀ HÀNG ĐÔNG DƯƠNG (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6dff5c95-006a-46d6-906a-22a7095e118c",
+    "makh": "TG-KS00072",
+    "name": "NOT ONLY Bar",
+    "isActive": true,
+    "updatedAt": "2026-03-21T03:17:27.305Z"
+  },
+  {
+    "id": "65d72349-7dfb-4f5d-8146-7e38bfa9837e",
+    "makh": "TG-KS00108",
+    "name": "ỐC GẠO",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "67818b12-efd3-4833-8add-c7be34cc707b",
+    "makh": "TG-KS00055",
+    "name": "FRANCIS",
+    "isActive": true,
+    "updatedAt": "2026-10-12T05:16:26.582Z"
+  },
+  {
+    "id": "d6a3ba22-4a87-4eeb-b925-9f11930fd097",
+    "makh": "TG-KS00064",
+    "name": "FRANCIS BAR",
+    "isActive": true,
+    "updatedAt": "2026-10-12T05:16:18.084Z"
+  },
+  {
+    "id": "a4cbed5d-1689-4ecc-8b9f-43a254a6a053",
+    "makh": "TG-KS00104",
+    "name": "TOPPING VILLA",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "1db3ef9c-f0ba-4516-8179-b9247e156899",
+    "makh": "TG-KS00100",
+    "name": "VUA CÁ NƯỚNG",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "023ec7aa-9316-4f9c-8aa0-414ef4712d19",
+    "makh": "TG-KS00071",
+    "name": "PHI PHỐ BIỂN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "99e82ff7-578f-43a3-8e71-b8d5e3f9e56a",
+    "makh": "TG-KS00053",
+    "name": "SÔNG QUÊ 2",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "667fc90f-1aff-4ebd-9010-3e22b2ede280",
+    "makh": "TG-KS00051",
+    "name": "ỤT UT (TS)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b928dc84-1bdd-464e-976f-7cd656b8b7a8",
+    "makh": "TG-KS00041",
+    "name": "BEER 300",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f9e9aea7-5122-4fcf-b0f2-af3c7e8a2e67",
+    "makh": "TG-KS00038",
+    "name": "ỤT ỤT MM1",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ad1f23c0-5dd6-4821-b395-40cb5c26eacb",
+    "makh": "TG-KS00037",
+    "name": "ỤT ỤT 47",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b4a0f53b-3222-4e51-98aa-0550d2c09e73",
+    "makh": "TG-KS00022",
+    "name": "CIAO ESTELLA",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "18a0d2e8-b704-4e9f-b82e-f6bf25266b46",
+    "makh": "TG-KS00021",
+    "name": "Runam Noro Lane",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "dd523a62-327d-429c-8875-75313a65411a",
+    "makh": "TG-KS00019",
+    "name": "NISO Thảo Điền",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d1524e9e-61e9-46c8-9605-9181c452961c",
+    "makh": "TG-KS00018",
+    "name": "Runam Chipmong",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7bdb0d14-0428-443f-b21a-4d7656def8a2",
+    "makh": "TG-KS00012",
+    "name": "RUNAM VINCOM Q9",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "4ca29add-a2b0-4283-b1fa-ee2b74c2151a",
+    "makh": "TG-KS00011",
+    "name": "RUNAM D'OR",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "de21ce67-f873-480b-aa7b-1858eeadb413",
+    "makh": "TG-KS00047",
+    "name": "IBUKI",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "944eca9f-eca0-4e7d-bc34-19b5122036c1",
+    "makh": "TG-KS00238",
+    "name": "NHÀ HÀNG HÀNG DƯƠNG (QUẬN 7)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d53a2bdc-03a5-4bba-9f5f-f84599f3279f",
+    "makh": "TG-KS00183",
+    "name": "Limited Karaoke",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "13d3ab87-ec8e-41ab-a93b-7fdeb8cc0063",
+    "makh": "TG-KS00146",
+    "name": "DÊ CUA 245",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "60d6d174-1e06-4d4b-8f80-1767b5874897",
+    "makh": "TG-KS00143",
+    "name": "DÊ CUA PXL",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6a67fa5f-9120-4f96-946d-15412fbb4780",
+    "makh": "TG-KS00142",
+    "name": "DANH HOA KÝ (Q3)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b23db577-cbda-4276-8ad2-14ebdab6e654",
+    "makh": "TG-KS00135",
+    "name": "LION CITY (HỘI CHỢ)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "13f685b0-95c4-42f8-89d9-3d0d8c8b6a48",
+    "makh": "TG-KS00131",
+    "name": "The Gangs Hỏa Xa (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7c36b470-8a4a-4f88-9a62-a608d1ce9bd4",
+    "makh": "TG-KS00114",
+    "name": "EHG(Canteen)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c7132d5b-57b6-4c91-aa91-767ce53dcb1e",
+    "makh": "TG-KS00113",
+    "name": "CHAY XANH (Tân Bình)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "0d54cd5e-7329-4c9d-a67b-0a34407a4635",
+    "makh": "TG-KS00112",
+    "name": "CHAY XANH (Q2)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "61546f44-3b4b-4860-b525-b9b458c93d1f",
+    "makh": "TG-KS00171",
+    "name": "NOT ONLY (2)",
+    "isActive": true,
+    "updatedAt": "2026-03-21T03:17:48.732Z"
+  },
+  {
+    "id": "f7357b3c-3241-4632-a1a1-c24b6707b2e2",
+    "makh": "TG-KS00173",
+    "name": "Nhà hàng 12C",
+    "isActive": true,
+    "updatedAt": "2026-03-23T02:20:27.808Z"
+  },
+  {
+    "id": "be0049ae-a09e-4be8-8416-5fec1e6429d7",
+    "makh": "TG-KS00082",
+    "name": "NHÀ HÀNG PHƯƠNG ĐÔNG (2)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e6b737b9-55d7-4c83-8520-5952e4485694",
+    "makh": "TG-KS00060",
+    "name": "VIỆT PHỐ Tạp vụ 69",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e4345384-e360-45c9-996e-5fb37105ebba",
+    "makh": "TG-KS00059",
+    "name": "VIỆT PHỐ Nhân viên",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d8e5f7fd-ae7c-4347-b07d-6fefc3ab3c44",
+    "makh": "TG-KS00040",
+    "name": "BEER 01 (LNC)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "840c6248-03ee-4969-8fad-e0a14ca99012",
+    "makh": "TG-KS00207",
+    "name": "Hồi Ức 1988",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "02f57b49-2734-4d92-988a-2fac2a5fbbfa",
+    "makh": "TG-KS00170",
+    "name": "NHÀ HÀNG BA GÁC (THẢO ĐIỀN)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5d88b08e-35b1-497e-8381-c630e54c7642",
+    "makh": "TG-KS00169",
+    "name": "ẨM THỰC KHÁNH HÂN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ef1286af-0e8b-4fb7-b2e1-32f712b2c038",
+    "makh": "TG-KS00168",
+    "name": "NHÀ HÀNG BA GÁC (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d8373f9c-31dd-432f-93f9-62f3727c5c50",
+    "makh": "TG-KS00152",
+    "name": "TOPPING BEEF ĐỘC LẬP (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a6db021f-bb1b-4839-86a2-94bd7e3b6d3b",
+    "makh": "TG-KS00077",
+    "name": "HERE & NOW (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-05-20T02:42:45.413Z"
+  },
+  {
+    "id": "bf69eedf-3740-48a3-9a29-5590e40fd2c4",
+    "makh": "TG-KS00150",
+    "name": "TOPPING BEEF DIAMOND (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "81daadbc-6dd7-4656-97a6-f43a207a184d",
+    "makh": "TG-KS00148",
+    "name": "HUM MẶN MÒI TAO ĐÀN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e43cef08-6dd5-49ed-9b7a-5c7d3c354e0e",
+    "makh": "TG-KS00145",
+    "name": "DÊ CUA THỦ ĐỨC",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6c4161f4-f52c-4ed8-9214-68e18ec1ab8c",
+    "makh": "TG-KS00134",
+    "name": "The Gangs Urban (NV)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "54411618-5e43-4b01-a2f7-926623a86573",
+    "makh": "TG-KS00130",
+    "name": "The Gangs Urban (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e40b21c6-f78f-4366-8a94-ce6a6e25dbae",
+    "makh": "TG-KS00127",
+    "name": "The Gangs Hỏa Xa (NV)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "cf9f5689-fbc6-4ed1-87f9-031dcb853d3c",
+    "makh": "TG-KS00126",
+    "name": "The Gangs Central",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6edd18ae-40e6-422e-9e15-a717cd64414f",
+    "makh": "TG-KS00124",
+    "name": "The Gangs Hỏa Xa",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "09da4323-bcd5-4716-a01f-1a8162c94376",
+    "makh": "TG-KS00081",
+    "name": "LẨU NARO",
+    "isActive": true,
+    "updatedAt": "2026-04-16T07:55:36.313Z"
+  },
+  {
+    "id": "e932d96f-d5fe-49df-bdaf-d1ba6f533af7",
+    "makh": "TG-KS00067",
+    "name": "BÒ TƠ Q3 (NV)",
+    "isActive": true,
+    "updatedAt": "2026-10-15T03:30:39.374Z"
+  },
+  {
+    "id": "514c7060-c0db-4c91-b78e-d4404200cb42",
+    "makh": "TG-KS00049",
+    "name": "VINFFOOD (S301)",
+    "isActive": true,
+    "updatedAt": "2026-10-15T03:30:39.374Z"
+  },
+  {
+    "id": "5600e76b-a3ee-4c57-bf53-3bb358b85b38",
+    "makh": "TG-KS00123",
+    "name": "EHG (Sky Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c5b0cc85-9e66-4a81-b798-e2fc6e2ebeaf",
+    "makh": "TG-KS01419",
+    "name": "VINFFOOD (S501)",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:14:00.617Z"
+  },
+  {
+    "id": "652e7e7a-e0b5-42c0-8dcb-07d2692aa1c7",
+    "makh": "TG-KS00121",
+    "name": "EHG (Buffet)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a629f324-d553-48b0-afe3-298f4c5392de",
+    "makh": "TG-KS00116",
+    "name": "TRIPPLE E HOTEL",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "eff4211f-f9a1-4621-9be5-1db203c7ae49",
+    "makh": "TG-KS00115",
+    "name": "CHAY XANH (PNL)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "739815e6-5d29-4ef0-a3d4-2ddee90fb87c",
+    "makh": "TG-KS00092",
+    "name": "LEMON DE STEAK",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a0eeba29-dbce-4092-a50b-36d862bb7294",
+    "makh": "TG-KS00090",
+    "name": "BENJI DINING (TẦNG 5)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7e6afa66-8bf2-4a9a-9fb7-36a04c99d56f",
+    "makh": "TG-KS00256",
+    "name": "Quán Cỏ Lau (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "669ad6fb-c9b1-4617-b653-cc941bca2f92",
+    "makh": "TG-KS00233",
+    "name": "NHÀ HÀNG ISSHIN QUẬN 7",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6cd6c692-0593-4bf7-b916-147a2ede8af9",
+    "makh": "TG-KS00230",
+    "name": "NHÀ HÀNG DOOKKI",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "41d7f0b5-8049-48db-af84-90eb6ddab53b",
+    "makh": "TG-KS00229",
+    "name": "Hủ Tiếu Chay Nhân Tâm (Q3)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "0eb5cbf6-931f-498a-8388-52130c751306",
+    "makh": "TG-KS00220",
+    "name": "NHÀ HÀNG CHAY BODHI",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e3771fc1-9d7e-47af-910f-8d2022352c0a",
+    "makh": "TG-KS00219",
+    "name": "LION CITY (BUFFET)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "af4acd4b-ade3-47fb-9cdb-76e48c298e47",
+    "makh": "TG-KS00201",
+    "name": "NHÀ HÀNG BA GÁC (LÊ QUÝ ĐÔN)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "45a65678-fb77-4b75-95e7-b9e7c06d64e0",
+    "makh": "TG-KS00199",
+    "name": "LIMITED KARAOKE (ĐƠN BẾP)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "4727429a-1272-4588-a9e9-89eabecfa51d",
+    "makh": "TG-KS00181",
+    "name": "Chuỗi siêu thị Kmaket",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "036ded8c-a9ab-4d0b-b18a-daa0c04aaea8",
+    "makh": "TG-KS00261",
+    "name": "CALI (BAR) XVNT",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:31:39.936Z"
+  },
+  {
+    "id": "c566d8da-cfb2-4f03-8bba-0cf7837e7321",
+    "makh": "TG-KS00264",
+    "name": "CALI (BẾP) NGUYỄN THỊ NHỎ",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:32:22.337Z"
+  },
+  {
+    "id": "ce4d8f19-b2e9-44a2-bd7f-623845b14e02",
+    "makh": "TG-KS00269",
+    "name": "CALI (BAR) PHAN XÍCH LONG",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:33:04.510Z"
+  },
+  {
+    "id": "0894dfdf-8b71-442d-a82c-498dc22032fc",
+    "makh": "TG-KS00265",
+    "name": "CALI (BAR) NGUYỄN THỊ NHỎ",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:32:31.043Z"
+  },
+  {
+    "id": "babb11d9-d221-4b56-a23c-97de8b3a0b3a",
+    "makh": "TG-KS00107",
+    "name": "STEERMAN",
+    "isActive": true,
+    "updatedAt": "2026-03-19T13:54:04.925Z"
+  },
+  {
+    "id": "11618003-11e3-4d2d-86fa-999ba784e986",
+    "makh": "TG-KS00119",
+    "name": "TRIPPLE E HOTEL(2)",
+    "isActive": true,
+    "updatedAt": "2026-03-21T04:18:26.739Z"
+  },
+  {
+    "id": "8a7121d7-238e-4ab3-8c39-f29b30ce53e4",
+    "makh": "TG-KS00260",
+    "name": "CALI (BẾP) XVNT",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:31:30.833Z"
+  },
+  {
+    "id": "56a1ba0a-b8fb-4207-8c18-8249c4a474c7",
+    "makh": "TG-KS00176",
+    "name": "NHÀ HÀNG BA GÁC (THẢO ĐIỀN) BAR",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d870a944-f61f-4b5f-94f3-d250b92da5a0",
+    "makh": "TG-KS00165",
+    "name": "EHG (CLOUND NINE)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c29a9774-8186-4c46-97f1-b32e18d70564",
+    "makh": "TG-KS00162",
+    "name": "EHG (spa)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e522739f-a021-41de-9155-d7583fdf4f12",
+    "makh": "TG-KS00370",
+    "name": "BẾP NHÀ CÔ VI",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a8a52db7-4d35-4b72-aea8-07f94d10727d",
+    "makh": "TG-KS00363",
+    "name": "BẾP NHÀ CÔ VI",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "4bef428e-0e41-48cd-9a10-805fd5e77f78",
+    "makh": "TG-KS00360",
+    "name": "Nhà hàng G186",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "0e68d8c2-c9bb-403c-aa98-c17ffc9def54",
+    "makh": "TG-KS00331",
+    "name": "Hệ Thống Suối Tiên (Phố Lẩu)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7b01d833-b276-4bfa-b43f-96e8864f5f36",
+    "makh": "TG-KS00330",
+    "name": "Hệ Thống Suối Tiên (Phù Đổng 2)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2520ba60-859b-4650-90aa-277984d3d23b",
+    "makh": "TG-KS00313",
+    "name": "Nhà Hàng Greenery Salad",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6cc265a8-91b1-44b6-ab73-244edca898df",
+    "makh": "TG-KS00312",
+    "name": "La Yves Restaurant",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9063840f-30b7-4157-ad93-bebd3bdb9bc4",
+    "makh": "TG-KS00310",
+    "name": "Chamie Steak (Bắc Hải)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9cf0fb45-117e-4c47-8aa0-d52b048120d9",
+    "makh": "TG-KS00308",
+    "name": "Nhà Hàng Thái (MAMA Thái)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9d28efaa-eea8-4414-9c2c-a588c7344012",
+    "makh": "TG-KS00307",
+    "name": "Nhà Hàng Res 140",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5da9fa2d-524c-484d-a229-b4bbc77cba8c",
+    "makh": "TG-KS00306",
+    "name": "Pà Pá Kitchen (Q2)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d4bf1c40-0e33-41b6-8e3a-649827ef7407",
+    "makh": "TG-KS00304",
+    "name": "NHÀ HÀNG PHƯƠNG ĐÔNG (1)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "bb285abe-3e57-4d1a-ba2f-c7f42b86aa12",
+    "makh": "TG-KS00303",
+    "name": "Cửa hàng tự chọn K-Market Sadora",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "65b7337b-3961-4919-9f4e-3b68a0ae46b4",
+    "makh": "TG-KS00284",
+    "name": "CƠM VILLA 79",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "39a970c1-a02a-4381-9107-e1b99c27c682",
+    "makh": "TG-KS00280",
+    "name": "Ẩm Thực Phố Việt",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a6d69e0b-d523-4d02-b6dc-e69b6cd2b02b",
+    "makh": "TG-KS00255",
+    "name": "EHG Bếp Lê Anh Xuân",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "8370f041-e0bc-4383-aabc-37ebd7e51322",
+    "makh": "TG-KS00225",
+    "name": "Nhà Hàng 56",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3630d099-d7e4-4583-9c60-145ea6bc98fd",
+    "makh": "TG-KS00191",
+    "name": "GOD MOTHER (CHI NHÁNH LÊ LỢI)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "1614f141-a699-467c-8c3e-713ee5b15c09",
+    "makh": "TG-KS00391",
+    "name": "CHAY AN PHƯỚC",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "fe49d75f-78fb-49f2-b721-d5144045fde9",
+    "makh": "TG-KS00389",
+    "name": "Nhà hàng Samyan",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "cd1b8506-0fd1-41e7-93d3-376227b67cfd",
+    "makh": "TG-KS00387",
+    "name": "NHÀ HÀNG CHAY MIRAI",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6eac4066-755b-455c-b304-6d9c23d7896b",
+    "makh": "TG-KS00377",
+    "name": "Hoàng Yến Buffet (BTP)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3a868100-dd38-4ff7-be2e-be76feee1285",
+    "makh": "TG-KS00368",
+    "name": "Nhà Hàng IBIERO CRAFT BEER",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "61d7e3e0-8aad-4f8d-8de9-ffb18db5e82d",
+    "makh": "TG-KS00364",
+    "name": "HỘI ÁI HỮU NHÀ HÀNG HCM",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6cb708c3-ac2c-49fa-9565-77a033d37dec",
+    "makh": "TG-KS00356",
+    "name": "TOKYO DELI",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7ac23297-4ae4-4648-bf03-2593b7e9fffa",
+    "makh": "TG-KS00339",
+    "name": "LONGWANG 5",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9335180d-3d52-42b2-9379-66c905d6dacf",
+    "makh": "TG-KS00340",
+    "name": "LONGWANG 5 (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "dc4e2213-559d-4f99-87e7-02594dcadb82",
+    "makh": "TG-KS00337",
+    "name": "LONGWANG 4",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "0c71dbb2-022e-42cb-92b1-02317d95f6c7",
+    "makh": "TG-KS00335",
+    "name": "LONGWANG 2",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "41fa276b-11d1-40b6-b652-e39b0b4065f5",
+    "makh": "TG-KS00336",
+    "name": "LONGWANG 2 (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6e70d490-2d5e-4efb-b33c-ae5fdf03ad8c",
+    "makh": "TG-KS00286",
+    "name": "LONGWANG 3",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "87e01696-a51e-4f77-9ed7-5d8d2ec44957",
+    "makh": "TG-KS00334",
+    "name": "LONGWANG 1 (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e37448c2-b9b2-4385-8045-5074a313f16a",
+    "makh": "TG-KS00292",
+    "name": "Urban Hood (Bếp)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d5b27c63-e377-4a51-abd3-ef7ac42099a1",
+    "makh": "TG-KS00068",
+    "name": "BIA TUYẾT (BT)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "93b85585-7167-48f5-95e0-d773a0391d97",
+    "makh": "TG-KS00341",
+    "name": "LONGWANG 6",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "283bc54d-35c5-4b07-8e86-307ca23db961",
+    "makh": "TG-KS00226",
+    "name": "ẨM THỰC SÂN VƯỜN PON",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6c1853bd-9104-4431-924c-f883d3f6672c",
+    "makh": "TG-KS00451",
+    "name": "QAT Thuần Chay",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6f007766-a1d0-4c53-a21a-934d1965bdb5",
+    "makh": "TG-KS00450",
+    "name": "Hoàng Yến Buffet Premier (TIE)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b0df3746-4ec8-498f-ba6b-77afc3a1aab7",
+    "makh": "TG-KS00246",
+    "name": "CALI (BAR) LÊ THÁNH TÔN",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:30:55.590Z"
+  },
+  {
+    "id": "cdd6d1ea-e172-47bf-9075-ec3b9169e8ad",
+    "makh": "TG-KS00242",
+    "name": "CALI (NGUYỄN CHÍ THANH)",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:30:12.580Z"
+  },
+  {
+    "id": "60e00af1-b573-4c32-a6c3-5c4c0c384fd2",
+    "makh": "TG-KS00442",
+    "name": "Nhà hàng A Chan",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2926ea9e-de09-4a78-8dbb-d949521b9bd9",
+    "makh": "TG-KS00433",
+    "name": "Nghiên Kitchen",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b789ecf9-f2e0-47f2-8c8c-851c165c5763",
+    "makh": "TG-KS00430",
+    "name": "99 Soul",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "80172c76-61d4-4692-8748-11dea3f75b74",
+    "makh": "TG-KS00424",
+    "name": "Bản Rau - Buffet Lẩu Nấm",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "422426fb-7e17-4642-a51c-81504bbf1b6c",
+    "makh": "TG-KS00420",
+    "name": "Nhà Hàng Lá House (CMTT)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6d2a4969-0257-4c18-b541-2fd5a3283ac3",
+    "makh": "TG-KS00403",
+    "name": "WOW CHICKEN (Q1)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "38d46184-82ec-45ec-95e7-fb214e38b35b",
+    "makh": "TG-KS00402",
+    "name": "WOW CHICKEN (BTT)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f05d7750-c478-47d7-9f6d-77ad3f76917c",
+    "makh": "TG-KS00401",
+    "name": "WOW CHICKEN (Q2) (2)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c938b47c-86bf-4c19-87d0-fe9b6736f288",
+    "makh": "TG-KS00399",
+    "name": "NHÀ HÀNG WIN 66",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "0c51b8bc-0b57-4190-8c84-1e3cfb6baeb6",
+    "makh": "TG-KS00393",
+    "name": "LONGWANG 7 (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "91a3fea6-83ba-4cc8-8ca8-9a072966281c",
+    "makh": "TG-KS00291",
+    "name": "BÒ TƠ BÌNH THẠNH (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3dc374b7-b792-42d3-87f0-a7738b5a8e97",
+    "makh": "TG-KS00536",
+    "name": "CƠM NIÊU PHỐ NÚI (Q1) (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a1ec9277-344b-4022-9185-538dc179e17d",
+    "makh": "TG-KS00520",
+    "name": "Jin Din Rou (Vincom)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9d85f684-a1db-40df-a9b4-45ab31713d84",
+    "makh": "TG-KS00516",
+    "name": "SIK DAK FOOK (từ thiện)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "de0e35a5-dac4-4108-a4f8-47df65ff3064",
+    "makh": "TG-KS00513",
+    "name": "ITM CAFE (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "1ed3f330-0e07-4ab1-b942-33b4c70f8f4a",
+    "makh": "TG-KS00407",
+    "name": "Le Monde Steak (PXL)",
+    "isActive": true,
+    "updatedAt": "2026-02-05T15:46:55.806Z"
+  },
+  {
+    "id": "8c7e6f27-5146-424c-9701-3b1083639b69",
+    "makh": "TG-KS00415",
+    "name": "Sân Golf Kỳ Hòa",
+    "isActive": true,
+    "updatedAt": "2026-06-02T03:05:22.447Z"
+  },
+  {
+    "id": "9c65934a-7a3a-4191-9d78-6eceb048a6af",
+    "makh": "TG-KS00419",
+    "name": "Palsaik Korean BBQ",
+    "isActive": true,
+    "updatedAt": "2026-03-21T03:13:17.732Z"
+  },
+  {
+    "id": "f85c7e4b-52d7-4866-a4d5-2499fd96d9eb",
+    "makh": "TG-KS00441",
+    "name": "ACECOOK (KCX Tân Thuận)",
+    "isActive": true,
+    "updatedAt": "2026-03-21T04:31:44.810Z"
+  },
+  {
+    "id": "66b49911-25da-4b43-ba71-2ba962a62cca",
+    "makh": "TG-KS00032",
+    "name": "MỘC NHIÊN (SVH)",
+    "isActive": true,
+    "updatedAt": "2026-04-16T07:55:15.827Z"
+  },
+  {
+    "id": "37aa8a18-f5ea-4932-af54-a68938c1e9ca",
+    "makh": "TG-KS00504",
+    "name": "Hoàng Yến (Kho Q9)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "db9e488d-5be5-4ca4-8179-89a57a9a264f",
+    "makh": "TG-KS00500",
+    "name": "CĂN TIN NGỌC LAN (Bếp Bên Trái)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "22254c88-302b-4730-9149-3801e0716827",
+    "makh": "TG-KS00499",
+    "name": "CƠM NIÊU NGỌC LAN (Bếp Tay Phải)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "66e92a9c-833f-471a-82a2-f6298f338bdb",
+    "makh": "TG-KS00496",
+    "name": "VƯỜN NGỌC LAN (Bếp Tay Trái)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3cd54ca4-f6c4-4264-b2a5-fe42d4e7c613",
+    "makh": "TG-KS00487",
+    "name": "SIK DAK FOOK (Lầu 2) (Dimsum)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "74372958-2fbc-4515-a06b-70c561753e6c",
+    "makh": "TG-KS00482",
+    "name": "99 Soul (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2d5f2316-6b3a-4c74-a435-20d98738f086",
+    "makh": "TG-KS00479",
+    "name": "Panna",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "bcb925be-95ab-4b97-98a2-db8b87624abc",
+    "makh": "TG-KS00478",
+    "name": "Khách Sạn HuaZhu",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "1329e96b-62ea-4279-b3a6-651f8bf51a9d",
+    "makh": "TG-KS00467",
+    "name": "Hoàng Yến Buffet (BVH)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b4d27dfa-22b9-441d-91cc-eb90b841e5d0",
+    "makh": "TG-KS00465",
+    "name": "Trống Cơm - Chảo Cá (CRE)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c023211e-cd9a-42cf-b928-367ce0b997f7",
+    "makh": "TG-KS00455",
+    "name": "Hoàng Yến Tiệc Outside (JCT)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f6394e4e-f753-498b-9478-57fcf32efdba",
+    "makh": "TG-KS01296",
+    "name": "Phở Sol Q1 (32 Phạm Hồng Thái)",
+    "isActive": true,
+    "updatedAt": "2026-05-05T03:59:54.415Z"
+  },
+  {
+    "id": "0bd5319f-baf1-4d06-a04e-1b45509fdeb1",
+    "makh": "TG-KS00105",
+    "name": "TOPPING BEEF ĐỘC LẬP",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f07c03a4-a0fc-43cc-bd09-161d3924642e",
+    "makh": "TG-KS00094",
+    "name": "LION CITY (BẾP PHẠM HỒNG THÁI)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5dfc3164-3a49-4f85-af13-13043920da44",
+    "makh": "TG-KS00532",
+    "name": "CƠM NIÊU PHỐ NÚI (Q1)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5ac76c99-b458-4290-b3b9-4ce772573470",
+    "makh": "TG-KS00574",
+    "name": "VTH (Bánh)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "41874e9d-4901-4c50-b9a0-a871737f4b1a",
+    "makh": "TG-KS00573",
+    "name": "VTH (62 MĐC) (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "88baef8c-76da-479e-9279-549179952abb",
+    "makh": "TG-KS00571",
+    "name": "VTH (100 NTMK)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ce8f2606-84d5-4fb5-9181-c097772910bc",
+    "makh": "TG-KS00446",
+    "name": "Nhà Hàng Lan Anh",
+    "isActive": true,
+    "updatedAt": "2026-05-25T05:05:21.998Z"
+  },
+  {
+    "id": "c47fbfd3-3cf6-4b1a-914e-fd13f0a80bfe",
+    "makh": "TG-KS00564",
+    "name": "Sol Cu Chi Restaurant",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "63a269fc-2683-4df9-8677-671426feff66",
+    "makh": "TG-KS00563",
+    "name": "NHÀ HÀNG K-AMAZING",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "8e3ada39-c89b-437f-8b8c-8aeb3f8b1acc",
+    "makh": "TG-KS00254",
+    "name": "HƯƠNG XƯA 2",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "0f4c712e-c8e8-4530-baff-c73b04ad84a1",
+    "makh": "TG-KS00554",
+    "name": "Luxury Nail&Spa",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3c5220ec-ce17-44bc-8076-06d8aaecfa6c",
+    "makh": "TG-KS00553",
+    "name": "Quán Ẩn Coffe",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "46c542ae-7581-4a4b-9582-05f32aa07b71",
+    "makh": "TG-KS00531",
+    "name": "Kaiko Ramen (Q7)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9a97e552-6a37-4522-98a4-d30b0224cfe1",
+    "makh": "TG-KS00528",
+    "name": "Tiệm Bánh LASHVE (Quận 2)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9b8241e9-0bb8-4459-b6f9-bf562118cf9a",
+    "makh": "TG-KS00527",
+    "name": "LONGWANG 8 (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d1f44f7e-3ff2-421a-8802-8e7656b453d4",
+    "makh": "TG-KS00524",
+    "name": "Nhà Hàng Sesan",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "df117ff2-41ab-45cb-ba5b-0eb80ae042e8",
+    "makh": "TG-KS00518",
+    "name": "Khách Sạn HuaZhu (NV)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7a179e72-596a-4de3-9dce-ba6ed6adc816",
+    "makh": "TG-KS00461",
+    "name": "Trống Cơm - Chảo Cá (DMP)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5b07776f-86c0-4adf-9993-a1962fdca6b7",
+    "makh": "TG-KS00437",
+    "name": "BÚN BÒ HUẾ DUYÊN MAI (Q4)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "1f591ab9-d591-4702-bce6-98c08b371dcf",
+    "makh": "TG-KS00400",
+    "name": "WOW CHICKEN (Q2)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e9161d9a-6ad1-4d5d-8305-3fa5457b6434",
+    "makh": "TG-KS00397",
+    "name": "HẢI SẢN BÌNH THUẬN CÔ SÁU",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "0e823858-11f6-4faa-89c7-db5b97a83d03",
+    "makh": "TG-KS00559",
+    "name": "CƠM NIÊU PHỐ NÚI (Q7) (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2bceba4f-397b-470f-9df4-6d039ba3e243",
+    "makh": "TG-KS00935",
+    "name": "Công ty Anh Kiệt",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "92b8c529-f16e-4c3e-9f53-db4b8c139383",
+    "makh": "TG-KS00567",
+    "name": "The Street",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "66f77029-a1ed-4305-a03a-9fa07897b075",
+    "makh": "TG-KS00489",
+    "name": "SIK DAK FOOK (Lầu 5) (Bếp Thái)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7e1424ca-5296-49a5-aecb-be5a82647794",
+    "makh": "TG-KS00462",
+    "name": "Quán Chay Tâm Hậu",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "12463d59-4c1f-4f14-87b9-f7e21246aa48",
+    "makh": "TG-KS00398",
+    "name": "Nhà hàng Singapu - La",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f3071398-f24c-44b6-bd73-ac0df2a8b35e",
+    "makh": "TG-KS00151",
+    "name": "TOPPING VILLA (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "64ba8817-1980-4c80-b5b0-4163cfb61ce3",
+    "makh": "TG-KS00570",
+    "name": "VTH (Bếp Chính)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e7ba9f4c-2f89-4e5a-8af0-43562de724b1",
+    "makh": "TG-KS00533",
+    "name": "AQ Gourmet & Dine",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c4d96f68-30b5-454a-930d-ff9d880c557f",
+    "makh": "TG-KS00436",
+    "name": "BÚN BÒ HUẾ DUYÊN MAI (Q10)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a0ce93cf-68f7-4f24-9e0e-dce70fc711ae",
+    "makh": "TG-KS00427",
+    "name": "METTA GARDEN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d9bdcf8c-c247-4044-a728-6d22c0022e6d",
+    "makh": "TG-KS01181",
+    "name": "VIKINGS 15 (NTT)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5aa1fc79-e3a5-4d28-a108-ba7e431a0d3e",
+    "makh": "TG-KS00283",
+    "name": "Công ty TNHH Mầm Non Tương Lai",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "98f7344c-2e67-4755-be40-d83587c6727a",
+    "makh": "TG-KS00250",
+    "name": "CỬA HÀNG K-MARKET KHO NGUYỆT HOA",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "1afa3671-54a0-4819-aa09-14e81261191a",
+    "makh": "TG-KS00140",
+    "name": "NHÀ HÀNG BA GÁC (LÊ VĂN SỸ)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7f71cf20-54b6-443f-b854-7866c9052066",
+    "makh": "TG-KS00128",
+    "name": "The Gangs Đakao (NV)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d32922ce-0275-4ad8-8410-05895d1a423c",
+    "makh": "TG-KS00102",
+    "name": "DANH HOA KÝ",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "584a7687-73cb-468c-8ae2-d2e3f1f885e3",
+    "makh": "TG-KS00097",
+    "name": "BÒ TƠ(NTMK-2)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "135cd450-2502-4ceb-b9e3-1d4f2ae3ebd9",
+    "makh": "TG-KS00042",
+    "name": "BEER (NDC)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3b8eae9a-e830-4724-95d0-a9682c6b222f",
+    "makh": "TG-KS00525",
+    "name": "Quán ăn VINFFOOD BISTRO",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2acc7d3a-a7cf-4e9e-b9ab-43dfc91e5110",
+    "makh": "TG-KS00472",
+    "name": "QUÁN ĂN LA CÀ 2 (367)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3d9ccc35-a459-4a66-9787-eb3c78c6c649",
+    "makh": "TG-KS00444",
+    "name": "Bánh Cuốn Tầm Mai",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "47d5bfb9-31df-4e8b-b664-efb7e74efa97",
+    "makh": "TG-KS00421",
+    "name": "TJ Bistro",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e3eaaa33-43ac-46d3-8313-03b0e8442697",
+    "makh": "TG-KS00293",
+    "name": "Công ty TNHH Mầm Non Mirai",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b9fc76ec-f64a-4b2f-b51c-3247d5edb0e5",
+    "makh": "TG-KS00141",
+    "name": "Chi nhánh Công ty TNHH Au Sunshine",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e4198c2a-5538-4da7-9895-b0fa831cf0ca",
+    "makh": "TG-KS00125",
+    "name": "The Gangs Đakao",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "83cb431e-d658-431e-96fe-ec921b4d2dd8",
+    "makh": "TG-KS01194",
+    "name": "Lẩu bò tươi NIUBEN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "59a5dbb6-be38-4ae0-aa8b-b288c20bef6a",
+    "makh": "TG-KS01192",
+    "name": "Nhoàn Cafe & Vegan foods (Q3)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "831af27d-c497-4673-a832-02632dcc645d",
+    "makh": "TG-KS01182",
+    "name": "VIKINGS 8 (XVNT)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5612b6fb-f648-433e-9352-460596f44ca8",
+    "makh": "TG-KS00344",
+    "name": "KHÈN (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-15T15:20:16.841Z"
+  },
+  {
+    "id": "80d0bffb-cbab-48d1-981c-7aaa6759e128",
+    "makh": "TG-KS00270",
+    "name": "CALI (BẾP) PHẠM NGŨ LÃO",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:33:12.521Z"
+  },
+  {
+    "id": "116a52ec-d217-474a-bd35-7def188ca361",
+    "makh": "TG-KS01171",
+    "name": "Phạm Nghiêm Trai",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "4ec02193-a729-4632-bee7-8e88d1a81f65",
+    "makh": "TG-KS01169",
+    "name": "GRAND HOTEL (FB)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b7688d9f-e1fc-48b4-a886-b9e5814223b7",
+    "makh": "TG-KS01168",
+    "name": "GRAND HOTEL (Bếp)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a4d753cd-8bac-4329-9508-695415eb75a2",
+    "makh": "TG-KS01165",
+    "name": "NHÀ HÀNG COCOTTE (LTT)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "4a1935d7-92f9-4953-9686-c23a0f8cb9a1",
+    "makh": "TG-KS01162",
+    "name": "NHÀ HÀNG KAMPONG",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "94f5f193-183e-464d-a201-cf89c42f5805",
+    "makh": "TG-KS01156",
+    "name": "MALAPANDA (SVH)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d70ca6df-75e4-436f-b930-7404cc8e9478",
+    "makh": "TG-KS01155",
+    "name": "CÔNG TY TNHH SAN XUẤT THỰC PHẨM VTH",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b03a3fd4-d882-4a3b-b3b0-137c35443399",
+    "makh": "TG-KS01153",
+    "name": "CÔNG TY CỔ PHẦN THE STREET",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5659107e-10e2-4c9b-8134-76b6f36ec3af",
+    "makh": "TG-KS01151",
+    "name": "SIÊU THỊ LEGAMART",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "724b25a5-e4c2-48a7-9c78-734473883235",
+    "makh": "TG-KS01149",
+    "name": "NHÀ HÀNG TRÙM LẨU AZ",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e6273c89-4e14-4bc7-8e33-70ccedca2df0",
+    "makh": "TG-KS00555",
+    "name": "CƠM NIÊU PHỐ NÚI (Q7)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c18cb9f2-199e-4030-b508-5ebdd44912ad",
+    "makh": "TG-KS00814",
+    "name": "Công ty Cổ phần Xây dựng Coteccons",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "fa533784-003b-49b6-b28f-38be4de6faeb",
+    "makh": "TG-KS00129",
+    "name": "The Gangs Central (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f8c27229-8d3c-4838-a29a-790264d60177",
+    "makh": "TG-KS00523",
+    "name": "Nhà hàng RedBunsik (Bình Thạnh)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9e315387-940f-4f99-8b2d-f78690bf9d8f",
+    "makh": "TG-KS00492",
+    "name": "Chạm Bistro Garden (2)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d0faf63f-026b-4cbc-ae79-88e27dc9a81c",
+    "makh": "TG-KS00486",
+    "name": "SIK DAK FOOK (Lầu 1) (Bếp Xào)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "cb9f33ac-2917-4cb9-aa2f-5ef6adb173e9",
+    "makh": "TG-KS00438",
+    "name": "BÚN BÒ HUẾ DUYÊN MAI (Q7)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9a99895f-920d-4762-a1fc-176000731318",
+    "makh": "TG-KS00412",
+    "name": "Le Monde Steak (Cao Thắng) (Training)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a136059b-fc29-4bd7-997f-72fd8cef2296",
+    "makh": "TG-KS00349",
+    "name": "Hệ Thống Suối Tiên (VQTT)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "14472147-e75b-4503-b573-21078dd05923",
+    "makh": "TG-KS00137",
+    "name": "Bò Tơ Bình Tân",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6ac22c7f-f50a-4ebb-b954-d062c6d8c281",
+    "makh": "TG-KS00156",
+    "name": "BÒ TƠ Q10",
+    "isActive": true,
+    "updatedAt": "2026-01-20T16:54:17.071Z"
+  },
+  {
+    "id": "fb1f0f3f-ece1-4a36-9fb2-cb924b2f6b1f",
+    "makh": "TG-KS00326",
+    "name": "Hệ Thống Suối Tiên (Phù Đổng 4)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a9dfc518-91a0-412c-bfed-6fab45b46395",
+    "makh": "TG-KS00301",
+    "name": "Cửa hàng K-Market DIAMOND ISLAND (Q2)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b42513f9-8f81-4f66-be2a-bc036d41f202",
+    "makh": "TG-KS00196",
+    "name": "NHÀ HÀNG 6SEVEN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "75ac8d49-bf34-4f1f-8a11-7d6fad97b925",
+    "makh": "TG-KS00178",
+    "name": "BA GÁC (TRƯƠNG CÔNG ĐỊNH)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e48c5a82-7e75-43e7-bf6b-7b78cc774074",
+    "makh": "TG-KS00133",
+    "name": "The Gangs Central (NV)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "10b07e39-a2e9-43b6-95ea-2a938ac1b2d7",
+    "makh": "TG-KS00085",
+    "name": "BÒ TƠ Q7 (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e79cc7fc-8dd6-4568-ad95-6c225799bd9b",
+    "makh": "TG-KS00333",
+    "name": "LONGWANG 1",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e35bc42b-8492-4d36-9739-75cf24945712",
+    "makh": "TG-KS01197",
+    "name": "Hồng Kông Hội Quán (Mì Hồng Kông)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b445179f-0709-436d-be46-b940e872185e",
+    "makh": "TG-KS01172",
+    "name": "HOTPOT (Thủ Đức)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d8008005-e281-4b95-9a4a-34106ffc5c79",
+    "makh": "TG-KS00576",
+    "name": "Hồng Kông Hội Quán (Văn Phòng)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9d02f30c-797d-4f1d-a103-d3f874ba452d",
+    "makh": "TG-KS00575",
+    "name": "Hồng Kông Hội Quán (Hồng Kông)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "393811e7-6c3f-4b64-b45a-a9a8bcb98d3a",
+    "makh": "TG-KS00572",
+    "name": "VTH (62 MĐC) (Bếp)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "de41a54b-8918-4fad-8bfa-649759f6a18d",
+    "makh": "TG-KS00562",
+    "name": "Hồng Kông Hội Quán (Lã Vọng)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2c3f02a0-9375-4d5e-9ed6-05280aa9bbf4",
+    "makh": "TG-KS00530",
+    "name": "Tiệm Bánh LASHVE (Quận 7)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "0899f58e-0dc7-43f3-a888-c10aba5a5bf0",
+    "makh": "TG-KS00198",
+    "name": "BÒ TƠ BÌNH THẠNH (NV)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7c2f10f1-255d-4e11-ae3f-db12aeb97151",
+    "makh": "TG-KS00188",
+    "name": "Chạm Bistro Garden",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "470778e3-ee30-4e86-ae6e-8732c50c5fbb",
+    "makh": "TG-KS00566",
+    "name": "SIÊU THỊ LITTLE MALL",
+    "isActive": true,
+    "updatedAt": "2026-01-05T08:16:12.217Z"
+  },
+  {
+    "id": "036b2dd7-8026-45ae-b388-e643f3546df8",
+    "makh": "TG-KS00214",
+    "name": "Nhà hàng Opus Sài Gòn",
+    "isActive": true,
+    "updatedAt": "2026-04-18T08:12:21.597Z"
+  },
+  {
+    "id": "dabcff4e-31df-40e1-8aab-69dea5ea86cc",
+    "makh": "TG-KS01213",
+    "name": "Nhà Hàng Biển Đông",
+    "isActive": true,
+    "updatedAt": "2026-03-23T02:05:34.333Z"
+  },
+  {
+    "id": "97c9d61a-78e8-401e-bd98-cd2406e2d62d",
+    "makh": "TG-KS00163",
+    "name": "Nhà hàng Ba Gác  (NAM KỲ KHỞI NGHĨA)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "736d529e-e5ad-4d65-b090-50cb328c7def",
+    "makh": "TG-KS00139",
+    "name": "Bò Tơ Bình Tân (NV)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c9434e71-8d73-4165-af7a-26ae205e7420",
+    "makh": "TG-KS00122",
+    "name": "EHG (Bếp ALC)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c959fbf8-5109-4f7b-ad12-9d1eeceece1f",
+    "makh": "TG-KS00117",
+    "name": "NHÀ HÀNG BA GÁC",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "4156b462-230c-45ff-9ecc-249c9d3b3855",
+    "makh": "TG-KS00103",
+    "name": "TOPPING BEEF DIAMOND",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3e3c5263-90ad-45b3-820a-1b59022782a6",
+    "makh": "TG-KS00076",
+    "name": "CIAO CAFE 74",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d686a261-d0b1-4b99-8400-ba42047fdbf4",
+    "makh": "TG-KS01170",
+    "name": "GRAND HOTEL (Căn tin)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "359e5f0e-71ac-428c-97cb-cf1172ce9839",
+    "makh": "TG-KS00537",
+    "name": "CÔNG TY TNHH FOODIES HUB (VIỆT NAM)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "38d7533e-eced-4656-81e0-ca068ec07077",
+    "makh": "TG-KS00385",
+    "name": "CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI THỰC PHẨM P&T",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "44f45abf-224a-4272-a800-9db406009a54",
+    "makh": "TG-KS00381",
+    "name": "NGƯU ĐỈNH KÝ (BBQ)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d0ff77b2-d4db-462a-bfed-83007204ffa4",
+    "makh": "TG-KS00374",
+    "name": "Trống Cơm - Chảo Cá (EPP)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "bec4d1cb-6d72-450f-8985-f7e83318a6c1",
+    "makh": "TG-KS00328",
+    "name": "Nhà Hàng NONG",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ce71bade-bd01-4ed5-b97a-2cad4c450f09",
+    "makh": "TG-KS00300",
+    "name": "Cửa hàng K-Market Q9",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "61bee78b-7e98-4a30-9934-20bc13790f9d",
+    "makh": "TG-KS00258",
+    "name": "Nhà Hàng Kim Dung",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b2244db4-5327-48fa-8af2-e0e108e01f67",
+    "makh": "TG-KS00179",
+    "name": "NHÀ HÀNG NOSH (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ce01c422-1424-4ede-9b66-a9b2d4980176",
+    "makh": "TG-KS00144",
+    "name": "DÊ CUA PHAN CHÂU TRINH",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6a255f83-e3d5-483a-8016-d2a420a6d574",
+    "makh": "TG-KS00502",
+    "name": "Cung ứng tàu biển (Silver Whisper)",
+    "isActive": true,
+    "updatedAt": "2026-03-23T02:15:45.517Z"
+  },
+  {
+    "id": "62eef6d9-8e95-433e-8dd2-ef53a09e07ef",
+    "makh": "TG-KS00268",
+    "name": "CALI (BẾP) PHAN XÍCH LONG",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:32:54.887Z"
+  },
+  {
+    "id": "f6d6a8f0-7ce6-4162-8fd6-823e14fdb9b5",
+    "makh": "TG-KS00026",
+    "name": "CTCP DU LỊCH THÀNH THÀNH CÔNG LTK (TTC Coffee)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c5f7d2d7-616c-43b7-a30b-005d61da5913",
+    "makh": "TG-KS00016",
+    "name": "RUNAM VINCOM ĐK",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "def8cb92-6c8c-4644-95ad-d08ce97b0024",
+    "makh": "TG-KS00383",
+    "name": "LỤC ĐỈNH KÝ (Bình Tân)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "12011269-9b14-416b-87a8-b34373e79de2",
+    "makh": "TG-KS00379",
+    "name": "NGƯU ĐỈNH KÝ",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5860f728-f3f4-4b31-9b09-2118c3371c06",
+    "makh": "TG-KS00480",
+    "name": "LỤC ĐỈNH KÝ (Bình Dương)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ef60373d-09d0-4955-9ea0-2159fb6b097c",
+    "makh": "TG-KS00206",
+    "name": "KHANG HY TỬU QUÁN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "82fa440c-65b2-481e-871e-6453a99080e4",
+    "makh": "TG-KS00175",
+    "name": "NHÀ HÀNG NOSH",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "efb95e4e-6ef6-4411-8417-926789ee6455",
+    "makh": "TG-KS00132",
+    "name": "The Gangs Đakao (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "63a02e03-5616-4440-9302-41306b8d8bb2",
+    "makh": "TG-KS00110",
+    "name": "SƠN THỦY",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c15da906-adb6-4269-8af1-65261c5a1ee8",
+    "makh": "TG-KS00062",
+    "name": "VIỆT PHỐ Dimsum",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ddd1700a-65e9-44b3-bf33-f3c3e182b1a0",
+    "makh": "TG-KS00061",
+    "name": "VIỆT PHỐ Cơm tấm",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3cf14971-e3de-4fcb-8a57-bbb9c3f976c7",
+    "makh": "TG-KS00054",
+    "name": "VIỆT PHỐ",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3c24c652-05b7-43a1-93e5-fb0cc275341d",
+    "makh": "TG-KS00015",
+    "name": "RUNAM LANDMARK 81",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f10e126f-37ab-4c80-8729-43f1c893ef35",
+    "makh": "TG-KS00013",
+    "name": "RUNAM ĐỒNG KHỞI",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "43e46e14-da7e-4361-ae57-f77f72715ac4",
+    "makh": "TG-KS00227",
+    "name": "Nhà hàng Blanc de Blancs",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7e41888a-4bfd-4471-9248-59d9e3fd648a",
+    "makh": "TG-KS00503",
+    "name": "VƯỜN NGỌC LAN (Quầy Nước)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "543e230d-3240-4384-809b-0d93a032041a",
+    "makh": "TG-KS00378",
+    "name": "Hoàng Yến Vietnamese Cuisine (CGM)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "81bb0b39-933a-4a96-a09a-ebb230bcad9c",
+    "makh": "TG-KS00355",
+    "name": "Hủ Tiếu Chay Nhân Tâm (Q7)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "cb7a69b3-0e1c-43f9-ad29-37c500cdbb58",
+    "makh": "TG-KS01320",
+    "name": "ĐỖ LÊ MINH TRÍ",
+    "isActive": true,
+    "updatedAt": "2026-05-05T04:01:40.955Z"
+  },
+  {
+    "id": "5c1cb390-02e9-4146-b57a-438b95bd7427",
+    "makh": "TG-KS00325",
+    "name": "Hệ Thống Suối Tiên (Tiên Ngư)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "022d9116-816b-473b-8d16-d56d303d8f21",
+    "makh": "TG-KS00317",
+    "name": "Em Mời (Quán 51 Tripple E)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ede41df4-603b-4473-a57e-203a21e1c542",
+    "makh": "TG-KS00392",
+    "name": "LONGWANG 7",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3631f795-782f-439f-b63a-977ed6cdcd06",
+    "makh": "TG-KS00218",
+    "name": "LION CITY (PHT  TOUR 2)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "942dfb34-3f02-4719-a5e1-24dabca6f9b6",
+    "makh": "TG-KS00014",
+    "name": "RUNAM BITEXCO",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "843b602e-36f4-4c98-9ffa-0a12224ccae1",
+    "makh": "TG-KS00001",
+    "name": "MẦM NON AN NHIÊN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e210193f-bfb3-493f-b96f-eb5380ce0523",
+    "makh": "TG-KS00348",
+    "name": "RISTA RESTAURANT and COFFEE",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "aea505fd-6d65-4916-ab61-e4c883d05aa8",
+    "makh": "TG-KS00305",
+    "name": "Nhà Hàng Phòng Trà Friends",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f09e0307-4fa4-4c43-a18b-c0bdad9c5c6c",
+    "makh": "TG-KS00297",
+    "name": "CTCP DU LỊCH THÀNH THÀNH CÔNG HVT (TTC Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "aaab9824-c29f-4777-a170-ff852c6f6539",
+    "makh": "TG-KS00296",
+    "name": "VINFFOOD (S902)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c764187b-ca5c-4d14-8fb7-479346eb06c7",
+    "makh": "TG-KS00211",
+    "name": "NHÀ HÀNG BA GÁC (BAR - NKKN)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d831a52b-a43e-4946-a60e-f1dbeea3d080",
+    "makh": "TG-KS00193",
+    "name": "GOD MOTHER (BAR) CHI NHÁNH LÊ LỢI",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "274a06c0-bf21-4745-b9b2-cf4d3ac66f08",
+    "makh": "TG-KS00172",
+    "name": "Phở Sol Q4",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "682f5ed8-b20b-4681-83ee-e8c554306e94",
+    "makh": "TG-KS00153",
+    "name": "Bò Tơ Bình Tân (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9c472e8d-b006-4adf-a052-e4b0e408dd24",
+    "makh": "TG-KS00023",
+    "name": "NHÀ HÀNG THANH NIÊN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "1085abdc-8bfc-4ea3-8ca2-97d3f9fa42fd",
+    "makh": "TG-KS00017",
+    "name": "RUNAM LÊ LỢI",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "8036d3e8-92bc-4467-bd39-aaf0825daa27",
+    "makh": "TG-KS00519",
+    "name": "TÂN LÂM FARM",
+    "isActive": true,
+    "updatedAt": "2026-01-16T00:23:54.809Z"
+  },
+  {
+    "id": "de44a831-5ae0-4a63-8723-d97ec17907d8",
+    "makh": "TG-KS00386",
+    "name": "Le Monde Steak Cao Thắng (Tách)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "89855b37-bc75-4ee2-b3d2-4ee333af35d0",
+    "makh": "TG-KS00347",
+    "name": "Bò Tơ Bếp Trung Tâm",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f20052b4-965a-4b31-b1c6-ddc287854327",
+    "makh": "TG-KS00342",
+    "name": "LONGWANG 6 (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b6c6e5df-7b1e-463c-a473-7ce54c5451ed",
+    "makh": "TG-KS00338",
+    "name": "LONGWANG 4 (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "15ec8244-852c-4c9e-b7e3-2867bbf2a1ed",
+    "makh": "TG-KS00311",
+    "name": "Chamie Steak (Phạm Ngọc Thạch)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ba7b9222-4037-4713-8cef-b8c425920d7f",
+    "makh": "TG-KS00288",
+    "name": "LONGWANG 3 (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2e814e94-cc6c-4b75-99f4-132afd5c9567",
+    "makh": "TG-KS00166",
+    "name": "Mandarin",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a5cdb3de-9ed3-4ac8-9452-b4aa172ad7ee",
+    "makh": "TG-KS00159",
+    "name": "EHG (Coffee Lounge)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b5640133-27c3-4b2d-936f-24ddf1ba19ad",
+    "makh": "TG-KS00158",
+    "name": "BÒ TƠ Q10 (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ffb2569d-9b93-4e4d-a896-ec7edb5bf476",
+    "makh": "TG-KS00157",
+    "name": "BÒ TƠ Q10 (NV)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d9700e62-a375-42db-b327-f98d4e34725c",
+    "makh": "TG-KS00099",
+    "name": "THE GANG URBAN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "30b3f9b3-2be0-46df-be14-c79f3f22030b",
+    "makh": "TG-KS00098",
+    "name": "LION CITY 2 (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "cda2e266-58d7-42fd-a980-5311fcb99217",
+    "makh": "TG-KS00095",
+    "name": "BÒ TƠ(NTMK-NV) 2",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "274b8f4c-c9fc-40dc-ab0a-2e153a49fdfe",
+    "makh": "TG-KS00197",
+    "name": "BÒ TƠ BÌNH THẠNH",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2bca170b-8ec7-4780-9974-4052b818687e",
+    "makh": "TG-KS00020",
+    "name": "RUNAM ESTELLA",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "bee0ad96-a6e2-4fba-8a26-eaacb1c30d8c",
+    "makh": "TG-KS00003",
+    "name": "Ichiryu Udon",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5ec2a057-ba9c-4385-bd6b-0ae95108a862",
+    "makh": "TG-KS01177",
+    "name": "ROLL STORY (Quận 8)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e1ed60cd-bc57-42a6-bd71-bb19c4ff148b",
+    "makh": "TG-KS01174",
+    "name": "HOTPOT (Quận 8)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "73e4ca9a-3890-46e2-8d0c-40b9ce938b5f",
+    "makh": "TG-KS01173",
+    "name": "HOTPOT (Gò Vấp)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c9ad5234-9ba3-4932-8115-0dd67bed7a48",
+    "makh": "TG-KS00354",
+    "name": "NHÀ HÀNG PHỐ 79 (5 PNT) (NV)",
+    "isActive": true,
+    "updatedAt": "2026-03-29T06:58:22.401Z"
+  },
+  {
+    "id": "1cbf885b-896c-4f36-9d70-46e9ffa9b759",
+    "makh": "TG-KS00033",
+    "name": "MỘC NHIÊN (TS)",
+    "isActive": true,
+    "updatedAt": "2026-04-16T07:55:01.970Z"
+  },
+  {
+    "id": "eadd31db-dbeb-4144-b479-76a74ef9890f",
+    "makh": "TG-KS00195",
+    "name": "GOD MOTHER (BẾP BÁNH)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "84daa075-ebb3-41dd-8db7-bb52a05de3c2",
+    "makh": "TG-KS00106",
+    "name": "MANMARU",
+    "isActive": true,
+    "updatedAt": "2026-07-21T06:57:12.596Z"
+  },
+  {
+    "id": "be37560d-ccf7-431c-8af2-705c9da576de",
+    "makh": "TG-KS00093",
+    "name": "LION CITY (Tự Lập)",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:15:59.476Z"
+  },
+  {
+    "id": "70a232c5-c8e2-4423-be0c-793c6f5ae654",
+    "makh": "TG-KS00066",
+    "name": "BÒ TƠ Q7 (NV)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "1064a261-4f0c-47d4-8be2-4c41a95a96c8",
+    "makh": "TG-KS00044",
+    "name": "MOMO Q1",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f3da2896-0302-464b-b9e4-31bd1a70704d",
+    "makh": "TG-KS00039",
+    "name": "BEER 90",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "059fca19-690a-44e6-bb2a-e3247111dd2a",
+    "makh": "TG-KS00036",
+    "name": "ỤT ỤT 168 (VVK)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e4c0646d-77d8-42c4-8d0f-49cc74ee6236",
+    "makh": "TG-KS01248",
+    "name": "Ông Mập BBQ (NVT)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9277fcd6-b4df-4e6c-985d-55775a2d188a",
+    "makh": "TG-KS01244",
+    "name": "Tiệm bánh Artisan (Midtown)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "4b38af07-aded-4743-ad5c-971a53719942",
+    "makh": "TG-KS01242",
+    "name": "Tiệm bánh Artisan (Phạm Văn Nghị)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2ee0be3d-9e63-4317-bf68-b58e67f313fe",
+    "makh": "TG-KS01239",
+    "name": "VINFFOOD (S603)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ea32179d-ac22-41c3-b97e-c55e86a1b863",
+    "makh": "TG-KS01164",
+    "name": "NHÀ HÀNG COCOTTE (NTN)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "472d16bd-3077-4543-abbd-cf128056939c",
+    "makh": "TG-KS00539",
+    "name": "Hyakumi Udon",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7ade0f2f-ee80-429d-9b13-173fa2cf5680",
+    "makh": "TG-KS00177",
+    "name": "NHÀ HÀNG PHỐ 79 (79SNA)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c5271caa-f36f-47c0-9084-b871f4d9d686",
+    "makh": "TG-KS00182",
+    "name": "NHÀ HÀNG PHỐ 79 (79SNA) (NV)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e8bdc44e-3d6e-45bc-8763-673c82f6b846",
+    "makh": "TG-KS00267",
+    "name": "CALI (BAR) NGUYỄN VĂN TRỖI",
+    "isActive": true,
+    "updatedAt": "2026-03-31T06:32:46.900Z"
+  },
+  {
+    "id": "8a0fed5c-fb6c-4123-9878-8ae6e0c32bd4",
+    "makh": "TG-KS01206",
+    "name": "STEERMAN (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-03-19T13:54:22.437Z"
+  },
+  {
+    "id": "ed5ea504-4526-4007-b7f7-f74cedb79d6f",
+    "makh": "TG-KS00545",
+    "name": "La Focacceria",
+    "isActive": true,
+    "updatedAt": "2026-03-23T02:11:52.968Z"
+  },
+  {
+    "id": "4bbf7e68-f0aa-46ff-8822-a042f7e31d9a",
+    "makh": "TG-KS00209",
+    "name": "NHÀ HÀNG PHỐ 79 (120SNA) (NV)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "8a0401f6-4d49-4f1c-82e5-5e83347c0a50",
+    "makh": "TG-KS00299",
+    "name": "TRUNG NGUYÊN LEGEND",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "35401617-381a-4a8c-8068-df441f8a2501",
+    "makh": "TG-KS01396",
+    "name": "Nhà Hàng Lasvegas",
+    "isActive": true,
+    "updatedAt": "2026-06-19T02:41:52.916Z"
+  },
+  {
+    "id": "112e71a8-0f81-4b5e-a9d6-b717681fa475",
+    "makh": "TG-KS00006",
+    "name": "NHÀ HÀNG GÀ TRỐNG",
+    "isActive": true,
+    "updatedAt": "2026-10-15T03:30:39.374Z"
+  },
+  {
+    "id": "2c248fd6-3fb7-4e27-acf7-8cf015f113ec",
+    "makh": "TG-KS01249",
+    "name": "Ông Mập BBQ (TVD)",
+    "isActive": true,
+    "updatedAt": "2026-07-13T07:41:45.251Z"
+  },
+  {
+    "id": "f470ea7d-32a4-4fc2-9094-d5c96d163b0f",
+    "makh": "TG-KS01247",
+    "name": "Nhà hàng Mùi",
+    "isActive": true,
+    "updatedAt": "2026-07-13T07:42:12.316Z"
+  },
+  {
+    "id": "6df1bae9-851a-4fdd-bbb9-9133ec0e1c06",
+    "makh": "TG-KS01245",
+    "name": "Tiệm bánh Artisan (Maison)",
+    "isActive": true,
+    "updatedAt": "2026-07-13T07:42:50.350Z"
+  },
+  {
+    "id": "5da4b07f-923a-4fb2-9e58-956e3b4dc688",
+    "makh": "TG-KS01240",
+    "name": "QUẾ TƯƠNG LẦU",
+    "isActive": true,
+    "updatedAt": "2026-07-13T07:43:12.912Z"
+  },
+  {
+    "id": "eb4e44c6-7936-46a4-a79f-b3b99162334a",
+    "makh": "TG-KS00046",
+    "name": "BIA TUYẾT (ĐVB )",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b33c03f2-baad-4fc3-9adf-8986cd92ee63",
+    "makh": "TG-KS01260",
+    "name": "TIANLONG 07 (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "00a4280a-70cd-4199-9bb4-a262d6a247c0",
+    "makh": "TG-KS01254",
+    "name": "G-MASTER NƯỚNG",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "540f847f-3b90-4392-839c-96037f1bec09",
+    "makh": "TG-KS00212",
+    "name": "KHANG HY TỬU QUÁN (BAR)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "08b1959a-1f76-4ae5-92d7-c620dd65cce9",
+    "makh": "TG-KS00192",
+    "name": "PHỞ ROCKSTAR",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "0d12984b-d193-4a6c-9aee-c807db061e94",
+    "makh": "TG-KS00186",
+    "name": "BIA TUYẾT BÌNH THẠNH (2)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "162e04a0-1aef-4fca-a5a4-455f74c0ab63",
+    "makh": "TG-KS00050",
+    "name": "BIA TUYẾT (NHÂN VIÊN)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "bd5a85ed-6513-4cea-8848-9e106cc94cee",
+    "makh": "TG-KS01263",
+    "name": "LONGWANG 18",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5adf325a-9e4e-46fd-bc0b-75b0924c2cd4",
+    "makh": "TG-KS01264",
+    "name": "LONGWANG 18 (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7136d8bd-0dc6-478d-bd2e-3abeb97d2b18",
+    "makh": "TG-KS00517",
+    "name": "CHAY TÂM AN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7d081082-639e-48bd-a51b-c6d1c2e7c2bd",
+    "makh": "TG-KS00428",
+    "name": "EM ƠI",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "4e24aa6d-d3c6-4284-af40-d2861da03216",
+    "makh": "TG-KS01163",
+    "name": "TIANLONG 01",
+    "isActive": true,
+    "updatedAt": "2026-01-20T16:40:21.473Z"
+  },
+  {
+    "id": "530dca6f-f255-4257-bac2-5614bcf63905",
+    "makh": "TG-KS01259",
+    "name": "TIANLONG 07",
+    "isActive": true,
+    "updatedAt": "2026-01-20T16:40:29.229Z"
+  },
+  {
+    "id": "cc3321e4-a1d0-465e-b8b1-38b89bf613a6",
+    "makh": "TG-KS01261",
+    "name": "TIANLONG 06",
+    "isActive": true,
+    "updatedAt": "2026-01-20T16:40:36.127Z"
+  },
+  {
+    "id": "3151ed74-663c-43ef-bf39-8d43153d07db",
+    "makh": "TG-KS00052",
+    "name": "Kim Thanh",
+    "isActive": true,
+    "updatedAt": "2026-01-21T11:28:02.738Z"
+  },
+  {
+    "id": "2eb05712-763d-42dc-9de0-c6b40eba5cef",
+    "makh": "TG-KS00096",
+    "name": "HOA NẮNG (TIỆC)",
+    "isActive": true,
+    "updatedAt": "2026-03-21T04:21:20.527Z"
+  },
+  {
+    "id": "a2300af1-62f9-4595-84bb-10b126d984fc",
+    "makh": "TG-KS01237",
+    "name": "Nhà hàng Tombo Ramen & Cafe",
+    "isActive": true,
+    "updatedAt": "2026-03-23T02:04:35.451Z"
+  },
+  {
+    "id": "d702d8b4-6617-44aa-a571-67569de35c1d",
+    "makh": "TG-KS00079",
+    "name": "HOA NẮNG (Pha chế)",
+    "isActive": true,
+    "updatedAt": "2026-03-21T04:21:10.010Z"
+  },
+  {
+    "id": "3c009d39-fa9a-4352-a0d4-bc9eada3a7de",
+    "makh": "TG-KS00345",
+    "name": "Bò Tơ Tân Phú (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "93321b98-4c06-4d18-ac30-0f4a74a61c8a",
+    "makh": "TG-KS00279",
+    "name": "Nhà Hàng Hoa Mây",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "23bc55ae-efd9-4737-af0a-55666d172f60",
+    "makh": "TG-KS00138",
+    "name": "Bò Tơ Tân Phú (NV)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "366947e0-d019-4c04-a10d-0e6d4c890e8c",
+    "makh": "TG-KS00136",
+    "name": "Bò Tơ Tân Phú",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5ffe8ea6-5ee5-4ac6-af23-5beabb10dfc3",
+    "makh": "TG-KS01275",
+    "name": "Hyakumi Ramen 6",
+    "isActive": true,
+    "updatedAt": "2026-06-11T12:33:04.879Z"
+  },
+  {
+    "id": "e9172810-f2de-46e6-ac7e-cd4d08209297",
+    "makh": "TG-KS00453",
+    "name": "CÔNG TY TNHH KINH LÂM",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f1cc2296-7cc1-40b3-940a-835148995881",
+    "makh": "TG-KS00388",
+    "name": "Nhà Hàng Trung Hoa Zen",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "8d62ce06-131e-4f26-b8cd-fd0bd5302af5",
+    "makh": "TG-KS00359",
+    "name": "SAIGON BOTTLE STORE",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a676985c-8fcb-4513-8b24-7d53ae9663df",
+    "makh": "TG-KS00351",
+    "name": "Nhà hàng Hồng Hải",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d4a49596-3e84-4e9e-9fc7-d6be66aebc12",
+    "makh": "TG-KS00318",
+    "name": "KOHA KITCHEN",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "740b75d5-9e6f-4c6d-8cd9-34c34d88ef2f",
+    "makh": "TG-KS00314",
+    "name": "KHOA DƯỢC ĐẠI HỌC Y DƯỢC",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "0a82b925-8a29-4c9a-9689-c889939965ec",
+    "makh": "TG-KS00290",
+    "name": "Urban Hood (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "8e0002b7-a8b2-43a1-863c-6d8f56f844d8",
+    "makh": "TG-KS00274",
+    "name": "EHG CLOUND NINE (LAX)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f1a35e80-1bde-4c7d-9060-d2834428a86c",
+    "makh": "TG-KS00210",
+    "name": "KHANG HY TỬU QUÁN (Đơn nhân viên)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "cd019079-699d-405d-9f69-66e556436c31",
+    "makh": "TG-KS00208",
+    "name": "OCTO TAPAS (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "4f0a60ef-1ac9-412b-861e-9a5dde2c6e83",
+    "makh": "TG-KS00200",
+    "name": "OCTO TAPAS",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "056197a8-365f-476b-8af8-69ad2c03b450",
+    "makh": "TG-KS00483",
+    "name": "Nhà Hàng No.1 Mansion",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "49170024-fb51-46e6-982b-c6a81122b9b2",
+    "makh": "TG-KS00468",
+    "name": "Nhà Hàng Chay Quán Âm",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "85d9d44a-d4e8-4397-acc6-a722c411500b",
+    "makh": "TG-KS00454",
+    "name": "SÀI HẼM",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "833b3b78-d729-426f-af1a-2db023b27fab",
+    "makh": "TG-KS00252",
+    "name": "Ichihana Sushi",
+    "isActive": true,
+    "updatedAt": "2026-03-23T01:52:25.749Z"
+  },
+  {
+    "id": "fb9655c8-b609-4a5a-8632-642f5580f30a",
+    "makh": "TG-KS00445",
+    "name": "CHUỖI GÀ RÁN WALLLACE",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9e414e08-4264-4bc6-ad30-cc4bb52315da",
+    "makh": "TG-KS00435",
+    "name": "Diamond Island Yacht Club",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "3c40cb1e-7be1-48cb-a64e-b09bffcb1562",
+    "makh": "TG-KS00422",
+    "name": "Nhà hàng SHARAKU",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "495e9e87-6e3b-4d46-8a53-9fc233af0983",
+    "makh": "TG-KS00277",
+    "name": "Kim Thanh 2",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c66be821-2611-4679-a2cb-bce69c0578e1",
+    "makh": "TG-KS00118",
+    "name": "Sugoi Sugoi Sushi Bar Grill Ramen",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "aa6bafef-411f-4c77-8fd3-8acbdf6a3404",
+    "makh": "TG-KS00404",
+    "name": "Drinking & Healing",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "fec1a3d0-498a-4eff-907c-95a08f382ed5",
+    "makh": "TG-KS00276",
+    "name": "Sun Malatang",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "78c0a2a2-aa64-461f-bba0-0041cfe514ac",
+    "makh": "TG-KS00285",
+    "name": "Nhà Hàng Oak",
+    "isActive": true,
+    "updatedAt": "2026-10-15T08:36:31.909Z"
+  },
+  {
+    "id": "4dd19a2f-2506-4be8-8f37-cd278f67b78c",
+    "makh": "TG-KS00194",
+    "name": "NHÀ HÀNG RELIV",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "541e4e28-5fa2-4dfa-b9c2-b388fe01bca1",
+    "makh": "TG-KS00035",
+    "name": "NH CHÂTEAU LA ROSE",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "06acd5dc-8a03-4b51-938e-ef87b2a964db",
+    "makh": "TG-KS00362",
+    "name": "CÔNG TY TNHH RAU CỦ QUẢ KHANG THỊNH",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "565f4766-1d45-475a-b627-93fa2aa82387",
+    "makh": "TG-KS00278",
+    "name": "BÚN BÒ CAY CẬU BA BẠC LIÊU",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6cf501f9-3bea-46fb-8857-85498675ccf3",
+    "makh": "TG-KS00466",
+    "name": "Trống Cơm - Chảo Cá (AVH)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d20defe2-6ac5-4d55-acfe-2970ecb31485",
+    "makh": "TG-KS00452",
+    "name": "NHÀ HÀNG TRUFFLE & CO (Q1)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "2884b396-38ed-4483-b559-955987c1452b",
+    "makh": "TG-KS00372",
+    "name": "Hoàng Yến Vietnamese Cuisine (NDK)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7fe9e690-2c60-4d9a-a244-b319079f473d",
+    "makh": "TG-KS00069",
+    "name": "Cafe 365",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6702ac3f-57d3-4987-81d5-d9054f9e5ee5",
+    "makh": "TG-KS00542",
+    "name": "NHÀ HÀNG TRUFFLE & CO (MTB)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "0af0dcc9-b402-40f9-9b37-e469ee36bac8",
+    "makh": "TG-KS00426",
+    "name": "CÔNG TY TNHH NHÀ HÀNG PHỐ VIỆT 86",
+    "isActive": true,
+    "updatedAt": "2026-01-19T07:44:24.142Z"
+  },
+  {
+    "id": "811e7257-c840-4837-bde0-b4013c652018",
+    "makh": "TG-KS00375",
+    "name": "Trống Cơm - Chảo Cá (VMM)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "a0892ed3-433f-47f9-a255-e1c2cc88f2d9",
+    "makh": "TG-KS00459",
+    "name": "Chicken Plus (SVH)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "21714f7f-81d4-4177-b6bf-ddd293706491",
+    "makh": "TG-KS00449",
+    "name": "Hoàng Yến Stix (STI)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "b432ba02-ec92-4d30-8c93-c041d158ccb4",
+    "makh": "TG-KS00448",
+    "name": "Hoàng Yến Buffet Premier (LQD)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "677fae32-0f26-4eac-be18-41cde24294a9",
+    "makh": "TG-KS00373",
+    "name": "Hoàng Yến Vietnamese Cuisine (HBT)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "202ebcb4-da29-47e5-b91f-cf82b3d0c92f",
+    "makh": "TG-KS00111",
+    "name": "MANMARU (Nguyễn Hữu Cảnh)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "dcdbb495-6806-44b4-99a6-915012fdb0d2",
+    "makh": "TG-KS00390",
+    "name": "CHAY SOHA",
+    "isActive": true,
+    "updatedAt": "2026-07-21T14:56:51.050Z"
+  },
+  {
+    "id": "7a96c215-2d6b-49d7-893b-fb46a8862479",
+    "makh": "TG-KS00464",
+    "name": "Hoàng Yến Vietnamese Cuisine (PMH)",
+    "isActive": true,
+    "updatedAt": "2026-08-05T15:00:44.363Z"
+  },
+  {
+    "id": "7ddb6130-b22d-47ad-99ad-ffba2d9281e8",
+    "makh": "TG-KS00002",
+    "name": "Hyakumi Ramen 1",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "c0bf5241-7b87-4fcf-88ea-c63117bfb12f",
+    "makh": "TG-KS01281",
+    "name": "Chị Cát Ngân - 0373709153",
+    "isActive": false,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "28da5546-51d9-4e29-aca8-bf4634b11a4e",
+    "makh": "TG-KS00088",
+    "name": "Naro (Q7)",
+    "isActive": true,
+    "updatedAt": "2026-04-16T07:55:49.613Z"
+  },
+  {
+    "id": "2ff23257-717a-4fdb-b46e-c0ae78988990",
+    "makh": "TG-KS01282",
+    "name": "HOMEFOOD (Sala)",
+    "isActive": true,
+    "updatedAt": "2026-03-21T03:30:51.422Z"
+  },
+  {
+    "id": "d4faa31d-270c-4c5e-949f-80530679a1d6",
+    "makh": "TG-KS01273",
+    "name": "Hyakumi Ramen 4",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:46:11.151Z"
+  },
+  {
+    "id": "2c6fb456-f9cc-4a54-93ff-9fc53de69c39",
+    "makh": "TG-KS00031",
+    "name": "CỎ GARDEN",
+    "isActive": true,
+    "updatedAt": "2026-03-23T01:51:50.055Z"
+  },
+  {
+    "id": "22e44be7-e035-4cef-abf7-901cbc057c1c",
+    "makh": "TG-KS01258",
+    "name": "Cơm niêu Hải Sư 2",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "24f6511b-33bb-4168-a7fd-74b4119e40a7",
+    "makh": "TG-KS00409",
+    "name": "Le Monde Steak (Cao Thắng)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e190f55b-1320-4f24-979f-4dc4024e6258",
+    "makh": "TG-KS01276",
+    "name": "Cơm niêu Hải Sư 3",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "994eccf9-87fc-4bfb-b567-947b28fcf785",
+    "makh": "TG-KS01188",
+    "name": "Le Monde Steak (Cao Thắng) (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "fe3aca6d-7cd4-4d80-885a-ea9fc0cdbfa9",
+    "makh": "TG-KS00410",
+    "name": "Le Monde Steak (NTMK)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "011c521e-8b2e-4ba1-a9dc-4a819321444d",
+    "makh": "TG-KS00408",
+    "name": "Le Monde Steak (Bình Tân)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "788cfb21-888f-4adc-93ad-d43ec90410e3",
+    "makh": "TG-KS00043",
+    "name": "MOMO Q3",
+    "isActive": true,
+    "updatedAt": "2026-05-05T03:59:01.364Z"
+  },
+  {
+    "id": "26632ec0-a0d7-4b40-b06d-7c971c2216d4",
+    "makh": "TG-KS00213",
+    "name": "Catchup (180A Hai Bà Trưng)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "dc1d5bf8-74f7-4a6d-aab6-683b366b0898",
+    "makh": "TG-KS00180",
+    "name": "NHÀ HÀNG PHỐ 79 (120SNA)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "edc6e526-6096-4d36-ba71-58bcb55683a1",
+    "makh": "TG-KS01292",
+    "name": "Press 24 Mini Mart",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "46f7ca63-33ce-40f6-9011-1b8e9441774b",
+    "makh": "TG-KS01255",
+    "name": "GAIAN STATION (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-06T07:20:16.500Z"
+  },
+  {
+    "id": "397d2217-f689-4ac8-a629-14709226aaa5",
+    "makh": "TG-KS00025",
+    "name": "CTCP DU LỊCH THÀNH THÀNH CÔNG HVT (TTC Bếp)",
+    "isActive": true,
+    "updatedAt": "2026-10-15T03:30:39.374Z"
+  },
+  {
+    "id": "4132325e-9686-4278-8805-8a142e1f5145",
+    "makh": "TG-KS00262",
+    "name": "CALI (BẾP) MEGA MALL",
+    "isActive": true,
+    "updatedAt": "2026-08-22T13:04:16.843Z"
+  },
+  {
+    "id": "766ba8de-cd82-40b4-887b-d5145bc3064c",
+    "makh": "TG-KS00259",
+    "name": "CALI (BẾP TỔNG)",
+    "isActive": true,
+    "updatedAt": "2026-08-12T01:44:53.136Z"
+  },
+  {
+    "id": "f4b47ffb-d9b9-442b-9f2c-4e8f46d73d36",
+    "makh": "TG-KS00091",
+    "name": "LION CITY",
+    "isActive": true,
+    "updatedAt": "2026-09-10T15:24:26.930Z"
+  },
+  {
+    "id": "4d76dc6a-693f-4f31-aaae-b3f2357629e4",
+    "makh": "TG-KS01294",
+    "name": "NẾP QUÁN",
+    "isActive": true,
+    "updatedAt": "2026-01-06T07:47:33.218Z"
+  },
+  {
+    "id": "bffd9f05-b78b-45df-bc0b-49fc2c1fbf8b",
+    "makh": "TG-KS01193",
+    "name": "GAIAN STATION",
+    "isActive": true,
+    "updatedAt": "2026-01-06T07:24:13.025Z"
+  },
+  {
+    "id": "8feb985a-033e-4cdb-83b8-3c2b915773c0",
+    "makh": "TG-KS01295",
+    "name": "NẾP QUÁN (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-01-06T07:48:40.978Z"
+  },
+  {
+    "id": "b8dbeebb-8f8d-44ed-8005-17cb390a0fab",
+    "makh": "TG-KS01280",
+    "name": "VINFFOOD (S203)",
+    "isActive": true,
+    "updatedAt": "2026-03-30T03:30:58.542Z"
+  },
+  {
+    "id": "15b38dfd-05a5-450a-864d-26041bdf90a1",
+    "makh": "TG-KS00406",
+    "name": "YAKIMONO (LQĐ)",
+    "isActive": true,
+    "updatedAt": "2026-01-25T16:55:04.591Z"
+  },
+  {
+    "id": "e2133b16-8b6f-421f-8069-85f0d24bf2e1",
+    "makh": "TG-KS00366",
+    "name": "NHÀ HÀNG CHAY HOA SALA",
+    "isActive": true,
+    "updatedAt": "2026-03-23T02:23:45.285Z"
+  },
+  {
+    "id": "8777da2b-aaf5-422a-b729-c5aed5f67968",
+    "makh": "TG-KS00075",
+    "name": "YAKIMONO (Bình Tân)",
+    "isActive": true,
+    "updatedAt": "2026-02-05T14:58:51.761Z"
+  },
+  {
+    "id": "09d2806e-bcd1-436c-ade9-6e08432b976b",
+    "makh": "TG-KS00322",
+    "name": "DIAMOND LOUNGE",
+    "isActive": true,
+    "updatedAt": "2026-03-20T07:54:47.025Z"
+  },
+  {
+    "id": "ceba5f84-19d0-4f6a-8713-b31f6bab84d9",
+    "makh": "TG-KS01124",
+    "name": "FS LĐT (Lầu 1)",
+    "isActive": true,
+    "updatedAt": "2026-03-21T02:58:57.868Z"
+  },
+  {
+    "id": "350c2085-3c66-4f22-b2d9-34b44b11b2ef",
+    "makh": "TG-KS01200",
+    "name": "Cason Caphe (Nguyễn Hữu Cảnh)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "826aa57d-e833-426c-bfc6-e7c04803bfd5",
+    "makh": "TG-KS01285",
+    "name": "BÒ TƠ GIGAMALL",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6d7c1ba5-cee7-431f-8e7d-db615ccb01cc",
+    "makh": "TG-KS01269",
+    "name": "TIANLONG 08",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6c9c6f44-d59c-4c24-ba5c-950ddd1479dc",
+    "makh": "TG-KS01243",
+    "name": "Tiệm bánh Artisan (Patina)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "df8535b7-cf0e-4fa1-8622-63ad873b6c47",
+    "makh": "TG-KS01272",
+    "name": "Hyakumi Ramen 3",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "acb654d5-1534-4dbb-9124-e350e6f78e66",
+    "makh": "TG-KS01225",
+    "name": "Công ty Minh Khang",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "8a3b277e-54ac-41f9-95bf-98103f271aa9",
+    "makh": "TG-KS01224",
+    "name": "YAKIMONO (PXL)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "60ef01c6-3617-4893-8ece-04c4d47d0fac",
+    "makh": "TG-KS01216",
+    "name": "GRAND HOTEL (Tiệc)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "1f84fef5-721c-49f8-a926-a20d4a305ff3",
+    "makh": "TG-KS01186",
+    "name": "VIKINGS 9 (HVT)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "8e1b80bb-ed5a-426c-b307-f527ecb0367c",
+    "makh": "TG-KS00327",
+    "name": "DIAMOND LOUNGE (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-03-20T07:53:49.625Z"
+  },
+  {
+    "id": "bfffc4e0-5d86-41d8-9f1e-b597559e3d46",
+    "makh": "TG-KS01044",
+    "name": "FS NVH",
+    "isActive": true,
+    "updatedAt": "2026-03-21T02:58:35.918Z"
+  },
+  {
+    "id": "11e13cfc-6fa4-4895-8642-f8897418ae20",
+    "makh": "TG-KS00187",
+    "name": "Phở Sol Q1 (27 Hải Triều)",
+    "isActive": true,
+    "updatedAt": "2026-10-15T03:30:39.374Z"
+  },
+  {
+    "id": "fd549e4f-5baf-4974-95f1-b5986dd24b10",
+    "makh": "TG-KS01289",
+    "name": "HOWDY TACOS",
+    "isActive": true,
+    "updatedAt": "2026-03-21T03:23:33.528Z"
+  },
+  {
+    "id": "58e9076d-ab04-48ac-9d5f-b528cb299356",
+    "makh": "TG-KS01265",
+    "name": "DEASAN VIỆT NAM - HẢI DƯƠNG",
+    "isActive": true,
+    "updatedAt": "2026-03-23T02:18:25.368Z"
+  },
+  {
+    "id": "fab719c7-a08c-4798-bdfc-ab1f1278e87d",
+    "makh": "TG-KS01268",
+    "name": "BUFFET LẨU RAU NẤM UDARA",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:47:21.090Z"
+  },
+  {
+    "id": "9d125e17-2637-411d-9443-78eb0e55cd3b",
+    "makh": "TG-KS01179",
+    "name": "Chuồn Chuồn Kim",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "f2f80566-7fd8-444e-9540-6aae1b799025",
+    "makh": "TG-KS01166",
+    "name": "LAHAYE (Chi nhánh Metro)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "9d3e3162-3154-4b33-9c0f-e6e4f596cdb0",
+    "makh": "TG-KS01161",
+    "name": "K COFFEE",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "46669cc4-af75-43d2-8ec3-151d5fa5b5a5",
+    "makh": "TG-KS00581",
+    "name": "Quán Chay Nhàn Vegan",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "7562b7f9-3d1f-4d95-a3cc-0bc16d76a961",
+    "makh": "TG-KS00557",
+    "name": "Khách Sạn HuaZhu (Bếp sáng)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "cbe67938-5d73-4419-89e8-be48577fca4d",
+    "makh": "TG-KS00550",
+    "name": "RUNAM TRẦN NGỌC DIỆN (Tiệc)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "6e1b5204-726b-4798-ab73-f5d5202235e0",
+    "makh": "TG-KS00549",
+    "name": "Nhà hàng Saigon House",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "5043611c-9264-4ceb-a96f-858571e2637e",
+    "makh": "TG-KS00521",
+    "name": "Tiệm bánh Artisan (Nguyễn Bính)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d3f348ac-87be-47e4-a05c-3889e6ba99e1",
+    "makh": "TG-KS00488",
+    "name": "SIK DAK FOOK (Lầu 3) (Buffet)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "68ea3765-a75c-495e-950e-21045ccb9231",
+    "makh": "TG-KS00485",
+    "name": "SIK DAK FOOK (Tầng Trệt) (Tiếp thực)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "23a9fa25-391c-4002-8330-e96077e760db",
+    "makh": "TG-KS00425",
+    "name": "Chay Karuna (Q10)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "ec41ac33-f29c-4948-9fa9-0b8d34aa0d42",
+    "makh": "TG-KS00411",
+    "name": "Le Monde Steak (Tân Phú)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "d7cb8042-2994-4e4c-878b-c665191a520e",
+    "makh": "TG-KS00332",
+    "name": "Hệ Thống Suối Tiên (Biển)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "72466a5d-bc0d-45aa-b4ad-201d1b03d000",
+    "makh": "TG-KS00302",
+    "name": "Cửa hàng tự chọn K-Market Palm Residence",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "106f5a80-dfe2-4f8f-86f0-b8f1eb5f8d73",
+    "makh": "TG-KS01187",
+    "name": "Kaiko Ramen 2 (Q10)",
+    "isActive": true,
+    "updatedAt": "2026-10-15T03:30:39.374Z"
+  },
+  {
+    "id": "4ac4d02f-493a-4f47-be14-965436377b8b",
+    "makh": "TG-KS01191",
+    "name": "SpringFish Lẩu cá Tứ Xuyên (Thủ Đức)",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:30:09.091Z"
+  },
+  {
+    "id": "235d4f77-b7a4-454d-83ad-dc8464debf8c",
+    "makh": "TG-KS01195",
+    "name": "Fruit_Aureve",
+    "isActive": true,
+    "updatedAt": "2026-10-18T11:31:00.344Z"
+  },
+  {
+    "id": "b2f5d51e-4999-4e54-a2ab-fff24ed4ee6d",
+    "makh": "TG-KS00204",
+    "name": "HỘ KINH DOANH NHÀ PHÂN PHỐI PHÚC LONG",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "23b9e4b5-3c2a-4301-85da-48e808e55473",
+    "makh": "TG-KS00070",
+    "name": "NISO Thảo Điền (Xưởng bánh)",
+    "isActive": true,
+    "updatedAt": "2026-01-05T06:35:15.399Z"
+  },
+  {
+    "id": "e88762f4-69e3-4da5-9580-803d5c8b13f6",
+    "makh": "TG-KS01307",
+    "name": "Pink Papaya",
+    "isActive": true,
+    "updatedAt": "2026-01-12T12:55:23.331Z"
+  },
+  {
+    "id": "e5731289-60ad-4fe1-ab93-46ca229e97a2",
+    "makh": "TG-KS01304",
+    "name": "LÝ GIA KHANG VỸ",
+    "isActive": true,
+    "updatedAt": "2026-01-06T06:59:00.517Z"
+  },
+  {
+    "id": "ebbecb6d-4369-4d64-9c78-8d1f44472133",
+    "makh": "TG-KS01270",
+    "name": "BAH THAI",
+    "isActive": true,
+    "updatedAt": "2026-01-06T07:44:24.082Z"
+  },
+  {
+    "id": "b9f250da-8995-4c29-b797-e73c4541b7fa",
+    "makh": "TG-KS01308",
+    "name": "CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI DỊCH VỤ GREEN FOODS",
+    "isActive": true,
+    "updatedAt": "2026-02-02T08:39:24.213Z"
+  },
+  {
+    "id": "11156c79-f37c-4db6-899a-c1df988e2a6d",
+    "makh": "TG-KS01305",
+    "name": "NHÀ HÀNG THIÊN NAM",
+    "isActive": true,
+    "updatedAt": "2026-02-14T07:48:43.445Z"
+  },
+  {
+    "id": "1c485135-7880-427c-9586-054b261872a6",
+    "makh": "TG-KS01313",
+    "name": "NHÀ HÀNG ĐÔNG DƯƠNG (Bếp)",
+    "isActive": true,
+    "updatedAt": "2026-05-05T04:05:25.981Z"
+  },
+  {
+    "id": "8c687b0e-db58-4e0d-8963-470c6cab001b",
+    "makh": "TG-KS00540",
+    "name": "Khách Sạn HuaZhu (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-05-06T00:52:06.038Z"
+  },
+  {
+    "id": "57f46c59-9c59-4aa7-862b-929eb20b4b18",
+    "makh": "TG-KS01306",
+    "name": "TOHOKU Đồng Khởi",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:17:15.123Z"
+  },
+  {
+    "id": "5d51969f-73cc-4529-8273-fed56416d8f3",
+    "makh": "TG-KS00546",
+    "name": "LONGWANG 11",
+    "isActive": true,
+    "updatedAt": "2026-07-16T01:20:50.739Z"
+  },
+  {
+    "id": "d16fa20f-e59f-43fa-af60-8e3c1cb26df3",
+    "makh": "TG-KS00161",
+    "name": "Nhà hàng The Dreamers (15 Hàn Thuyên)",
+    "isActive": true,
+    "updatedAt": "2026-09-30T12:21:35.297Z"
+  },
+  {
+    "id": "90fe4768-9768-4742-8f33-7c1a8ccfa2e6",
+    "makh": "TG-KS01309",
+    "name": "Marbling Korean BBQ",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:13:12.484Z"
+  },
+  {
+    "id": "29ffd111-7690-44f8-8411-1326f0711da4",
+    "makh": "TG-KS00231",
+    "name": "NHÀ HÀNG PAPER & I 1 (ĐƠN BẾP)",
+    "isActive": true,
+    "updatedAt": "2026-09-09T11:01:30.139Z"
+  },
+  {
+    "id": "34fa9519-1e0b-4311-90a9-06a9b23cf029",
+    "makh": "TG-KS01290",
+    "name": "BOGO BBQ (Q3)",
+    "isActive": true,
+    "updatedAt": "2026-05-23T07:31:04.273Z"
+  },
+  {
+    "id": "29eca5a6-7746-419a-a272-cc339a5767e0",
+    "makh": "TG-KS00558",
+    "name": "CÔNG TY TNHH NAP SAIGON",
+    "isActive": true,
+    "updatedAt": "2026-05-06T00:48:48.128Z"
+  },
+  {
+    "id": "2d584295-4a31-4f8b-b34c-d4eb02c03bd7",
+    "makh": "TG-KS01365",
+    "name": "LACASA",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:32:56.636Z"
+  },
+  {
+    "id": "5ede5abf-ca5c-4fd8-8707-bee91f7b8ed9",
+    "makh": "TG-KS01371",
+    "name": "CÀ KÊ NƯỚNG",
+    "isActive": true,
+    "updatedAt": "2026-05-13T02:29:20.707Z"
+  },
+  {
+    "id": "8616cbde-a05a-4e4b-8414-93f3c480c97d",
+    "makh": "TG-KS00078",
+    "name": "HERE & NOW (NTT) (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-05-20T02:42:34.281Z"
+  },
+  {
+    "id": "a972cd56-f644-4c1e-8128-712d62eb4dab",
+    "makh": "TG-KS00028",
+    "name": "HERE & NOW (NTT)",
+    "isActive": true,
+    "updatedAt": "2026-05-20T02:43:05.575Z"
+  },
+  {
+    "id": "fc50ac9a-3744-4c75-a2ec-9438254931c6",
+    "makh": "TG-KS01291",
+    "name": "BOGO BBQ (BT)",
+    "isActive": true,
+    "updatedAt": "2026-05-23T07:31:18.668Z"
+  },
+  {
+    "id": "661e5f8a-4f38-435e-a4be-3c8878af89fb",
+    "makh": "TG-KS01201",
+    "name": "Nhà Hàng Soul Bến Thành (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-06-01T03:37:25.820Z"
+  },
+  {
+    "id": "17701776-fd3b-449c-8c83-bb1048d1abf0",
+    "makh": "TG-KS01377",
+    "name": "Lufina La Kitchen & Cafe",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:29:46.948Z"
+  },
+  {
+    "id": "217e015f-6002-42ec-9f8b-3ede7f7434a4",
+    "makh": "TG-KS00395",
+    "name": "Nhà Hàng Soul Bến Thành",
+    "isActive": true,
+    "updatedAt": "2026-06-01T03:37:53.977Z"
+  },
+  {
+    "id": "4dd5d1a8-d3e6-4c25-8aee-df6f14a6c28a",
+    "makh": "TG-KS00027",
+    "name": "HERE & NOW (PVC)",
+    "isActive": true,
+    "updatedAt": "2026-07-16T01:21:44.430Z"
+  },
+  {
+    "id": "b93aa6d4-2d60-4d76-966a-49aa3050f0eb",
+    "makh": "TG-KS00477",
+    "name": "Khách Sạn HuaZhu (Bếp chiều)",
+    "isActive": true,
+    "updatedAt": "2026-10-30T02:14:41.232Z"
+  },
+  {
+    "id": "69c33f26-1534-424a-a69f-d6af20b80025",
+    "makh": "TG-KS01385",
+    "name": "A Taste Of Saigon - Kitchen (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-08-12T01:47:19.326Z"
+  },
+  {
+    "id": "a381dcf3-3013-41fb-a3c1-ce98aae02d97",
+    "makh": "TG-KS01383",
+    "name": "A Taste Of Saigon - Old Market (Bếp)",
+    "isActive": true,
+    "updatedAt": "2026-08-12T01:47:36.604Z"
+  },
+  {
+    "id": "a7224dbd-287a-4f3c-b179-9fc9f9eea17c",
+    "makh": "TG-KS01337",
+    "name": "SpringFish Lẩu cá Tứ Xuyên (Tiệm 3/2)",
+    "isActive": true,
+    "updatedAt": "2026-08-13T20:31:27.308Z"
+  },
+  {
+    "id": "5256a329-9c32-43e9-a13d-9dfc57ee19e3",
+    "makh": "TG-KS01367",
+    "name": "SAHARA",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:32:39.637Z"
+  },
+  {
+    "id": "ab4bba08-4906-405c-afb9-d78c2cd633db",
+    "makh": "TG-KS01388",
+    "name": "Chợ Sạch - Nhà M11",
+    "isActive": true,
+    "updatedAt": "2026-06-05T00:24:44.064Z"
+  },
+  {
+    "id": "640b3bcc-4f90-40ac-8ec9-58fdda5427f0",
+    "makh": "TG-KS01345",
+    "name": "Công ty TNHH Thương Mại Bát Tài",
+    "isActive": true,
+    "updatedAt": "2026-06-01T07:09:55.759Z"
+  },
+  {
+    "id": "8d7ddd09-b10e-4796-9e91-18ef28135649",
+    "makh": "TG-KS01387",
+    "name": "Chợ Sạch - Melosa (MLS)",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:26:46.946Z"
+  },
+  {
+    "id": "f4a5d716-7034-4c14-b360-fc4939857a55",
+    "makh": "TG-KS01381",
+    "name": "COBALA FOODS",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:28:45.144Z"
+  },
+  {
+    "id": "0126ce5e-9af4-4540-9e9c-9e593518433b",
+    "makh": "TG-KS01375",
+    "name": "Hủ Tiếu 71",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:30:23.040Z"
+  },
+  {
+    "id": "89859653-c9c8-40f8-836b-91bcc214abb5",
+    "makh": "TG-KS01347",
+    "name": "FSS Management",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:34:59.480Z"
+  },
+  {
+    "id": "cb84fd63-dbb2-4998-9433-51a593850576",
+    "makh": "TG-KS01344",
+    "name": "CHAY HẠNH DUYÊN",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:35:55.830Z"
+  },
+  {
+    "id": "c94d747e-fd65-4528-b1cf-2eafab7d4bf7",
+    "makh": "TG-KS01293",
+    "name": "CƠM NIÊU BÌNH DÂN (Q11)",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:42:35.191Z"
+  },
+  {
+    "id": "939c9c85-e444-4619-9bd4-5fd388e34781",
+    "makh": "TG-KS01286",
+    "name": "CƠM NIÊU BÌNH DÂN (Q5)",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:43:34.441Z"
+  },
+  {
+    "id": "84275296-0a25-4699-847b-6b2a9865a5d6",
+    "makh": "TG-KS01283",
+    "name": "MỘC GIA",
+    "isActive": true,
+    "updatedAt": "2026-06-02T02:44:30.725Z"
+  },
+  {
+    "id": "c8e6cffe-5661-4183-93a6-e7f84c267fd7",
+    "makh": "TG-KS00167",
+    "name": "Mandarin (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-06-02T03:02:56.719Z"
+  },
+  {
+    "id": "42f3e913-ac4b-41fc-9e00-49c81938b285",
+    "makh": "TG-KS00295",
+    "name": "CÔNG TY CP CÔNG NGHIỆP THỰC PHẨM THABICO TIỀN GIANG",
+    "isActive": true,
+    "updatedAt": "2026-06-02T03:03:22.134Z"
+  },
+  {
+    "id": "38eda13a-62dd-43d6-af54-c114a76eae4c",
+    "makh": "TG-KS00350",
+    "name": "CAFE BEANS",
+    "isActive": true,
+    "updatedAt": "2026-06-02T03:03:47.284Z"
+  },
+  {
+    "id": "10382f7d-f49c-4ba7-9a26-f1aeedac304f",
+    "makh": "TG-KS00380",
+    "name": "MATSUYA (Q1)",
+    "isActive": true,
+    "updatedAt": "2026-06-02T03:04:20.829Z"
+  },
+  {
+    "id": "d0cdfa26-98af-43a2-aa43-89226c66825b",
+    "makh": "TG-KS01380",
+    "name": "MARBLING",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:15:21.763Z"
+  },
+  {
+    "id": "6213e9d3-364c-4dab-a478-a9f4748515ab",
+    "makh": "TG-KS01376",
+    "name": "SEIROCK-YA RAMEN",
+    "isActive": true,
+    "updatedAt": "2026-09-09T09:31:58.386Z"
+  },
+  {
+    "id": "c0c89d1a-47f4-4b1e-93e9-da9519315334",
+    "makh": "TG-KS01386",
+    "name": "A Taste Of Saigon - Kitchen (NV)",
+    "isActive": true,
+    "updatedAt": "2026-08-12T01:47:09.713Z"
+  },
+  {
+    "id": "62e9fc79-ce4a-4bfd-a715-47c30611264a",
+    "makh": "TG-KS01384",
+    "name": "A Taste Of Saigon - Old Market (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-08-12T01:47:27.551Z"
+  },
+  {
+    "id": "7578e259-b7c0-4122-91b8-14d067f74362",
+    "makh": "TG-KS01382",
+    "name": "A Taste Of Saigon - Kitchen (Bếp)",
+    "isActive": true,
+    "updatedAt": "2026-08-12T01:47:45.840Z"
+  },
+  {
+    "id": "af19d364-0b27-43d0-9aca-c1ea9331590b",
+    "makh": "TG-KS01379",
+    "name": "Volcano",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:06:42.394Z"
+  },
+  {
+    "id": "eaae0611-46a8-4abf-acee-7d98fb59c8ed",
+    "makh": "TG-KS00405",
+    "name": "MATSUYA (Bình Thạnh)",
+    "isActive": true,
+    "updatedAt": "2026-06-02T03:04:47.068Z"
+  },
+  {
+    "id": "abc92a38-7bb0-4c9f-8aa4-320292922e74",
+    "makh": "TG-KS00414",
+    "name": "Nhà Hàng Amigo",
+    "isActive": true,
+    "updatedAt": "2026-06-02T03:05:07.287Z"
+  },
+  {
+    "id": "4a04ae77-fb7a-43d8-8152-9dd2a02626f9",
+    "makh": "TG-KS00432",
+    "name": "Hoàng Yến Delivery (Lầu 5) (HYD)",
+    "isActive": true,
+    "updatedAt": "2026-06-02T03:05:57.766Z"
+  },
+  {
+    "id": "1ee19725-3e2e-49a4-a03a-6304ea4d45c0",
+    "makh": "TG-KS00473",
+    "name": "TAMI COFFEE & CHAY",
+    "isActive": true,
+    "updatedAt": "2026-06-02T03:06:18.812Z"
+  },
+  {
+    "id": "97484f45-3801-4260-9428-a904555a6686",
+    "makh": "TG-KS01184",
+    "name": "HUAZHU (FO)",
+    "isActive": true,
+    "updatedAt": "2026-06-02T03:06:34.548Z"
+  },
+  {
+    "id": "49225e9c-954b-4591-b7e6-882046191390",
+    "makh": "TG-KS01395",
+    "name": "PLV CHICKEN",
+    "isActive": true,
+    "updatedAt": "2026-06-09T01:52:17.202Z"
+  },
+  {
+    "id": "6ca9f82c-f2d0-47ef-a54f-39510739ba34",
+    "makh": "TG-KS01373",
+    "name": "CTCP Kỹ Nghệ Thực Phẩm Việt Sin",
+    "isActive": true,
+    "updatedAt": "2026-06-16T06:34:33.498Z"
+  },
+  {
+    "id": "56ac9505-0860-4516-b81b-2d34e64930e0",
+    "makh": "TG-KS01399",
+    "name": "A Taste Of Saigon - Bến Thành (NV)",
+    "isActive": true,
+    "updatedAt": "2026-08-12T01:46:53.573Z"
+  },
+  {
+    "id": "c620f53c-c41c-41ee-92a4-e32faad85454",
+    "makh": "TG-KS01398",
+    "name": "A Taste Of Saigon - Bến Thành (Bếp)",
+    "isActive": true,
+    "updatedAt": "2026-08-12T01:46:59.935Z"
+  },
+  {
+    "id": "c743b877-9e58-4646-8422-e408e8666a4d",
+    "makh": "TG-KS01401",
+    "name": "Nhà hàng Yue Dian",
+    "isActive": true,
+    "updatedAt": "2026-06-18T00:36:40.894Z"
+  },
+  {
+    "id": "55f3d89b-806c-460d-9e8f-033e79f6a86d",
+    "makh": "TG-KS00073",
+    "name": "ACECOOK",
+    "isActive": true,
+    "updatedAt": "2026-07-26T11:11:23.125Z"
+  },
+  {
+    "id": "5a99f7bf-afd5-4a15-9ad6-fc368b6b43c3",
+    "makh": "TG-KS01434",
+    "name": "ĐÔNG A",
+    "isActive": true,
+    "updatedAt": "2026-09-16T10:53:13.582Z"
+  },
+  {
+    "id": "2a6f573d-f1e3-4735-8d78-298b41aca55b",
+    "makh": "TG-KS01400",
+    "name": "A Taste Of Saigon - Bến Thành (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-08-12T01:46:44.749Z"
+  },
+  {
+    "id": "e0787582-33dd-4735-8f4f-4f1548004f02",
+    "makh": "TG-KS01397",
+    "name": "Nhà Hàng Lasvegas (NV)",
+    "isActive": true,
+    "updatedAt": "2026-06-27T05:52:29.107Z"
+  },
+  {
+    "id": "8e80ddb7-1a7a-4503-b7e5-2fbcdae8694b",
+    "makh": "TG-KS01406",
+    "name": "NHÀ HÀNG BÊ VÀNG (Bếp Nhật)",
+    "isActive": true,
+    "updatedAt": "2026-06-27T15:52:19.004Z"
+  },
+  {
+    "id": "d3bce6d1-689d-42db-ad09-6502c6e820d7",
+    "makh": "TG-KS01404",
+    "name": "Nhà hàng Áo Dài",
+    "isActive": true,
+    "updatedAt": "2026-06-20T13:34:24.834Z"
+  },
+  {
+    "id": "5661a826-0d54-48f4-9e5e-86394a5df256",
+    "makh": "TG-KS01407",
+    "name": "CƠM NIÊU PHỐ NÚI (VVK)",
+    "isActive": true,
+    "updatedAt": "2026-06-24T12:56:28.355Z"
+  },
+  {
+    "id": "0006b9a8-2f2c-428a-8da4-0a2069e3f2db",
+    "makh": "TG-KS01402",
+    "name": "Chay Hana",
+    "isActive": true,
+    "updatedAt": "2026-07-01T15:31:34.547Z"
+  },
+  {
+    "id": "3986b537-c0d4-45d9-ba18-3c1008cd8468",
+    "makh": "TG-KS01405",
+    "name": "ZUMWHERE (TND)",
+    "isActive": true,
+    "updatedAt": "2026-07-14T08:10:44.706Z"
+  },
+  {
+    "id": "ba1348e8-7b59-4630-8118-7c312a86cd51",
+    "makh": "TG-KS01408",
+    "name": "Hộ Kinh Doanh COKI FOOD",
+    "isActive": true,
+    "updatedAt": "2026-08-01T10:31:19.355Z"
+  },
+  {
+    "id": "23030cd9-4424-413b-9679-1aa569405757",
+    "makh": "TG-KS01403",
+    "name": "YAKIMONO (Hùng Vương)",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:11:37.194Z"
+  },
+  {
+    "id": "34825b4a-d50d-4676-8f8c-daeb9e5d7898",
+    "makh": "TG-KS01230",
+    "name": "King BBQ",
+    "isActive": true,
+    "updatedAt": "2026-09-01T15:49:00.329Z"
+  },
+  {
+    "id": "ae037864-f093-40ba-8886-932c7a1129c9",
+    "makh": "TG-KS01411",
+    "name": "NHÀ HÀNG BÊ VÀNG (Tiếp thực)",
+    "isActive": true,
+    "updatedAt": "2026-06-26T15:41:41.486Z"
+  },
+  {
+    "id": "1d0ab110-1657-44d4-8230-33bd12dab908",
+    "makh": "TG-KS01412",
+    "name": "NHÀ HÀNG BÊ VÀNG (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-06-26T15:42:16.485Z"
+  },
+  {
+    "id": "eb7566c4-4779-4949-839d-a715ebc9739a",
+    "makh": "TG-KS01413",
+    "name": "NHÀ HÀNG BÊ VÀNG (Bếp Quay)",
+    "isActive": true,
+    "updatedAt": "2026-06-27T15:51:18.743Z"
+  },
+  {
+    "id": "b82b9091-45e1-476b-90da-493cd34a8b51",
+    "makh": "TG-KS01410",
+    "name": "NHÀ HÀNG BÊ VÀNG (Bếp Hoa)",
+    "isActive": true,
+    "updatedAt": "2026-06-27T15:52:03.167Z"
+  },
+  {
+    "id": "c6c1f261-b8bb-475b-9ddd-768737ebaa8d",
+    "makh": "TG-KS01414",
+    "name": "G-MASTER NƯỚNG (NV)",
+    "isActive": true,
+    "updatedAt": "2026-06-27T16:26:55.753Z"
+  },
+  {
+    "id": "ac235213-e153-4e24-9382-302357ed268b",
+    "makh": "TG-KS01415",
+    "name": "NHÀ HÀNG BÊ VÀNG (NV)",
+    "isActive": true,
+    "updatedAt": "2026-06-28T15:39:59.818Z"
+  },
+  {
+    "id": "6b847c6a-6ec1-41e7-b013-15158dbce802",
+    "makh": "TG-KS00275",
+    "name": "Nhoàn Cafe & Vegan foods (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-07-10T07:53:26.852Z"
+  },
+  {
+    "id": "fac71bbf-8e12-4aba-8ae9-ce84a62ef96f",
+    "makh": "TG-KS01349",
+    "name": "NANA MART",
+    "isActive": true,
+    "updatedAt": "2026-07-07T02:30:15.289Z"
+  },
+  {
+    "id": "253db331-b284-4fc6-8351-dc341b76ceb2",
+    "makh": "TG-KS01266",
+    "name": "TIANLONG 09",
+    "isActive": true,
+    "updatedAt": "2026-07-16T01:18:40.422Z"
+  },
+  {
+    "id": "20eb9bd1-ec35-419b-99ee-fd72248a41ca",
+    "makh": "TG-KS01417",
+    "name": "Nhà Hàng Ssamjang (Quang Trung)",
+    "isActive": true,
+    "updatedAt": "2026-07-30T16:18:54.166Z"
+  },
+  {
+    "id": "f925fa05-3e3d-413b-9ee4-d40eb253082f",
+    "makh": "TG-KS01409",
+    "name": "Yakimono (3/2)",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:11:57.459Z"
+  },
+  {
+    "id": "298275c0-124d-419c-afda-90adadf2c4dc",
+    "makh": "TG-KS01250",
+    "name": "Tiệm Lẩu Nhà Quỳnh",
+    "isActive": true,
+    "updatedAt": "2026-07-13T07:41:21.563Z"
+  },
+  {
+    "id": "07956457-a207-4643-9660-ee392226539d",
+    "makh": "TG-KS01303",
+    "name": "Nhà Hàng Ssamjang",
+    "isActive": true,
+    "updatedAt": "2026-07-13T12:08:02.962Z"
+  },
+  {
+    "id": "6a5ab5de-cd37-4330-9460-3318761638d1",
+    "makh": "TG-KS01416",
+    "name": "OT Pasta",
+    "isActive": true,
+    "updatedAt": "2026-07-13T12:14:42.409Z"
+  },
+  {
+    "id": "5e74370d-fd31-473d-a4aa-906ef62de2fe",
+    "makh": "TG-KS01418",
+    "name": "Yakimono (Quang Trung)",
+    "isActive": true,
+    "updatedAt": "2026-07-16T01:18:01.299Z"
+  },
+  {
+    "id": "99c5bb33-440e-4f18-b243-ade97b1e6d4f",
+    "makh": "TG-KS00237",
+    "name": "Nhoàn Cafe & Vegan foods",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:07:07.146Z"
+  },
+  {
+    "id": "d50de710-510f-4cd8-b936-bda0a6970c06",
+    "makh": "TG-KS01435",
+    "name": "MÌ QUẢNG NGON 92",
+    "isActive": true,
+    "updatedAt": "2026-09-07T11:31:45.139Z"
+  },
+  {
+    "id": "4f1b6610-f42e-47b0-b9d1-a3d8e900c210",
+    "makh": "TG-KS01433",
+    "name": "GET IT",
+    "isActive": true,
+    "updatedAt": "2026-09-09T09:32:12.830Z"
+  },
+  {
+    "id": "e07a5140-e3a3-4df2-bdf6-a34be7cfef13",
+    "makh": "TG-KS00447",
+    "name": "THỦY MỘC",
+    "isActive": true,
+    "updatedAt": "2026-07-16T01:19:38.616Z"
+  },
+  {
+    "id": "ddae31f9-96e8-480e-970c-08d0551e04fe",
+    "makh": "TG-KS00547",
+    "name": "LONGWANG 11 (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-07-16T01:20:35.865Z"
+  },
+  {
+    "id": "49dfee2a-2f20-4b8c-ba79-01f90f71d781",
+    "makh": "TG-KS01422",
+    "name": "Nhà hàng Paris Apero",
+    "isActive": true,
+    "updatedAt": "2026-08-03T09:14:41.399Z"
+  },
+  {
+    "id": "518f82be-a171-4159-bf95-91597be17be9",
+    "makh": "TG-KS01420",
+    "name": "ZUMWHERE (Nguyễn Trãi)",
+    "isActive": true,
+    "updatedAt": "2026-07-18T14:28:55.321Z"
+  },
+  {
+    "id": "26ffbc3e-a18f-438f-bfad-7ab8d70e1935",
+    "makh": "TG-KS00147",
+    "name": "NHÀ HÀNG PHỐ 79 (5 PNT)",
+    "isActive": true,
+    "updatedAt": "2026-10-15T07:06:48.375Z"
+  },
+  {
+    "id": "30673cef-899d-48e9-947a-c77081674d74",
+    "makh": "TG-KS01214",
+    "name": "CHAY SOHA (LTT)",
+    "isActive": true,
+    "updatedAt": "2026-07-21T14:57:10.754Z"
+  },
+  {
+    "id": "14327197-d960-4cce-a0b0-933b8a70f3b0",
+    "makh": "TG-KS00080",
+    "name": "Mùa Vàng",
+    "isActive": true,
+    "updatedAt": "2026-07-21T15:40:40.027Z"
+  },
+  {
+    "id": "3ae5c922-a878-4967-9e98-0dac9a7f6bfd",
+    "makh": "TG-KS01427",
+    "name": "LION CITY (Nguyễn Công Trứ)",
+    "isActive": true,
+    "updatedAt": "2026-09-10T12:31:01.037Z"
+  },
+  {
+    "id": "0e4963b7-6410-4f47-a92e-c71d73fbbaf3",
+    "makh": "TG-KS00551",
+    "name": "SpringFish Lẩu cá Tứ Xuyên (Quang Trung)",
+    "isActive": true,
+    "updatedAt": "2026-08-01T09:52:23.647Z"
+  },
+  {
+    "id": "0d80dc3d-847c-443b-8fe2-98803ffca0f8",
+    "makh": "TG-KS01423",
+    "name": "Nhà hàng Shady",
+    "isActive": true,
+    "updatedAt": "2026-08-07T07:49:43.148Z"
+  },
+  {
+    "id": "c6c2ae93-4835-4c5f-b602-97e6503aef7a",
+    "makh": "TG-KS01421",
+    "name": "Nhà hàng Bồ Đề Xanh",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:10:51.424Z"
+  },
+  {
+    "id": "307e922f-deb0-40aa-b43e-9b55db437382",
+    "makh": "TG-KS01425",
+    "name": "Tiệm mì An Nam",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:07:48.439Z"
+  },
+  {
+    "id": "f3c058fa-c35d-4696-8a37-763ef732f2c2",
+    "makh": "TG-KS01429",
+    "name": "Nhà hàng CRABSHACK (Thảo Điền)",
+    "isActive": true,
+    "updatedAt": "2026-09-04T06:56:45.049Z"
+  },
+  {
+    "id": "6911f9fe-8dd7-4cb1-86d5-dceeaf542635",
+    "makh": "TG-KS01428",
+    "name": "Nhà hàng CRABSHACK (Ký Con)",
+    "isActive": true,
+    "updatedAt": "2026-09-04T06:57:00.125Z"
+  },
+  {
+    "id": "b13c51c6-facc-400f-81f3-fffa671d0d23",
+    "makh": "TG-KS01426",
+    "name": "Mai Viên Bread Coffee Tea",
+    "isActive": true,
+    "updatedAt": "2026-09-16T09:59:01.914Z"
+  },
+  {
+    "id": "ad3ad192-515b-454a-b4f3-bffecd2f4dfb",
+    "makh": "TG-KS00240",
+    "name": "CALI Vinhomes Center Park",
+    "isActive": true,
+    "updatedAt": "2026-08-22T13:03:13.366Z"
+  },
+  {
+    "id": "03957687-54f0-40fb-97ae-4a739909f8d0",
+    "makh": "TG-KS01374",
+    "name": "La Sirena",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:13:28.089Z"
+  },
+  {
+    "id": "570c4a52-16de-412a-b6ad-db721df9faab",
+    "makh": "TG-KS00495",
+    "name": "NHÀ GỖ (Bar)",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:29:33.316Z"
+  },
+  {
+    "id": "fb233ac5-3582-49d0-8255-55d7fe20523d",
+    "makh": "TG-KS00494",
+    "name": "NHÀ GỖ (Bếp ăn sáng)",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:29:42.050Z"
+  },
+  {
+    "id": "7d2104bf-2fb8-4e5a-9781-4dc4630f37ba",
+    "makh": "TG-KS00490",
+    "name": "NHÀ GỖ (Bếp tối)",
+    "isActive": true,
+    "updatedAt": "2026-08-23T01:29:55.061Z"
+  },
+  {
+    "id": "9516b7e9-5a02-4b7b-92d0-499333ba9f9d",
+    "makh": "TG-KS01430",
+    "name": "Hide Away (hệ thống Lacasa)",
+    "isActive": true,
+    "updatedAt": "2026-08-26T11:19:36.227Z"
+  },
+  {
+    "id": "9808e461-0fa1-4af4-a2bb-84a240f089d8",
+    "makh": "TG-KS01431",
+    "name": "SEATRIX",
+    "isActive": true,
+    "updatedAt": "2026-08-27T09:29:55.283Z"
+  },
+  {
+    "id": "4f977b77-a78b-41e7-8054-56705867bc47",
+    "makh": "TG-KS01436",
+    "name": "FOOD FOODS",
+    "isActive": true,
+    "updatedAt": "2026-09-15T01:59:01.879Z"
+  },
+  {
+    "id": "252774f1-8fe7-47fe-bdd7-9ebc15c77f40",
+    "makh": "TG-KS01432",
+    "name": "TIANLONG 15",
+    "isActive": true,
+    "updatedAt": "2026-08-30T16:28:05.430Z"
+  },
+  {
+    "id": "049fc92e-408c-405d-8cbf-3a65bed1eeb5",
+    "makh": "TG-KS01437",
+    "name": "JINCHENG LANZHOU",
+    "isActive": true,
+    "updatedAt": "2026-09-17T15:15:44.168Z"
+  },
+  {
+    "id": "e11a0043-db44-4818-941b-ec42f9172f6b",
+    "makh": "TG-KS01440",
+    "name": "Bếp Mẹ Ỉn",
+    "isActive": true,
+    "updatedAt": "2026-09-30T13:28:16.631Z"
+  },
+  {
+    "id": "cbe22038-f68f-4b34-a9c4-8bab000855a3",
+    "makh": "TG-KS01363",
+    "name": "NAKED SUSHI (CN2)",
+    "isActive": true,
+    "updatedAt": "2026-09-25T10:52:35.528Z"
+  },
+  {
+    "id": "b8ca6849-8b64-4f15-b516-9e689e741b26",
+    "makh": "TG-KS01175",
+    "name": "NHÀ HÀNG ỚT ĐỎ",
+    "isActive": true,
+    "updatedAt": "2026-09-25T13:31:20.310Z"
+  },
+  {
+    "id": "65f4b52b-d8f4-4d0e-9d4f-2b2051cf535d",
+    "makh": "TG-KS01439",
+    "name": "Nhà hàng The Dreamers (11 Thảo Điền)",
+    "isActive": true,
+    "updatedAt": "2026-09-30T12:21:17.767Z"
+  },
+  {
+    "id": "9ad8278d-ac1b-4062-9186-ba3fcba34802",
+    "makh": "TG-KS01424",
+    "name": "Nhà hàng CRABSHACK (Tú Xương)",
+    "isActive": true,
+    "updatedAt": "2026-10-01T15:52:30.199Z"
+  },
+  {
+    "id": "79e197ab-8d0d-4903-bb3c-ec4d07b92265",
+    "makh": "TG-KS00160",
+    "name": "Nhà hàng the Dreamers (169 NVH)",
+    "isActive": true,
+    "updatedAt": "2026-09-30T12:22:02.921Z"
+  },
+  {
+    "id": "59dcd827-b3fb-4a9a-b2bb-c80477a0a5e5",
+    "makh": "TG-KS00065",
+    "name": "FRANCIS NHÂN VIÊN (BAN)",
+    "isActive": true,
+    "updatedAt": "2026-10-12T05:16:14.192Z"
+  },
+  {
+    "id": "89d5acd3-5d4b-4aee-905b-c5b4eecdc481",
+    "makh": "TG-KS00063",
+    "name": "FRANCIS BẾP",
+    "isActive": true,
+    "updatedAt": "2026-10-12T05:16:22.212Z"
+  },
+  {
+    "id": "eae0f18d-9621-4513-bace-eb3c5febead6",
+    "makh": "TG-KS00083",
+    "name": "FRANCIS (BẾP BÁNH)",
+    "isActive": true,
+    "updatedAt": "2026-10-12T05:16:09.967Z"
+  }
+]

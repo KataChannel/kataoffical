@@ -760,8 +760,9 @@ export class ListDonhangComponent {
     this.openDongboDialog();
   }
 
-  dongboPreviewData: any = null;
+  dongboPreviewData = signal<any>(null);
   isPreviewLoading = signal(false);
+  useCustomerBanggia = signal(false);
 
   /**
    * Get banggia tooltip info for order row  
@@ -777,7 +778,7 @@ export class ListDonhangComponent {
       tooltip += `👤 BG khách hàng: ${banggiaKH.mabanggia} - ${banggiaKH.title}\n`;
     }
     if (banggiaOnDon && banggiaKH && banggiaOnDon.id !== banggiaKH.id) {
-      tooltip += `⚠️ Đồng bộ sẽ dùng BG đơn hàng: ${banggiaOnDon.mabanggia}`;
+      tooltip += `⚠️ Đồng bộ mặc định dùng BG đơn hàng: ${banggiaOnDon.mabanggia}`;
     } else if (banggiaOnDon) {
       tooltip += `✅ Đồng bộ sẽ dùng: ${banggiaOnDon.mabanggia}`;
     } else if (banggiaKH) {
@@ -798,6 +799,26 @@ export class ListDonhangComponent {
     return `⚠️ Cảnh báo: Đơn hàng có sản phẩm giá 0đ:\n• ${items}${more}`;
   }
 
+  async loadDongboPreview() {
+    this.isPreviewLoading.set(true);
+    try {
+      const result = await this._DonhangService.PreviewDongboGia(
+        this.EditList,
+        this.useCustomerBanggia()
+      );
+      this.dongboPreviewData.set(result);
+    } catch (e) {
+      console.error('Preview load error:', e);
+    } finally {
+      this.isPreviewLoading.set(false);
+    }
+  }
+
+  async onToggleUseCustomerBanggia(checked: boolean) {
+    this.useCustomerBanggia.set(checked);
+    await this.loadDongboPreview();
+  }
+
   /**
    * Open sync confirmation dialog with preview
    */
@@ -812,46 +833,41 @@ export class ListDonhangComponent {
       return;
     }
 
-    // Load preview data
-    this.isPreviewLoading.set(true);
-    this.dongboPreviewData = null;
+    // Reset state & open preview dialog
+    this.useCustomerBanggia.set(false);
+    this.dongboPreviewData.set(null);
 
     const dialogRef = this.dialog.open(this.confirmDongboDialog, {
       hasBackdrop: true,
       disableClose: true,
-      width: '900px',
-      maxWidth: '95vw',
-      maxHeight: '90vh',
+      width: '960px',
+      maxWidth: '96vw',
+      maxHeight: '92vh',
     });
 
     // Load preview in background
-    try {
-      const result = await this._DonhangService.PreviewDongboGia(this.EditList);
-      this.dongboPreviewData = result;
-    } catch (e) {
-      console.error('Preview load error:', e);
-    } finally {
-      this.isPreviewLoading.set(false);
-    }
-    
+    await this.loadDongboPreview();
+
     dialogRef.afterClosed().subscribe((result) => {
+      const syncByCustomer = this.useCustomerBanggia();
       if (result === "true") {
-        this.executeDongboVat();
+        this.executeDongboVat(syncByCustomer);
       }
-      this.dongboPreviewData = null;
+      this.dongboPreviewData.set(null);
+      this.useCustomerBanggia.set(false);
     });
   }
 
   /**
    * Execute the actual sync operation
    */
-  async executeDongboVat() {
+  async executeDongboVat(useCustomerBanggia: boolean = false) {
     this.isLoading.set(true);
-    
+
     // Hiển thị progress snackbar
     let progressSnackbar = this._snackBar.open(
-      `Đang đồng bộ giá và VAT cho ${this.EditList.length} đơn hàng...`, 
-      'Đang xử lý', 
+      `Đang đồng bộ giá cho ${this.EditList.length} đơn hàng...`,
+      'Đang xử lý',
       {
         duration: 0, // Không tự động đóng
         horizontalPosition: 'end',
@@ -861,75 +877,28 @@ export class ListDonhangComponent {
     );
 
     try {
-      // Bước 1: Đồng bộ giá từ bảng giá
-      const priceResult = await this._DonhangService.DongboGia(this.EditList);
-      
+      // Đồng bộ giá từ bảng giá (backend đã tự tính đúng VAT/tổng tiền theo isshowvat & ghi AuditLog)
+      const priceResult = await this._DonhangService.DongboGia(
+        this.EditList,
+        useCustomerBanggia
+      );
+
       if (!priceResult || priceResult.status !== 'success') {
         throw new Error(priceResult?.message || 'Lỗi đồng bộ giá');
-      }
-
-      // Bước 2: Tính VAT cho các đơn hàng đã cập nhật giá
-      let vatUpdatedCount = 0;
-      let vatErrorCount = 0;
-      const vatErrors: string[] = [];
-
-      // Lấy lại dữ liệu đơn hàng mới nhất sau khi đồng bộ giá
-      await this.LoadData();
-
-      // Xử lý VAT cho từng đơn hàng trong EditList
-      for (const order of this.EditList) {
-        try {
-          // Tìm đơn hàng đã được cập nhật giá
-          const updatedOrder = this.dataSource.data.find(o => o.id === order.id);
-          const tongtien = Number(updatedOrder?.tongtien || order.tongtien) || 0;
-          const vatRate = Number(updatedOrder?.vat || order.vat) || 0.05; // Mặc định 5% nếu không có
-          const tongvat = tongtien * vatRate;
-
-          // Cập nhật VAT qua GraphQL
-          await this._GraphqlService.updateOne('donhang', 
-            { id: order.id }, 
-            { 
-              tongvat: Math.round(tongvat * 100) / 100, // Làm tròn 2 chữ số thập phân
-              vat: vatRate 
-            }
-          );
-
-          // Cập nhật trong danh sách local
-          order.tongvat = Math.round(tongvat * 100) / 100;
-          order.tongtien = tongtien;
-          vatUpdatedCount++;
-
-        } catch (error: any) {
-          console.error(`Error updating VAT for order ${order.madonhang}:`, error);
-          vatErrorCount++;
-          vatErrors.push(`${order.madonhang}: ${error.message || 'Lỗi không xác định'}`);
-        }
       }
 
       // Đóng progress snackbar
       progressSnackbar.dismiss();
 
       // Hiển thị kết quả tổng hợp
-      if (priceResult.updatedCount > 0 || vatUpdatedCount > 0) {
-        let message = `✅ Đồng bộ hoàn tất!\n`;
-        
-        // Thông tin đồng bộ giá
-        if (priceResult.updatedCount !== undefined) {
-          const priceSuccessRate = Math.round((priceResult.updatedCount / priceResult.totalProcessed) * 100);
-          message += `📊 Giá: ${priceResult.updatedCount}/${priceResult.totalProcessed} đơn hàng (${priceSuccessRate}%)\n`;
-          
-          if (priceResult.errorCount > 0) {
-            message += `⚠️ Lỗi giá: ${priceResult.errorCount} đơn hàng\n`;
-          }
-        }
+      if (priceResult.updatedCount > 0) {
+        const priceSuccessRate = Math.round(
+          (priceResult.updatedCount / priceResult.totalProcessed) * 100
+        );
+        let message = `✅ Đồng bộ hoàn tất!\n📊 Giá: ${priceResult.updatedCount}/${priceResult.totalProcessed} đơn hàng (${priceSuccessRate}%)`;
 
-        // Thông tin đồng bộ VAT
-        const vatSuccessRate = Math.round((vatUpdatedCount / this.EditList.length) * 100);
-        message += `💰 VAT: ${vatUpdatedCount}/${this.EditList.length} đơn hàng (${vatSuccessRate}%)`;
-        
-        if (vatErrorCount > 0) {
-          message += `\n⚠️ Lỗi VAT: ${vatErrorCount} đơn hàng`;
-          console.warn('VAT sync errors:', vatErrors);
+        if (priceResult.errorCount > 0) {
+          message += `\n⚠️ Lỗi: ${priceResult.errorCount} đơn hàng`;
         }
 
         this._snackBar.open(message, '✅ Thành công', {
@@ -941,7 +910,7 @@ export class ListDonhangComponent {
 
         // Refresh data để đồng bộ với server
         await this.LoadData();
-        
+
         // Clear selection sau khi hoàn thành
         this.EditList = [];
       } else {

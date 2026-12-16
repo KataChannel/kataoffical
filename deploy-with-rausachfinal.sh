@@ -5,7 +5,7 @@
 
 SSH_KEY="/home/kata/.ssh/rausachfinal"
 SSH_USER="root"
-SERVER_IP="116.118.49.243"
+SERVER_IP="180.93.3.104"
 
 # Check if key exists
 if [[ ! -f "$SSH_KEY" ]]; then

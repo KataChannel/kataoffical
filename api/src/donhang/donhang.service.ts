@@ -1116,12 +1116,91 @@ export class DonhangService {
       slchogiaott: parseFloat(value.sldat.toFixed(3)),
     }));
   }
+  private parseDongbogiaParams(params: any): { listdonhang: string[]; useCustomerBanggia: boolean } {
+    if (Array.isArray(params)) {
+      return { listdonhang: params, useCustomerBanggia: false };
+    }
+    return {
+      listdonhang: Array.isArray(params?.ids) ? params.ids : [],
+      useCustomerBanggia: Boolean(params?.useCustomerBanggia),
+    };
+  }
+
+  private resolveDongbogiaPriceLists(donhang: any, useCustomerBanggia: boolean) {
+    const banggiaDon = donhang.banggia || null;
+    const banggiaKH = donhang.khachhang?.banggia || null;
+
+    if (useCustomerBanggia) {
+      const banggiaUuTien = banggiaKH || banggiaDon;
+      const usingKhBanggia = Boolean(banggiaKH);
+      const banggiaFallback =
+        banggiaKH && banggiaDon && banggiaDon.id !== banggiaKH.id ? banggiaDon : null;
+      const shouldUpdateBanggiaId = Boolean(banggiaKH && donhang.banggiaId !== banggiaKH.id);
+      return { banggiaUuTien, usingKhBanggia, banggiaFallback, shouldUpdateBanggiaId };
+    }
+
+    const banggiaUuTien = banggiaDon || banggiaKH;
+    const usingKhBanggia = !banggiaDon && Boolean(banggiaKH);
+    const banggiaFallback =
+      banggiaDon && banggiaKH && banggiaDon.id !== banggiaKH.id ? banggiaKH : null;
+    return { banggiaUuTien, usingKhBanggia, banggiaFallback, shouldUpdateBanggiaId: false };
+  }
+
+  private resolveProductSyncPrice(
+    sanphamId: string,
+    banggiaUuTien: any,
+    usingKhBanggia: boolean,
+    banggiaFallback: any,
+    useCustomerBanggia: boolean,
+    banggiaDefault: any,
+  ): { giaban: number; giaSource: string } {
+    const giaSanpham = banggiaUuTien?.sanpham?.find((bgsp: any) => bgsp.sanphamId === sanphamId);
+    const giaSanphamFallback = banggiaFallback?.sanpham?.find(
+      (bgsp: any) => bgsp.sanphamId === sanphamId,
+    );
+    const giaSanphamDefault = banggiaDefault?.sanpham?.find(
+      (bgsp: any) => bgsp.sanphamId === sanphamId,
+    );
+
+    if (giaSanpham && Number(giaSanpham.giaban) > 0) {
+      return {
+        giaban: Number(giaSanpham.giaban),
+        giaSource: `bảng giá ${banggiaUuTien.mabanggia} (${usingKhBanggia ? 'của khách hàng' : 'trên đơn hàng'})`,
+      };
+    }
+
+    if (giaSanphamFallback && Number(giaSanphamFallback.giaban) > 0) {
+      return {
+        giaban: Number(giaSanphamFallback.giaban),
+        giaSource: `bảng giá ${banggiaFallback.mabanggia} (fallback từ ${useCustomerBanggia ? 'đơn hàng' : 'khách hàng'})`,
+      };
+    }
+
+    if (giaSanphamDefault && Number(giaSanphamDefault.giaban) > 0) {
+      return {
+        giaban: Number(giaSanphamDefault.giaban),
+        giaSource: 'bảng giá BG04 mặc định (fallback)',
+      };
+    }
+
+    return {
+      giaban: 0,
+      giaSource: 'none',
+    };
+  }
+
   /**
    * Preview price changes without actually updating.
    * Returns old vs new prices for review before confirming.
    */
-  async dongbogiaPreview(listdonhang: any) {
+  async dongbogiaPreview(params: any) {
+    const { listdonhang, useCustomerBanggia } = this.parseDongbogiaParams(params);
     const previews: any[] = [];
+
+    const banggiaDefault = await this.prisma.banggia.findUnique({
+      where: { id: DEFAUL_BANGGIA_ID },
+      include: { sanpham: { include: { sanpham: true } } },
+    });
 
     for (const donhangId of listdonhang) {
       try {
@@ -1148,54 +1227,38 @@ export class DonhangService {
 
         if (!donhang) continue;
 
-        const banggiaUuTien = donhang.banggia || donhang.khachhang?.banggia;
-        const banggiaKhachhang = donhang.khachhang?.banggia;
+        const {
+          banggiaUuTien,
+          usingKhBanggia,
+          banggiaFallback,
+          shouldUpdateBanggiaId,
+        } = this.resolveDongbogiaPriceLists(donhang, useCustomerBanggia);
 
         if (!banggiaUuTien) continue;
 
-        const banggiaDefault = await this.prisma.banggia.findUnique({
-          where: { id: DEFAUL_BANGGIA_ID },
-          include: { sanpham: { include: { sanpham: true } } },
-        });
-
         const products: any[] = [];
-        let hasChanges = false;
+        let hasPriceChanges = false;
 
         for (const sp of donhang.sanpham) {
-          const giaSanpham = banggiaUuTien.sanpham.find(
-            (bgsp) => bgsp.sanphamId === sp.idSP,
+          const { giaban: newPrice, giaSource } = this.resolveProductSyncPrice(
+            sp.idSP,
+            banggiaUuTien,
+            usingKhBanggia,
+            banggiaFallback,
+            useCustomerBanggia,
+            banggiaDefault,
           );
-          const giaSanphamKH = (donhang.banggia && banggiaKhachhang)
-            ? banggiaKhachhang.sanpham.find((bgsp) => bgsp.sanphamId === sp.idSP)
-            : null;
-          const giaSanphamDefault = banggiaDefault?.sanpham.find(
-            (bgsp) => bgsp.sanphamId === sp.idSP,
-          );
-
-          let newPrice = 0;
-          let giaSource = 'Không tìm thấy';
-
-          if (giaSanpham && Number(giaSanpham.giaban) > 0) {
-            newPrice = Number(giaSanpham.giaban);
-            giaSource = `${banggiaUuTien.mabanggia} (${donhang.banggia ? 'đơn hàng' : 'khách hàng'})`;
-          } else if (giaSanphamKH && Number(giaSanphamKH.giaban) > 0) {
-            newPrice = Number(giaSanphamKH.giaban);
-            giaSource = `${banggiaKhachhang?.mabanggia} (fallback KH)`;
-          } else if (giaSanphamDefault && Number(giaSanphamDefault.giaban) > 0) {
-            newPrice = Number(giaSanphamDefault.giaban);
-            giaSource = 'BG04 (mặc định)';
-          }
 
           const oldPrice = Number(sp.giaban) || 0;
           const changed = Math.abs(oldPrice - newPrice) > 0.01;
-          if (changed) hasChanges = true;
+          if (changed) hasPriceChanges = true;
 
           products.push({
             title: sp.sanpham?.title || '',
             masp: sp.sanpham?.masp || '',
             oldPrice,
             newPrice,
-            giaSource,
+            giaSource: giaSource === 'none' ? 'Không tìm thấy' : giaSource,
             changed,
             slnhan: Number(sp.slnhan) || 0,
             sldat: Number(sp.sldat) || 0,
@@ -1215,9 +1278,11 @@ export class DonhangService {
           banggiaUsed: {
             mabanggia: banggiaUuTien.mabanggia,
             title: banggiaUuTien.title,
-            source: donhang.banggia ? 'Đơn hàng' : 'Khách hàng',
+            source: usingKhBanggia ? 'Khách hàng' : 'Đơn hàng',
           },
-          hasChanges,
+          hasPriceChanges,
+          willUpdateOrderBanggia: shouldUpdateBanggiaId,
+          hasChanges: hasPriceChanges || shouldUpdateBanggiaId,
           products,
         });
       } catch (err) {
@@ -1225,11 +1290,15 @@ export class DonhangService {
       }
     }
 
-    return { previews };
+    return { previews, useCustomerBanggia };
   }
 
-  async dongbogia(listdonhang: any) {
-    console.log('Đồng bộ giá cho danh sách đơn hàng:', listdonhang);
+  async dongbogia(params: any) {
+    const { listdonhang, useCustomerBanggia } = this.parseDongbogiaParams(params);
+    console.log('Đồng bộ giá cho danh sách đơn hàng:', {
+      count: listdonhang.length,
+      useCustomerBanggia,
+    });
 
     let totalUpdatedCount = 0;
     let totalErrorCount = 0;
@@ -1245,13 +1314,25 @@ export class DonhangService {
           let updatedCount = 0;
           let errorCount = 0;
 
+          // Lấy bảng giá mặc định để fallback
+          const banggiaDefault = await prisma.banggia.findUnique({
+            where: { id: DEFAUL_BANGGIA_ID },
+            include: {
+              sanpham: {
+                include: {
+                  sanpham: true
+                }
+              },
+            },
+          });
+
           for (const donhangId of batch) {
             try {
               // 1. Tìm đơn hàng với bảng giá trên đơn + bảng giá khách hàng
               const donhang = await prisma.donhang.findUnique({
                 where: { id: donhangId },
                 include: {
-                  // ✅ Bảng giá gắn trực tiếp trên đơn hàng (ưu tiên cao nhất)
+                  // ✅ Bảng giá gắn trực tiếp trên đơn hàng
                   banggia: {
                     include: {
                       sanpham: {
@@ -1283,8 +1364,7 @@ export class DonhangService {
               });
 
               console.log(`Đơn hàng ${donhangId} đã được tìm thấy`);
-              // console.log(`Đơn hàng ${donhang} đã được tìm thấy`);
-              
+
               if (!donhang) {
                 console.warn(`Đơn hàng ${donhangId} không tồn tại`);
                 errorCount++;
@@ -1298,65 +1378,30 @@ export class DonhangService {
                 continue;
               }
 
-              // ✅ Ưu tiên: Bảng giá trên đơn hàng > Bảng giá của khách hàng
-              const banggiaUuTien = (donhang.banggia || donhang.khachhang?.banggia)!;
-              const banggiaKhachhang = donhang.khachhang?.banggia;
+              const {
+                banggiaUuTien,
+                usingKhBanggia,
+                banggiaFallback,
+                shouldUpdateBanggiaId,
+              } = this.resolveDongbogiaPriceLists(donhang, useCustomerBanggia);
 
-              // Lấy bảng giá mặc định để fallback
-              const banggiaDefault = await prisma.banggia.findUnique({
-                where: { id: DEFAUL_BANGGIA_ID },
-                include: {
-                  sanpham: {
-                    include: {
-                      sanpham: true
-                    }
-                  },
-                },
-              });
-
-              console.log(`Cập nhật giá cho đơn hàng ${donhang.madonhang} từ bảng giá ${banggiaUuTien.mabanggia}${donhang.banggia ? ' (trên đơn hàng)' : ' (của khách hàng)'}`);
+              console.log(
+                `Cập nhật giá cho đơn hàng ${donhang.madonhang} từ bảng giá ${banggiaUuTien.mabanggia} (${usingKhBanggia ? 'của khách hàng' : 'trên đơn hàng'})`,
+              );
 
               let tongchua = 0; // Tổng tiền chưa VAT
               let hasUpdates = false;
 
               // 3. Cập nhật giá cho từng sản phẩm trong đơn hàng với logic ưu tiên
               for (const donhangSanpham of donhang.sanpham) {
-                // ✅ Tìm giá từ bảng giá ưu tiên (đơn hàng > khách hàng) (ưu tiên 1)
-                const giaSanpham = banggiaUuTien.sanpham.find(
-                  (bgsp) => bgsp.sanphamId === donhangSanpham.idSP,
+                const { giaban, giaSource } = this.resolveProductSyncPrice(
+                  donhangSanpham.idSP,
+                  banggiaUuTien,
+                  usingKhBanggia,
+                  banggiaFallback,
+                  useCustomerBanggia,
+                  banggiaDefault,
                 );
-
-                // Tìm giá từ bảng giá khách hàng nếu bảng giá ưu tiên là đơn hàng (ưu tiên 2)
-                const giaSanphamKH = (donhang.banggia && banggiaKhachhang) 
-                  ? banggiaKhachhang.sanpham.find((bgsp) => bgsp.sanphamId === donhangSanpham.idSP)
-                  : null;
-
-                // Tìm giá từ bảng giá mặc định (ưu tiên 3)
-                const giaSanphamDefault = banggiaDefault?.sanpham.find(
-                  (bgsp) => bgsp.sanphamId === donhangSanpham.idSP,
-                );
-
-                let giaban = 0;
-                let giaSource = 'none';
-
-                // Logic ưu tiên lấy giá:
-                if (giaSanpham && Number(giaSanpham.giaban) > 0) {
-                  // Ưu tiên 1: Lấy từ bảng giá ưu tiên (đơn hàng hoặc khách hàng) nếu > 0
-                  giaban = Number(giaSanpham.giaban);
-                  giaSource = `bảng giá ${banggiaUuTien.mabanggia} (${donhang.banggia ? 'trên đơn hàng' : 'của khách hàng'})`;
-                } else if (giaSanphamKH && Number(giaSanphamKH.giaban) > 0) {
-                  // Ưu tiên 2: Fallback về bảng giá khách hàng nếu bảng giá đơn hàng bị 0đ
-                  giaban = Number(giaSanphamKH.giaban);
-                  giaSource = `bảng giá ${banggiaKhachhang?.mabanggia} (fallback từ khách hàng)`;
-                } else if (giaSanphamDefault && Number(giaSanphamDefault.giaban) > 0) {
-                  // Ưu tiên 3: Fallback về bảng giá mặc định BG04 nếu bảng giá chỉ định bị 0đ
-                  giaban = Number(giaSanphamDefault.giaban);
-                  giaSource = 'bảng giá BG04 mặc định (fallback)';
-                } else {
-                  // Không tìm thấy giá hợp lệ ở đâu, trả về 0
-                  giaban = 0;
-                  giaSource = 'không tìm thấy giá hợp lệ trong tất cả bảng giá (trả về 0)';
-                }
 
                 if (giaSource !== 'none') {
                   const sldat = Number(donhangSanpham.sldat) || 0;
@@ -1378,11 +1423,15 @@ export class DonhangService {
                   const ttsauvat = ttnhan * (1 + vat);
 
                   // 🔥 BUGFIX: Luôn cộng ttnhan vào tongchua để tính tongtien chính xác
-                  // Không phụ thuộc vào việc giá có thay đổi hay không
                   tongchua += ttnhan;
 
                   // Kiểm tra có thay đổi giá hoặc thành tiền không
-                  const hasGiaChange = oldGiaban !== giaban || oldTtnhan !== ttnhan;
+                  const hasGiaChange =
+                    oldGiaban !== giaban ||
+                    oldTtnhan !== ttnhan ||
+                    oldTtdat !== ttdat ||
+                    oldTtgiao !== ttgiao ||
+                    oldTtsauvat !== ttsauvat;
 
                   if (hasGiaChange) {
                     await prisma.donhangsanpham.update({
@@ -1419,6 +1468,7 @@ export class DonhangService {
                         changedFields: ['giaban', 'ttdat', 'ttgiao', 'ttnhan', 'ttsauvat'],
                         metadata: {
                           action: 'DONGBOGIA',
+                          useCustomerBanggia,
                           donhangId: donhang.id,
                           madonhang: donhang.madonhang,
                           khachhangId: donhang.khachhang?.id,
@@ -1440,56 +1490,78 @@ export class DonhangService {
 
                     console.log(`✅ Cập nhật sản phẩm ${donhangSanpham.sanpham?.title} - Giá: ${oldGiaban} → ${giaban} (từ ${giaSource})`);
                   } else {
-                    // Giá không đổi, nhưng vẫn tính tongchua để cập nhật tongtien
                     console.log(`ℹ️ Sản phẩm ${donhangSanpham.sanpham?.title} - Giá không đổi: ${giaban} (từ ${giaSource})`);
                   }
                 } else {
-                  // Nếu không có giá hợp lệ, vẫn cộng ttnhan hiện tại vào tongchua
                   const currentTtnhan = Number(donhangSanpham.ttnhan) || 0;
                   tongchua += currentTtnhan;
-                  console.warn(`⚠️ Sản phẩm ${donhangSanpham.sanpham?.title} - ${giaSource}, sử dụng ttnhan hiện tại: ${currentTtnhan}`);
+                  console.warn(`⚠️ Sản phẩm ${donhangSanpham.sanpham?.title} - không tìm thấy giá hợp lệ, sử dụng ttnhan hiện tại: ${currentTtnhan}`);
                 }
               }
 
-              // 5. 🔥 BUGFIX: Luôn tính lại tổng tiền cho đơn hàng dựa trên tongchua
-              // Không chỉ khi hasUpdates = true, vì slnhan có thể đã thay đổi trước đó
-              // Lưu giá trị cũ của đơn hàng
+              // 5. Luôn tính lại tổng tiền & VAT theo isshowvat (đảm bảo toàn vẹn dữ liệu)
+              const oldVat = Number(donhang.vat) || 0;
               const oldTongvat = Number(donhang.tongvat) || 0;
               const oldTongtien = Number(donhang.tongtien) || 0;
 
-              const vatRate = donhang.isshowvat ? (Number(donhang.vat) || 0) : 0;
-              const tongvat = tongchua * (vatRate);
-              const tongtien = tongchua + tongvat;
+              const vatRate = donhang.isshowvat ? oldVat : 0;
+              const tongvat = Math.round(tongchua * vatRate * 100) / 100;
+              const tongtien = Math.round((tongchua + tongvat) * 100) / 100;
+              const needsVatHeal = !donhang.isshowvat && (oldVat !== 0 || oldTongvat !== 0);
 
-              // Chỉ cập nhật nếu có sự thay đổi về tổng tiền
-              const hasTotalChange = Math.abs(tongtien - oldTongtien) > 0.01; // Tolerance cho làm tròn
+              const hasTotalChange =
+                Math.abs(tongtien - oldTongtien) > 0.01 ||
+                Math.abs(tongvat - oldTongvat) > 0.01;
 
-              if (hasTotalChange || hasUpdates) {
+              if (hasTotalChange || hasUpdates || shouldUpdateBanggiaId || needsVatHeal) {
+                const updateData: any = {
+                  tongvat: tongvat,
+                  tongtien: tongtien,
+                };
+                const changedFields: string[] = ['tongvat', 'tongtien'];
+                const oldValues: any = {
+                  tongvat: oldTongvat,
+                  tongtien: oldTongtien,
+                };
+                const newValues: any = {
+                  tongvat: tongvat,
+                  tongtien: tongtien,
+                };
+
+                if (shouldUpdateBanggiaId && donhang.khachhang?.banggia) {
+                  updateData.banggiaId = donhang.khachhang.banggia.id;
+                  changedFields.push('banggiaId');
+                  oldValues.banggiaId = donhang.banggiaId;
+                  oldValues.mabanggia = donhang.banggia?.mabanggia || null;
+                  newValues.banggiaId = donhang.khachhang.banggia.id;
+                  newValues.mabanggia = donhang.khachhang.banggia.mabanggia;
+                }
+
+                if (needsVatHeal) {
+                  updateData.vat = 0;
+                  changedFields.push('vat');
+                  oldValues.vat = oldVat;
+                  newValues.vat = 0;
+                }
+
                 await prisma.donhang.update({
                   where: { id: donhangId },
-                  data: {
-                    tongvat: tongvat,
-                    tongtien: tongtien,
-                  },
+                  data: updateData,
                 });
 
-                // Ghi log audit cho việc cập nhật tổng tiền đơn hàng
+                // Ghi log audit cho việc cập nhật tổng tiền / bảng giá đơn hàng
                 await prisma.auditLog.create({
                   data: {
                     entityName: 'Donhang',
                     entityId: donhang.id,
                     action: 'UPDATE',
-                    oldValues: {
-                      tongvat: oldTongvat,
-                      tongtien: oldTongtien,
-                    },
-                    newValues: {
-                      tongvat: tongvat,
-                      tongtien: tongtien,
-                    },
-                    changedFields: ['tongvat', 'tongtien'],
+                    oldValues,
+                    newValues,
+                    changedFields,
                     metadata: {
                       action: 'DONGBOGIA_TOTAL',
+                      useCustomerBanggia,
+                      banggiaUpdated: shouldUpdateBanggiaId,
                       madonhang: donhang.madonhang,
                       khachhangId: donhang.khachhang?.id,
                       khachhangName: donhang.khachhang?.name,
@@ -1500,18 +1572,21 @@ export class DonhangService {
                       tongtienDifference: tongtien - oldTongtien,
                       percentChange: oldTongtien > 0 ? ((tongtien - oldTongtien) / oldTongtien * 100).toFixed(2) + '%' : 'N/A',
                       updatedProductsCount: donhang.sanpham.length,
-                      reason: hasUpdates ? 'Price changed' : 'Total recalculation (slnhan may have changed)',
+                      reason: shouldUpdateBanggiaId
+                        ? 'Customer banggia applied and order banggiaId updated'
+                        : hasUpdates
+                          ? 'Price changed'
+                          : 'Total/VAT recalculation',
                     },
                     status: 'SUCCESS',
                   },
                 });
 
-                console.log(`✅ Cập nhật tổng tiền đơn hàng ${donhang.madonhang}: Tổng chưa VAT: ${tongchua}, VAT: ${tongvat}, Tổng tiền: ${oldTongtien} → ${tongtien} ${hasUpdates ? '(giá thay đổi)' : '(tính lại từ slnhan)'}`);
+                console.log(`✅ Cập nhật tổng tiền đơn hàng ${donhang.madonhang}: Tổng chưa VAT: ${tongchua}, VAT: ${tongvat}, Tổng tiền: ${oldTongtien} → ${tongtien}`);
               } else {
                 console.log(`ℹ️ Đơn hàng ${donhang.madonhang}: Tổng tiền không thay đổi (${tongtien})`);
               }
 
-              
               updatedCount++;
             } catch (error) {
               console.error(`Lỗi khi cập nhật đơn hàng ${donhangId}:`, error);
@@ -1529,7 +1604,7 @@ export class DonhangService {
         totalErrorCount += batchResult.errorCount;
 
         console.log(`Hoàn thành batch: ${batchResult.updatedCount} thành công, ${batchResult.errorCount} lỗi`);
-        
+
         // Thêm delay nhỏ giữa các batch để tránh quá tải
         if (i + batchSize < listdonhang.length) {
           await new Promise(resolve => setTimeout(resolve, 100));
@@ -1540,8 +1615,6 @@ export class DonhangService {
         totalErrorCount += batch.length; // Đếm toàn bộ batch này là lỗi
       }
     }
-
-
 
     return {
       status: 'success',

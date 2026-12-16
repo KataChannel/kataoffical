@@ -1,0 +1,174 @@
+# ==============================================================================
+# Docker Compose riêng cho Kataserver (192.168.1.11)
+# - Backend (rausach-backend) chỉ chạy nội bộ trong Docker network (không expose port)
+# - Frontend (rausach-frontend) proxy nội bộ /api-proxy -> http://rausach-backend:3331
+#   và /media-proxy -> http://rausach-minio:9000
+# - Không ảnh hưởng tới docker-compose.yml của VPS 180.93.3.104
+# ==============================================================================
+
+x-logging: &default-logging
+  logging:
+    driver: "json-file"
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  postgres:
+    <<: *default-logging
+    image: postgres:16-alpine
+    container_name: rausach-postgres
+    restart: always
+    shm_size: '256mb'
+    environment:
+      POSTGRES_USER: AWois79wFA1bxMK
+      POSTGRES_PASSWORD: K7x9mR2vT8qP4wN7xL1jB5dF3hY6cW0a
+      POSTGRES_DB: rausachfinal
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    command: >
+      postgres
+      -c checkpoint_completion_target=0.9
+      -c checkpoint_timeout=15min
+      -c max_wal_size=2GB
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+
+  pgadmin:
+    <<: *default-logging
+    image: dpage/pgadmin4
+    container_name: rausach-pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@rausachtrangia.com
+      PGADMIN_DEFAULT_PASSWORD: K7x9mR2vT8qP4wN7xL1jB5dF3hY6cW0a
+    ports:
+      - "127.0.0.1:55050:80"
+    depends_on:
+      - postgres
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  redis:
+    <<: *default-logging
+    image: redis:7.4-alpine
+    container_name: rausach-redis
+    restart: always
+    ports:
+      - "127.0.0.1:56379:6379"
+    volumes:
+      - redis_data:/data
+    command: [ "redis-server", "--appendonly", "yes" ]
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  berausach:
+    <<: *default-logging
+    build: ./api
+    image: rausachfinal-berausach:latest
+    container_name: rausach-backend
+    restart: always
+    # Không mở port ra ngoài — chỉ giao tiếp nội bộ qua Docker network
+    expose:
+      - "3331"
+    environment:
+      - DATABASE_URL=postgresql://AWois79wFA1bxMK:K7x9mR2vT8qP4wN7xL1jB5dF3hY6cW0a@postgres:5432/rausachfinal?schema=public&connection_limit=25&pool_timeout=60&connect_timeout=20
+      - GOOGLE_CLIENT_ID=897974685698-efprsqffgop935h5d5l2lidle1go9i17.apps.googleusercontent.com
+      - GOOGLE_CLIENT_SECRET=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
+      - FACEBOOK_CLIENT_ID=your-facebook-client-id
+      - FACEBOOK_CLIENT_SECRET=your-facebook-client-secret
+      - ZALO_APP_ID=your-zalo-app-id
+      - ZALO_APP_SECRET=your-zalo-app-secret
+      - BASE_URL=${BASE_URL:-https://tg.rausachtrangia.com}
+      - SERVER_URL=${SERVER_URL:-https://tg.rausachtrangia.com/api-proxy}
+      - PORT=3331
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - MINIO_ENDPOINT=rausach-minio
+      - MINIO_PORT=9000
+      - MINIO_USE_SSL=false
+      - MINIO_ACCESS_KEY=RC4hWSS4V6QIcfl
+      - MINIO_SECRET_KEY=LEOZHZwjaasTTKk
+      - MINIO_ROOT_USER=RC4hWSS4V6QIcfl
+      - MINIO_ROOT_PASSWORD=LEOZHZwjaasTTKk
+      - MINIO_BUCKET_NAME=uploads
+      - MINIO_BUCKET=uploads
+      - MINIO_REGION=us-east-1
+      - MINIO_PUBLIC_URL=${MINIO_PUBLIC_URL:-https://tg.rausachtrangia.com/media-proxy}
+      - GOOGLE_API_KEY=AIzaSyAcLy3dOt27BgxkDSAY7fRm0jbwlzPo-80
+      - TELEGRAM_BOT_TOKEN=8899335906:AAHL8MBUlAzRs0POsI1TeNathGUCBu3poMU
+      - TELEGRAM_CHAT_ID=-1003898067417
+    depends_on:
+      - postgres
+      - redis
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+
+  ferausach:
+    <<: *default-logging
+    build: ./frontend
+    image: rausachfinal-ferausach:latest
+    container_name: rausach-frontend
+    restart: always
+    ports:
+      - "54301:4301"
+    environment:
+      - NODE_ENV=production
+      - NODE_OPTIONS=--max-old-space-size=1536
+      - INTERNAL_API_URL=http://rausach-backend:3331
+      - INTERNAL_MINIO_URL=http://rausach-minio:9000
+    depends_on:
+      - berausach
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+
+  rausach-minio:
+    <<: *default-logging
+    image: minio/minio:RELEASE.2024-08-26T15-33-07Z
+    container_name: rausach-minio
+    command: server /data --console-address ":9090"
+    ports:
+      - "127.0.0.1:59000:9000"
+      - "127.0.0.1:59090:9090"
+    environment:
+      MINIO_ROOT_USER: RC4hWSS4V6QIcfl
+      MINIO_ROOT_PASSWORD: LEOZHZwjaasTTKk
+      MINIO_REGION: us-east-1
+    volumes:
+      - minio_rausach:/data
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:9000/minio/health/live" ]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 1G
+
+volumes:
+  pg_data:
+  redis_data:
+  uploads_data:
+    driver: local
+  minio_rausach:

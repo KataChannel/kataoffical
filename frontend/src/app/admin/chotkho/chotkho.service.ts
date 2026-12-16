@@ -13,6 +13,32 @@ import {
   DynamicnumberToCode,
 } from '../../shared/utils/madonhang.utils';
 
+export interface ChotkhoRulesConfig {
+  autoCarry: {
+    enabled: boolean;
+    keywords: string[];
+    excludeKeywords: string[];
+    productCodes: string[];
+    excludeProductCodes?: string[];
+  };
+  consolidation: {
+    enabled: boolean;
+    groups: Array<{
+      id: string;
+      name: string;
+      targetMasp: string;
+      sourceKeywords: string[];
+      excludeKeywords: string[];
+      sourceMasps?: string[];
+      excludeProductCodes?: string[];
+      ratio?: number;
+    }>;
+  };
+  resetNegativeStock: boolean;
+  defaultMissingAction: 'RESET_ZERO' | 'AUTO_CARRY';
+  emptySltonAction: 'RESET_ZERO' | 'AUTO_CARRY';
+}
+
 // Type interfaces for master-detail structure
 export interface ChotkhoData {
   id?: string;
@@ -291,7 +317,8 @@ export class ChotkhoService {
           khoId: data.khoId,
           userId: currentUserId,
           details: detailsData,
-          confirmOrderIds: (data as any).confirmOrderIds || []
+          confirmOrderIds: (data as any).confirmOrderIds || [],
+          missingProductOverrides: (data as any).missingProductOverrides || []
         }
       };
 
@@ -320,6 +347,87 @@ export class ChotkhoService {
       return false;
     } finally {
       this.isLoading.set(false);
+    }
+  }
+
+  /**
+   * Lấy cấu hình quy tắc chốt kho (Auto-carry, gom tồn, kho âm)
+   */
+  async getRulesConfig(): Promise<ChotkhoRulesConfig> {
+    try {
+      const query = gql`
+        query ChotkhoRulesConfig {
+          chotkhoRulesConfig
+        }
+      `;
+      const result = await firstValueFrom(
+        this.apollo.query<any>({
+          query,
+          fetchPolicy: 'network-only'
+        })
+      );
+      if (result.data?.chotkhoRulesConfig) {
+        return result.data.chotkhoRulesConfig;
+      }
+      throw new Error('No GraphQL data returned');
+    } catch (error) {
+      console.warn('Falling back to REST API for getRulesConfig:', error);
+      try {
+        return await firstValueFrom(this.http.get<ChotkhoRulesConfig>(`${this.apiUrl}/rules-config`));
+      } catch (e) {
+        console.error('Failed to get rules config from both GraphQL and REST, using fallback defaults:', e);
+        return {
+          autoCarry: {
+            enabled: true,
+            keywords: ['dưa hấu', 'bắp', 'cải chua', 'hành tây'],
+            excludeKeywords: ['cải', 'chuối', 'đậu', 'thịt'],
+            productCodes: []
+          },
+          consolidation: {
+            enabled: true,
+            groups: [
+              {
+                id: 'thom_group',
+                name: 'Gom tồn nhóm Thơm về Thơm trái xanh',
+                targetMasp: 'I100220',
+                sourceKeywords: ['thơm'],
+                excludeKeywords: ['rau thơm', 'gọt'],
+                sourceMasps: [],
+                ratio: 1
+              }
+            ]
+          },
+          resetNegativeStock: true,
+          defaultMissingAction: 'RESET_ZERO',
+          emptySltonAction: 'RESET_ZERO'
+        };
+      }
+    }
+  }
+
+  /**
+   * Cập nhật cấu hình quy tắc chốt kho
+   */
+  async updateRulesConfig(config: ChotkhoRulesConfig): Promise<ChotkhoRulesConfig> {
+    try {
+      const mutation = gql`
+        mutation ChotkhoUpdateRulesConfig($config: JSON!) {
+          chotkhoUpdateRulesConfig(config: $config)
+        }
+      `;
+      const result = await firstValueFrom(
+        this.apollo.mutate<any>({
+          mutation,
+          variables: { config }
+        })
+      );
+      this.showSuccessMessage('Cập nhật quy tắc chốt kho thành công');
+      return result.data?.chotkhoUpdateRulesConfig;
+    } catch (error) {
+      console.warn('Falling back to REST API for updateRulesConfig:', error);
+      const res = await firstValueFrom(this.http.post<ChotkhoRulesConfig>(`${this.apiUrl}/rules-config`, config));
+      this.showSuccessMessage('Cập nhật quy tắc chốt kho thành công');
+      return res;
     }
   }
 

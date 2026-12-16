@@ -111,7 +111,7 @@ export class DonhangService {
     }
   }
 
-  async DongboGia(list: any) {
+  async DongboGia(list: any, useCustomerBanggia: boolean = false) {
     const dulieu = list.map((item: any) => item.id);
     
     if (dulieu.length === 0) {
@@ -128,7 +128,7 @@ export class DonhangService {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer ' + this._StorageService.getItem('token')
         },
-        body: JSON.stringify(dulieu),
+        body: JSON.stringify({ ids: dulieu, useCustomerBanggia }),
       };
       
       const response = await fetch(`${environment.APIURL}/donhang/dongbogia`, options);
@@ -152,9 +152,9 @@ export class DonhangService {
     }
   }
 
-  async PreviewDongboGia(list: any) {
+  async PreviewDongboGia(list: any, useCustomerBanggia: boolean = false) {
     const dulieu = list.map((item: any) => item.id);
-    if (dulieu.length === 0) return { previews: [] };
+    if (dulieu.length === 0) return { previews: [], useCustomerBanggia };
 
     try {
       const options = {
@@ -163,14 +163,14 @@ export class DonhangService {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer ' + this._StorageService.getItem('token')
         },
-        body: JSON.stringify(dulieu),
+        body: JSON.stringify({ ids: dulieu, useCustomerBanggia }),
       };
       const response = await fetch(`${environment.APIURL}/donhang/dongbogia-preview`, options);
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
       return await response.json();
     } catch (error: any) {
       console.error('Lỗi khi preview đồng bộ giá:', error);
-      return { previews: [] };
+      return { previews: [], useCustomerBanggia };
     }
   }
   async CreateDonhang(dulieu: any) {

@@ -250,16 +250,16 @@ export interface ProductTimelineDialogData {
                     </td>
 
                     <!-- Notes -->
-                    <td class="py-1.5 px-3 text-[11px] text-slate-500 max-w-[280px] truncate" [title]="item.ghichu || ''">
+                    <td class="py-1.5 px-3 text-[11px] text-slate-500 max-w-[280px] truncate" [title]="cleanGhichu(item.ghichu)">
                       @if (item.type === 'CHỐT KHO') {
                         <div class="flex items-center gap-1.5">
-                          <span class="text-slate-600 font-medium truncate max-w-[120px]">{{ item.ghichu || 'Chốt điều chỉnh' }}</span>
+                          <span class="text-slate-600 font-medium truncate max-w-[120px]">{{ cleanGhichu(item.ghichu) || 'Chốt điều chỉnh' }}</span>
                           <span class="text-[9px] text-slate-400 font-mono">
                             (Hệ:{{ item.sltonhethong | number:'1.0-2' }}|Thực:{{ item.qty | number:'1.0-2' }}|Hủy:{{ item.slhuy | number:'1.0-2' }}|Lệch:{{ item.chenhlech | number:'1.0-2' }})
                           </span>
                         </div>
                       } @else {
-                        <span>{{ item.ghichu || '-' }}</span>
+                        <span>{{ cleanGhichu(item.ghichu) || '-' }}</span>
                       }
                     </td>
                   </tr>
@@ -316,6 +316,11 @@ export class ProductTimelineDialogComponent implements OnInit {
     this.toDate = this.formatLocalDate(now);
 
     this.loadTimeline();
+  }
+
+  cleanGhichu(text: string | null | undefined): string {
+    if (!text) return '';
+    return text.replace(/\s*-\s*Rules\.md/gi, '').replace(/\s*\(\s*Rules\.md\s*\)/gi, '').replace(/Rules\.md/gi, '').trim();
   }
 
   formatLocalDate(date: Date): string {

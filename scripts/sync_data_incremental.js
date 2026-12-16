@@ -20,8 +20,8 @@ async function runIncrementalSync() {
   console.log(" Nguyên tắc:           Giữ nguyên Schema testdata, CHỈ chèn dòng mới & cập nhật");
   console.log("========================================================================\n");
 
-  const urlSource = process.env.SOURCE_DB_URL || 'postgresql://AWois79wFA1bxMK:7bhNHJcSEbWln9v@116.118.49.243:55432/rausachfinal';
-  const urlTarget = process.env.TARGET_DB_URL || 'postgresql://AWois79wFA1bxMK:7bhNHJcSEbWln9v@116.118.49.243:55432/testdata';
+  const urlSource = process.env.SOURCE_DB_URL || 'postgresql://AWois79wFA1bxMK:7bhNHJcSEbWln9v@180.93.3.104:55432/rausachfinal';
+  const urlTarget = process.env.TARGET_DB_URL || 'postgresql://AWois79wFA1bxMK:7bhNHJcSEbWln9v@180.93.3.104:55432/testdata';
 
   const clientSource = new Client({ connectionString: urlSource });
   const clientTarget = new Client({ connectionString: urlTarget });

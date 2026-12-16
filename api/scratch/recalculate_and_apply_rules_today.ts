@@ -137,7 +137,7 @@ async function processSession(chotkhoId: string, excelFilePath: string | null, i
       sltonhethong = 0;
       sltonthucte = 0;
       slhuy = 0;
-      note = 'Tự động reset kho âm về 0 (Rules.md)';
+      note = 'Tự động reset kho âm về 0';
     } else {
       if (isAutoCarry) {
         sltonthucte = sltonhethong;
@@ -152,12 +152,12 @@ async function processSession(chotkhoId: string, excelFilePath: string | null, i
         } else {
           sltonthucte = 0;
           slhuy = 0;
-          note = 'Thơm khác reset về 0 (không có trong Excel - Rules.md)';
+          note = 'Thơm khác reset về 0 (không có trong Excel)';
         }
       } else {
         sltonthucte = 0;
         slhuy = 0;
-        note = 'Reset về 0 (không có trong Excel - Rules.md)';
+        note = 'Reset về 0 (không có trong Excel)';
       }
     }
 
@@ -201,7 +201,7 @@ async function processSession(chotkhoId: string, excelFilePath: string | null, i
           p.sltonhethong = 0;
           p.sltonthucte = 0;
           p.slhuy = 0;
-          p.ghichu = `Quy đổi tồn kho về Thơm trái xanh [${TARGET_THOM_XANH_MASP}] (Rules.md)`;
+          p.ghichu = `Quy đổi tồn kho về Thơm trái xanh [${TARGET_THOM_XANH_MASP}]`;
         }
       }
     }

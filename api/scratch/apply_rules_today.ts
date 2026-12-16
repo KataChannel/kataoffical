@@ -58,7 +58,7 @@ async function main() {
       sltonhethong = 0;
       sltonthucte = 0;
       slhuy = 0;
-      note = 'Tự động reset kho âm về 0 (Rules.md)';
+      note = 'Tự động reset kho âm về 0';
     } else {
       // Product was NOT in Excel
       if (isAutoCarry) {
@@ -77,13 +77,13 @@ async function main() {
           // Reset to 0
           sltonthucte = 0;
           slhuy = 0;
-          note = 'Thơm khác reset về 0 (không có trong Excel - Rules.md)';
+          note = 'Thơm khác reset về 0 (không có trong Excel)';
         }
       } else {
         // Reset all other products to 0
         sltonthucte = 0;
         slhuy = 0;
-        note = 'Reset về 0 (không có trong Excel - Rules.md)';
+        note = 'Reset về 0 (không có trong Excel)';
       }
     }
 
@@ -120,7 +120,7 @@ async function main() {
           extraStock += p.sltonhethong;
           // Set other Thơm stock to 0
           p.sltonthucte = 0;
-          p.ghichu = `Quy đổi tồn kho về Thơm trái xanh [${TARGET_THOM_XANH_MASP}] (Rules.md)`;
+          p.ghichu = `Quy đổi tồn kho về Thơm trái xanh [${TARGET_THOM_XANH_MASP}]`;
         }
       }
     }

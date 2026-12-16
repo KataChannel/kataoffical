@@ -101,43 +101,84 @@
             placeholder="VD: Hợp Tác Xã Nông Nghiệp Công Nghệ Cao Trần Gia Farm">
         </div>
 
-        <!-- Địa chỉ HTX & VP -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Địa chỉ HTX</label>
-            <input 
-              type="text" 
-              [(ngModel)]="currentProfile.addressHtx"
-              class="w-full px-3.5 py-2 text-xs text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
-              placeholder="Ấp Lộc Tiến, Xã Mỹ Lộc...">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Văn Phòng Đại Diện</label>
-            <input 
-              type="text" 
-              [(ngModel)]="currentProfile.addressOffice"
-              class="w-full px-3.5 py-2 text-xs text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
-              placeholder="Tầng 3, An Phú Plaza...">
-          </div>
-        </div>
+        <!-- Địa chỉ (Nhãn + Nội dung tùy chỉnh) -->
+        <div class="space-y-3 pt-2 border-t border-slate-100">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Địa chỉ & Nhãn hiển thị</div>
 
-        <!-- Kho bãi -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Kho Sơ Chế</label>
-            <input 
-              type="text" 
-              [(ngModel)]="currentProfile.addressKho1"
-              class="w-full px-3.5 py-2 text-xs text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
-              placeholder="22 - 30 Kha Vạn Cân...">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+            <div class="md:col-span-4">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nhãn dòng 1</label>
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.labelHtx"
+                class="w-full px-3 py-2 text-xs font-semibold text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                placeholder="Kho Tây Ninh">
+            </div>
+            <div class="md:col-span-8">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Địa chỉ dòng 1</label>
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.addressHtx"
+                class="w-full px-3.5 py-2 text-xs text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                placeholder="Ấp Lộc Trung, Xã Mỹ Lộc, Tỉnh Tây Ninh">
+            </div>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Kho 2 / Kho Đà Lạt</label>
-            <input 
-              type="text" 
-              [(ngModel)]="currentProfile.addressKho2"
-              class="w-full px-3.5 py-2 text-xs text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
-              placeholder="61 Lạc Long Quân...">
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+            <div class="md:col-span-4">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nhãn dòng 2</label>
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.labelOffice"
+                class="w-full px-3 py-2 text-xs font-semibold text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                placeholder="Văn Phòng">
+            </div>
+            <div class="md:col-span-8">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Địa chỉ dòng 2</label>
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.addressOffice"
+                class="w-full px-3.5 py-2 text-xs text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                placeholder="30 Kha Vạn Cân, Phường Hiệp Bình, TP.HCM">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+            <div class="md:col-span-4">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nhãn dòng 3</label>
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.labelKho1"
+                class="w-full px-3 py-2 text-xs font-semibold text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                placeholder="Kho HCM">
+            </div>
+            <div class="md:col-span-8">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Địa chỉ dòng 3</label>
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.addressKho1"
+                class="w-full px-3.5 py-2 text-xs text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                placeholder="30 Kha Vạn Cân, Phường Hiệp Bình, TP.HCM">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+            <div class="md:col-span-4">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nhãn dòng 4</label>
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.labelKho2"
+                class="w-full px-3 py-2 text-xs font-semibold text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                placeholder="Kho Đà Lạt">
+            </div>
+            <div class="md:col-span-8">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Địa chỉ dòng 4</label>
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.addressKho2"
+                class="w-full px-3.5 py-2 text-xs text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                placeholder="59 Lạc Long Quân, Xã Đức Trọng, Tỉnh Lâm Đồng">
+            </div>
           </div>
         </div>
 
@@ -184,6 +225,93 @@
               placeholder="/images/qrcodedonhang.svg hoặc https://...">
           </div>
         </div>
+        <!-- Tiêu đề & Nội dung chứng từ -->
+        <div class="space-y-3 pt-3 border-t border-slate-100">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Tiêu đề & Nội dung chứng từ</div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tiêu đề chính (tự động ghép ngày giao phía sau)</label>
+            <input
+              type="text"
+              [(ngModel)]="currentProfile.documentTitle"
+              class="w-full px-3.5 py-2 text-xs md:text-sm font-bold text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+              placeholder="VD: BIÊN BẢN GIAO HÀNG VÀ XÁC NHẬN CÔNG NỢ NGÀY">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tiêu đề phụ (để trống nếu không hiển thị)</label>
+            <input
+              type="text"
+              [(ngModel)]="currentProfile.documentSubtitle"
+              class="w-full px-3.5 py-2 text-xs font-semibold text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+              placeholder="VD: TÀI KHOẢN 131- PHẢI THU KHÁCH HÀNG">
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+            <div class="md:col-span-3">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nhãn nội dung</label>
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.documentContentLabel"
+                class="w-full px-3 py-2 text-xs text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                placeholder="Nội dung:">
+            </div>
+            <div class="md:col-span-9">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nội dung xác nhận (để trống nếu ẩn)</label>
+              <textarea
+                rows="2"
+                [(ngModel)]="currentProfile.documentContent"
+                class="w-full px-3.5 py-2 text-xs text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                placeholder="Hai bên cùng thống nhất lập biên bản ghi nhận việc giao hàng và xác nhận số dư công nợ phát sinh trên"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chữ ký cuối phiếu -->
+        <div class="space-y-3 pt-3 border-t border-slate-100">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Chữ ký cuối phiếu (3 cột)</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="space-y-1.5">
+              <label class="block text-xs font-semibold text-slate-700">Cột 1 (Trái)</label>
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.signer1Title"
+                class="w-full px-3 py-1.5 text-xs font-semibold text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                placeholder="NGƯỜI GIAO HÀNG">
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.signer1Note"
+                class="w-full px-3 py-1.5 text-[11px] text-slate-600 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                placeholder="Ghi chú in nghiêng (tùy chọn)">
+            </div>
+            <div class="space-y-1.5">
+              <label class="block text-xs font-semibold text-slate-700">Cột 2 (Giữa)</label>
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.signer2Title"
+                class="w-full px-3 py-1.5 text-xs font-semibold text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                placeholder="ĐẠI DIỆN BÊN NHẬN">
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.signer2Note"
+                class="w-full px-3 py-1.5 text-[11px] text-slate-600 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                placeholder="(Xác nhận SL và chụp hình gửi lên nhóm)">
+            </div>
+            <div class="space-y-1.5">
+              <label class="block text-xs font-semibold text-slate-700">Cột 3 (Phải)</label>
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.signer3Title"
+                class="w-full px-3 py-1.5 text-xs font-semibold text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                placeholder="ĐẠI DIỆN BÊN GIAO">
+              <input
+                type="text"
+                [(ngModel)]="currentProfile.signer3Note"
+                class="w-full px-3 py-1.5 text-[11px] text-slate-600 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                placeholder="Ghi chú in nghiêng (tùy chọn)">
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -212,10 +340,10 @@
               <div class="font-bold text-[11px] text-slate-700" *ngIf="currentProfile.subName">
                 {{ currentProfile.subName }}
               </div>
-              <div *ngIf="currentProfile.addressHtx">Địa chỉ HTX: {{ currentProfile.addressHtx }}</div>
-              <div *ngIf="currentProfile.addressOffice">Văn Phòng: {{ currentProfile.addressOffice }}</div>
-              <div *ngIf="currentProfile.addressKho1">Kho sơ chế: {{ currentProfile.addressKho1 }}</div>
-              <div *ngIf="currentProfile.addressKho2">Kho Đà Lạt: {{ currentProfile.addressKho2 }}</div>
+              <div *ngIf="currentProfile.addressHtx">{{ currentProfile.labelHtx || 'Kho Tây Ninh' }}: {{ currentProfile.addressHtx }}</div>
+              <div *ngIf="currentProfile.addressOffice">{{ currentProfile.labelOffice || 'Văn Phòng' }}: {{ currentProfile.addressOffice }}</div>
+              <div *ngIf="currentProfile.addressKho1">{{ currentProfile.labelKho1 || 'Kho HCM' }}: {{ currentProfile.addressKho1 }}</div>
+              <div *ngIf="currentProfile.addressKho2">{{ currentProfile.labelKho2 || 'Kho Đà Lạt' }}: {{ currentProfile.addressKho2 }}</div>
               <div class="text-[10px] text-slate-600">
                 <span *ngIf="currentProfile.website">Website: {{ currentProfile.website }}</span>
                 <span *ngIf="currentProfile.website && currentProfile.hotline"> - </span>
@@ -228,9 +356,38 @@
           </div>
         </div>
 
-        <div class="text-center py-2 border-y border-slate-100">
-          <div class="font-bold text-xs uppercase text-slate-800">BẢNG KÊ GIAO HÀNG NGÀY (MÔ PHỎNG)</div>
-          <div class="text-[11px] text-slate-500 italic mt-0.5">Nội dung phiếu giao hàng bên dưới sẽ giữ nguyên theo đơn đặt hàng</div>
+        <div class="text-center py-2 border-y border-slate-100 space-y-0.5">
+          <div class="font-bold text-xs uppercase text-slate-900">
+            {{ currentProfile.documentTitle || 'BIÊN BẢN GIAO HÀNG VÀ XÁC NHẬN CÔNG NỢ NGÀY' }} 07/11/2026
+          </div>
+          <div *ngIf="currentProfile.documentSubtitle" class="font-bold text-[11px] uppercase text-slate-800">
+            {{ currentProfile.documentSubtitle }}
+          </div>
+        </div>
+
+        <div class="text-[11px] space-y-0.5 text-slate-700 px-1">
+          <div class="flex"><span class="w-24 font-medium shrink-0">Tên khách hàng:</span><span class="font-bold uppercase">KHÁCH HÀNG MẪU</span></div>
+          <div class="flex"><span class="w-24 font-medium shrink-0">Địa chỉ:</span><span>TP. Hồ Chí Minh</span></div>
+          <div class="flex"><span class="w-24 font-medium shrink-0">Số điện thoại:</span><span>0900000000</span></div>
+          <div *ngIf="currentProfile.documentContent" class="flex">
+            <span class="w-24 font-medium shrink-0">{{ currentProfile.documentContentLabel || 'Nội dung:' }}</span>
+            <span>{{ currentProfile.documentContent }}</span>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-2 flex justify-between text-center text-[10px] text-slate-800 gap-2">
+          <div class="flex-1">
+            <div class="font-bold uppercase">{{ currentProfile.signer1Title || 'NGƯỜI GIAO HÀNG' }}</div>
+            <div *ngIf="currentProfile.signer1Note" class="italic text-[9px] text-slate-500">{{ currentProfile.signer1Note }}</div>
+          </div>
+          <div class="flex-1">
+            <div class="font-bold uppercase">{{ currentProfile.signer2Title || 'ĐẠI DIỆN BÊN NHẬN' }}</div>
+            <div *ngIf="currentProfile.signer2Note" class="italic text-[9px] text-slate-500">{{ currentProfile.signer2Note }}</div>
+          </div>
+          <div class="flex-1">
+            <div class="font-bold uppercase">{{ currentProfile.signer3Title || 'ĐẠI DIỆN BÊN GIAO' }}</div>
+            <div *ngIf="currentProfile.signer3Note" class="italic text-[9px] text-slate-500">{{ currentProfile.signer3Note }}</div>
+          </div>
         </div>
 
         <div class="bg-amber-50 rounded-xl p-3 border border-amber-200 flex items-start gap-2">

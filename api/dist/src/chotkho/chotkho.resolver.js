@@ -51,6 +51,12 @@ let ChotkhoResolver = class ChotkhoResolver {
     async search(filters) {
         return await this.chotkhoService.search(filters || {});
     }
+    async getRulesConfig() {
+        return await this.chotkhoService.getRulesConfig();
+    }
+    async updateRulesConfig(config) {
+        return await this.chotkhoService.updateRulesConfig(config);
+    }
 };
 exports.ChotkhoResolver = ChotkhoResolver;
 __decorate([
@@ -156,6 +162,27 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], ChotkhoResolver.prototype, "search", null);
+__decorate([
+    (0, graphql_1.Query)(() => graphql_type_json_1.GraphQLJSON, {
+        name: 'chotkhoRulesConfig',
+        description: 'Get closing rules configuration'
+    }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], ChotkhoResolver.prototype, "getRulesConfig", null);
+__decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, graphql_1.Mutation)(() => graphql_type_json_1.GraphQLJSON, {
+        name: 'chotkhoUpdateRulesConfig',
+        description: 'Update closing rules configuration'
+    }),
+    (0, audit_decorator_1.Audit)({ entity: 'Chotkho', action: client_1.AuditAction.UPDATE, includeResponse: true }),
+    __param(0, (0, graphql_1.Args)('config', { type: () => graphql_type_json_1.GraphQLJSON })),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], ChotkhoResolver.prototype, "updateRulesConfig", null);
 exports.ChotkhoResolver = ChotkhoResolver = __decorate([
     (0, common_1.Injectable)(),
     (0, graphql_1.Resolver)('Chotkho'),

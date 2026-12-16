@@ -19,6 +19,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { SearchfilterComponent } from '../../../shared/common/searchfilter/searchfilter.component';
 import { memoize, Debounce } from '../../../shared/utils/decorators';
+import { removeVietnameseAccents } from '../../../shared/utils/texttransfer.utils';
 @Component({
   selector: 'app-listnhacungcap',
   templateUrl: './listnhacungcap.html',
@@ -89,6 +90,7 @@ export class ListNhacungcapComponent implements OnInit {
       await this._NhacungcapService.getAllNhacungcap(this.searchParam);
       this.dataSource.data = this.Listnhacungcap();
       this.dataSource.sort = this.sort;
+      this.setupFilterPredicate();
       if (this.paginator) {
         this.paginator.pageIndex = this.page() - 1;
         this.paginator.pageSize = this.pageSize();
@@ -104,8 +106,20 @@ export class ListNhacungcapComponent implements OnInit {
     this.displayedColumns = Object.keys(this.ColumnName);
     this.dataSource = new MatTableDataSource(this.Listnhacungcap());
     this.dataSource.sort = this.sort;
+    this.setupFilterPredicate();
     this.initializeColumns();
     this.setupDrawer();
+  }
+
+  private setupFilterPredicate(): void {
+    this.dataSource.filterPredicate = (data: any, filter: string) => {
+      const cleanFilter = removeVietnameseAccents(filter);
+      if (!cleanFilter) return true;
+      const dataStr = removeVietnameseAccents(
+        `${data.name || ''} ${data.mancc || ''} ${data.sdt || ''} ${data.email || ''} ${data.diachi || ''} ${data.ghichu || ''}`
+      );
+      return dataStr.includes(cleanFilter);
+    };
   }
 
   private initializeColumns(): void {
@@ -119,7 +133,7 @@ export class ListNhacungcapComponent implements OnInit {
   @Debounce(500)
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
+    this.dataSource.filter = filterValue.trim();
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }

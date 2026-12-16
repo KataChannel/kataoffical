@@ -3,7 +3,7 @@
 # 🚀 Script Deploy An Toàn: Build Local -> Chuyển Image -> Safe Rollback
 # =============================================================
 
-SERVER_IP="116.118.49.243"
+SERVER_IP="180.93.3.104"
 SERVER_USER="root"
 PROJECT_DIR="rausachfinal"
 BACKUP_DIR="/root/rausach_backups"
@@ -52,7 +52,7 @@ if [ "$is_sandbox" == "true" ]; then
     if grep -q "testdata" "$ENV_FILE"; then
         sed -i 's/^#\(DATABASE_URL=.*testdata.*\)/\1/g' "$ENV_FILE"
     else
-        echo 'DATABASE_URL="postgresql://AWois79wFA1bxMK:7bhNHJcSEbWln9v@116.118.49.243:55432/testdata?schema=public&connection_limit=25&pool_timeout=60&connect_timeout=20"' >> "$ENV_FILE"
+        echo 'DATABASE_URL="postgresql://AWois79wFA1bxMK:7bhNHJcSEbWln9v@180.93.3.104:55432/testdata?schema=public&connection_limit=25&pool_timeout=60&connect_timeout=20"' >> "$ENV_FILE"
     fi
     
     # Frontend API switch
@@ -65,7 +65,7 @@ else
     if grep -q "rausachfinal" "$ENV_FILE"; then
         sed -i 's/^#\(DATABASE_URL=.*rausachfinal.*\)/\1/g' "$ENV_FILE"
     else
-        echo 'DATABASE_URL="postgresql://AWois79wFA1bxMK:7bhNHJcSEbWln9v@116.118.49.243:55432/rausachfinal?schema=public&connection_limit=25&pool_timeout=60&connect_timeout=20"' >> "$ENV_FILE"
+        echo 'DATABASE_URL="postgresql://AWois79wFA1bxMK:7bhNHJcSEbWln9v@180.93.3.104:55432/rausachfinal?schema=public&connection_limit=25&pool_timeout=60&connect_timeout=20"' >> "$ENV_FILE"
     fi
 
     # Frontend API switch (Đảm bảo về Production)
@@ -155,7 +155,7 @@ elif [ "$is_sandbox" == "true" ]; then
         -p 53333:3331 \
         --network rausachfinal_default \
         --env-file api/.env \
-        -e DATABASE_URL="postgresql://AWois79wFA1bxMK:7bhNHJcSEbWln9v@116.118.49.243:55432/testdata?schema=public" \
+        -e DATABASE_URL="postgresql://AWois79wFA1bxMK:7bhNHJcSEbWln9v@180.93.3.104:55432/testdata?schema=public" \
         -e REDIS_HOST="redis" \
         -e REDIS_PORT="6379" \
         -e MINIO_ENDPOINT="rausach-minio" \
@@ -167,7 +167,7 @@ elif [ "$is_sandbox" == "true" ]; then
         -p 53002:3002 \
         --network rausachfinal_default \
         --env-file api/.env \
-        -e DATABASE_URL="postgresql://AWois79wFA1bxMK:7bhNHJcSEbWln9v@116.118.49.243:55432/rausachfinal?schema=public" \
+        -e DATABASE_URL="postgresql://AWois79wFA1bxMK:7bhNHJcSEbWln9v@180.93.3.104:55432/rausachfinal?schema=public" \
         --entrypoint bun \
         $BE_IMAGE:latest run scripts/mcp_server.ts --sse
 

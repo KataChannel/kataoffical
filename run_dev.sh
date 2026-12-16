@@ -34,9 +34,10 @@ echo "12. 🔄 Phục hồi dữ liệu từ Local lên VPS (rausachfinal)"
 echo "13. 🔄 Phục hồi dữ liệu từ Local lên VPS (testdata)"
 echo "14. 🔄 Đồng bộ dữ liệu MỚI từ rausachfinal -> testdata (Giữ nguyên schema testdata)"
 echo "15. ⏪ Rollback nhanh VPS (Về bản stable trước đó)"
+echo "16. 🏠 Build & Deploy lên Kataserver (192.168.1.11 - API nội bộ)"
 echo "0. Thoát"
 echo "-----------------------------------"
-read -p "Vui lòng chọn chức năng (0-15): " choice
+read -p "Vui lòng chọn chức năng (0-16): " choice
 
 case $choice in
     1)
@@ -104,6 +105,11 @@ case $choice in
     15)
         echo "=> ⏪ Khởi chạy Rollback VPS về bản stable gần nhất..."
         bash scripts/rollback_vps.sh
+        exit 0
+        ;;
+    16)
+        echo "=> 🏠 Khởi chạy Build & Deploy lên Kataserver (192.168.1.11)..."
+        bash scripts/deploy_kataserver.sh
         exit 0
         ;;
     0)

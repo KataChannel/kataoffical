@@ -212,10 +212,10 @@ export class KhachhangGraphqlService {
         loaikh: dulieu.loaikh || 'banle',
         ghichu: dulieu.ghichu || '',
         isActive: dulieu.isActive !== false,
-        isshowvat: dulieu.isshowvat,
-        hiengia: dulieu.hiengia,
-        istitle2: dulieu.istitle2,
-        isPhieugiao2: dulieu.isPhieugiao2 || false,
+        isshowvat: dulieu.isshowvat !== undefined ? dulieu.isshowvat : true,
+        hiengia: dulieu.hiengia !== undefined ? dulieu.hiengia : true,
+        istitle2: dulieu.istitle2 !== undefined ? dulieu.istitle2 : false,
+        isPhieugiao2: dulieu.isPhieugiao2 !== undefined ? dulieu.isPhieugiao2 : true,
         banggiaId: dulieu.banggiaId || null
       };
 

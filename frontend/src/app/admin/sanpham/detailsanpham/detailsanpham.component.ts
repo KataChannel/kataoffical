@@ -176,7 +176,12 @@ import { GraphqlService } from '../../../shared/services/graphql.service';
     }
 
     doSearch(event: any) {
-      this.FilterListNCC = this.ListNCC.filter((v: any) => removeVietnameseAccents(v.name).includes(event.target.value.toLowerCase())||v.name.toLowerCase().includes(event.target.value.toLowerCase())); 
+      const query = removeVietnameseAccents(event.target.value);
+      this.FilterListNCC = this.ListNCC.filter((v: any) => 
+        removeVietnameseAccents(v.name).includes(query) || 
+        removeVietnameseAccents(v.mancc).includes(query) ||
+        v.name.toLowerCase().includes(event.target.value.toLowerCase())
+      ); 
     }
     ChosenAll() {
       this.FilterListNCC.forEach((item: any) => {

@@ -73,6 +73,8 @@ export declare class ChotkhoController {
         timeline: any[];
     }>;
     getAllProductsByKho(khoId: string): Promise<any[]>;
+    getRulesConfig(): Promise<import("./chotkho.service").ChotkhoRulesConfig>;
+    updateRulesConfig(config: any): Promise<import("./chotkho.service").ChotkhoRulesConfig>;
     getNegativeStockReport(): Promise<{
         latestChotkho: null;
         products: never[];

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Kiểm tra nếu được gọi với option
-SERVER="root@116.118.49.243"
+SERVER="root@180.93.3.104"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 BACKUP_DIR="backup/$TIMESTAMP"
 mkdir -p "$BACKUP_DIR"

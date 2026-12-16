@@ -4,12 +4,122 @@ import { Decimal } from '@prisma/client/runtime/library';
 import { NotificationService } from '../notification/notification.service';
 import { randomUUID } from 'crypto';
 
+export interface ChotkhoRulesConfig {
+  autoCarry: {
+    enabled: boolean;
+    keywords: string[];
+    excludeKeywords: string[];
+    productCodes: string[];
+    excludeProductCodes?: string[];
+  };
+  consolidation: {
+    enabled: boolean;
+    groups: Array<{
+      id: string;
+      name: string;
+      targetMasp: string;
+      sourceKeywords: string[];
+      excludeKeywords: string[];
+      sourceMasps?: string[];
+      excludeProductCodes?: string[];
+      ratio?: number;
+    }>;
+  };
+  resetNegativeStock: boolean;
+  defaultMissingAction: 'RESET_ZERO' | 'AUTO_CARRY';
+  emptySltonAction: 'RESET_ZERO' | 'AUTO_CARRY';
+}
+
 @Injectable()
 export class ChotkhoService {
   constructor(
     private prisma: PrismaService,
     private notificationService: NotificationService
   ) { }
+
+  /**
+   * Cấu hình mặc định cho quy tắc chốt kho chuẩn
+   */
+  getDefaultRulesConfig(): ChotkhoRulesConfig {
+    return {
+      autoCarry: {
+        enabled: true,
+        keywords: ['dưa hấu', 'bắp', 'cải chua', 'hành tây'],
+        excludeKeywords: ['cải', 'chuối', 'đậu', 'thịt'],
+        productCodes: [],
+        excludeProductCodes: []
+      },
+      consolidation: {
+        enabled: true,
+        groups: [
+          {
+            id: 'thom_group',
+            name: 'Gom tồn nhóm Thơm về Thơm trái xanh',
+            targetMasp: 'I100220',
+            sourceKeywords: ['thơm'],
+            excludeKeywords: ['rau thơm', 'gọt'],
+            sourceMasps: [],
+            excludeProductCodes: [],
+            ratio: 1
+          }
+        ]
+      },
+      resetNegativeStock: true,
+      defaultMissingAction: 'RESET_ZERO',
+      emptySltonAction: 'RESET_ZERO'
+    };
+  }
+
+  /**
+   * Lấy cấu hình quy tắc chốt kho từ SystemSetting
+   */
+  async getRulesConfig(): Promise<ChotkhoRulesConfig> {
+    try {
+      const setting = await this.prisma.systemSetting.findUnique({
+        where: { key: 'CHOTKHO_RULES_CONFIG' }
+      });
+      if (!setting || !setting.value) {
+        return this.getDefaultRulesConfig();
+      }
+      const parsed = JSON.parse(setting.value);
+      const defaults = this.getDefaultRulesConfig();
+      return {
+        autoCarry: {
+          enabled: parsed.autoCarry?.enabled ?? defaults.autoCarry.enabled,
+          keywords: Array.isArray(parsed.autoCarry?.keywords) ? parsed.autoCarry.keywords : defaults.autoCarry.keywords,
+          excludeKeywords: Array.isArray(parsed.autoCarry?.excludeKeywords) ? parsed.autoCarry.excludeKeywords : defaults.autoCarry.excludeKeywords,
+          productCodes: Array.isArray(parsed.autoCarry?.productCodes) ? parsed.autoCarry.productCodes : defaults.autoCarry.productCodes,
+          excludeProductCodes: Array.isArray(parsed.autoCarry?.excludeProductCodes) ? parsed.autoCarry.excludeProductCodes : []
+        },
+        consolidation: {
+          enabled: parsed.consolidation?.enabled ?? defaults.consolidation.enabled,
+          groups: Array.isArray(parsed.consolidation?.groups) ? parsed.consolidation.groups.map((g: any) => ({
+            ...g,
+            excludeProductCodes: Array.isArray(g.excludeProductCodes) ? g.excludeProductCodes : []
+          })) : defaults.consolidation.groups
+        },
+        resetNegativeStock: parsed.resetNegativeStock ?? defaults.resetNegativeStock,
+        defaultMissingAction: parsed.defaultMissingAction ?? defaults.defaultMissingAction,
+        emptySltonAction: parsed.emptySltonAction ?? defaults.emptySltonAction
+      };
+    } catch (e) {
+      console.error('Error fetching CHOTKHO_RULES_CONFIG, fallback to default:', e);
+      return this.getDefaultRulesConfig();
+    }
+  }
+
+  /**
+   * Cập nhật cấu hình quy tắc chốt kho vào SystemSetting
+   */
+  async updateRulesConfig(config: ChotkhoRulesConfig): Promise<ChotkhoRulesConfig> {
+    const value = JSON.stringify(config);
+    await this.prisma.systemSetting.upsert({
+      where: { key: 'CHOTKHO_RULES_CONFIG' },
+      update: { value },
+      create: { key: 'CHOTKHO_RULES_CONFIG', value }
+    });
+    return await this.getRulesConfig();
+  }
   /**
    * 🎯 TRACE LOG LOGIC: Tính toán tồn kho dựa trên phiên chốt kho gần nhất và các giao dịch phát sinh
    */
@@ -148,6 +258,10 @@ export class ChotkhoService {
     khoId: string;
     userId?: string;
     confirmOrderIds?: string[]; // 🎯 Bổ sung: Danh sách ID đơn hàng cần xác nhận "Đã nhận" ngay lúc chốt
+    missingProductOverrides?: Array<{
+      sanphamId: string;
+      action: 'RESET_ZERO' | 'AUTO_CARRY';
+    }>;
     details: Array<{
       sanphamId: string;
       sltonhethong: number;
@@ -157,8 +271,10 @@ export class ChotkhoService {
     }>;
   }) {
     try {
+      const rulesConfig = await this.getRulesConfig();
+
       const transactionResult = await this.prisma.$transaction(async (prisma) => {
-        const { ngaychot, title, ghichu, khoId, userId, details: inputDetails, confirmOrderIds } = inventoryData;
+        const { ngaychot, title, ghichu, khoId, userId, details: inputDetails, confirmOrderIds, missingProductOverrides } = inventoryData;
 
         const details = inputDetails;
 
@@ -359,12 +475,14 @@ export class ChotkhoService {
 
         console.log(`📦 Created master chotkho record: ${chotkhoMaster.id}`);
 
-        // Phân loại sản phẩm và áp dụng các quy tắc baseline
+        // Phân loại sản phẩm và áp dụng các quy tắc baseline (Được cấu hình động qua SystemSetting)
         const processedDetails = new Map<string, {
           sanphamId: string;
           masp: string;
           title: string;
-          isThom: boolean;
+          isConsolidationSource: boolean;
+          isConsolidationTarget: boolean;
+          matchedConsolidationGroup?: any;
           titleLower: string;
           sltonhethong: number;
           sltonthucte: number;
@@ -372,7 +490,6 @@ export class ChotkhoService {
           ghichu: string;
         }>();
 
-        const TARGET_THOM_XANH_MASP = 'I100220';
         const isExcelChotkho = title && title.includes('[EXCEL]');
 
         for (const detail of details) {
@@ -388,9 +505,64 @@ export class ChotkhoService {
           let slhuy = Number(detail.slhuy);
           let note = detailGhichu || '';
 
-          const isBap = titleLower.includes('bắp') && !titleLower.includes('cải') && !titleLower.includes('chuối') && !titleLower.includes('đậu') && !titleLower.includes('thịt');
-          const isAutoCarry = titleLower.includes('dưa hấu') || isBap || titleLower.includes('cải chua') || titleLower.includes('hành tây');
-          const isThom = titleLower.includes('thơm') && !titleLower.includes('rau thơm');
+          // 1. Kiểm tra chỉ định thủ công từ giao diện (Override)
+          const manualOverride = missingProductOverrides?.find(o => o.sanphamId === sp.id);
+
+          // 2. Kiểm tra quy tắc Tự động chuyển qua (Auto-Carry) từ cấu hình
+          let isAutoCarry = false;
+          if (rulesConfig.autoCarry.enabled) {
+            const isExplicitlyExcluded = rulesConfig.autoCarry.excludeProductCodes?.some(c => c && c.trim().toLowerCase() === masp.toLowerCase());
+            if (!isExplicitlyExcluded) {
+              const inProductCodes = rulesConfig.autoCarry.productCodes?.some(c => c && c.trim().toLowerCase() === masp.toLowerCase());
+              const hasKeyword = rulesConfig.autoCarry.keywords?.some(kw => {
+                const kwLower = kw.trim().toLowerCase();
+                if (!kwLower || !titleLower.includes(kwLower)) return false;
+                // Kiểm tra từ khóa loại trừ (ví dụ: bắp vs bắp cải, bắp chuối, bắp bò...)
+                if (rulesConfig.autoCarry.excludeKeywords && rulesConfig.autoCarry.excludeKeywords.length > 0) {
+                  const isExcluded = rulesConfig.autoCarry.excludeKeywords.some(ex => {
+                    const exLower = ex.trim().toLowerCase();
+                    return exLower && titleLower.includes(exLower);
+                  });
+                  if (isExcluded) return false;
+                }
+                return true;
+              });
+              isAutoCarry = Boolean(inProductCodes || hasKeyword);
+            }
+          }
+
+          // 3. Kiểm tra quy tắc Gom tồn quy đổi (Consolidation) từ cấu hình
+          let matchedConsolidationGroup: any = null;
+          let isConsolidationTarget = false;
+          let isConsolidationSource = false;
+
+          if (rulesConfig.consolidation.enabled && rulesConfig.consolidation.groups) {
+            for (const group of rulesConfig.consolidation.groups) {
+              const targetCode = group.targetMasp?.trim().toLowerCase();
+              if (targetCode && masp.toLowerCase() === targetCode) {
+                isConsolidationTarget = true;
+                matchedConsolidationGroup = group;
+                break;
+              }
+
+              const inSourceCodes = group.sourceMasps?.some(c => c && c.trim().toLowerCase() === masp.toLowerCase());
+              const matchesSourceKeyword = group.sourceKeywords?.some(kw => {
+                const kwLower = kw.trim().toLowerCase();
+                return kwLower && titleLower.includes(kwLower);
+              });
+              const isExcluded = group.excludeKeywords?.some(ex => {
+                const exLower = ex.trim().toLowerCase();
+                return exLower && titleLower.includes(exLower);
+              });
+              const isExcludedByCode = group.excludeProductCodes?.some(c => c && c.trim().toLowerCase() === masp.toLowerCase());
+
+              if ((inSourceCodes || matchesSourceKeyword) && !isExcluded && !isExcludedByCode) {
+                isConsolidationSource = true;
+                matchedConsolidationGroup = group;
+                break;
+              }
+            }
+          }
 
           if (isExcelChotkho) {
             // Xác định xem sản phẩm có trong Excel hay không dựa vào ghichu
@@ -401,41 +573,50 @@ export class ChotkhoService {
 
             if (inExcel) {
               note = `Cập nhật từ Excel (Áp dụng rule: có trong Excel)`;
-              if (sltonhethong < 0) {
+              if (rulesConfig.resetNegativeStock && sltonhethong < 0) {
                 sltonhethong = 0;
                 note = `Cập nhật từ Excel (Tồn hệ thống âm tự động reset về 0)`;
               }
-            } else if (sltonhethong < 0) {
-              sltonhethong = 0;
-              sltonthucte = 0;
-              slhuy = 0;
-              note = 'Tự động reset kho âm về 0 (Rules.md)';
-            } else {
-              // Trường hợp B: Không có trong Excel
-              if (isAutoCarry) {
+            } else if (manualOverride) {
+              if (manualOverride.action === 'AUTO_CARRY') {
                 sltonthucte = sltonhethong;
-                note = 'Tự động đưa qua (không có trong Excel - Auto-carried)';
-              } else if (isThom) {
-                const isThomXanh = masp === TARGET_THOM_XANH_MASP;
-                const isThomGot = titleLower.includes('gọt');
-
-                if (isThomXanh || isThomGot) {
-                  sltonthucte = sltonhethong;
-                  note = 'Tự động đưa qua (Thơm trái xanh/Thơm gọt - Auto-carried)';
-                } else {
-                  sltonthucte = 0;
-                  slhuy = 0;
-                  note = 'Thơm khác reset về 0 (không có trong Excel - Rules.md)';
-                }
+                note = 'Người dùng can thiệp trước chốt: Giữ nguyên tồn hệ thống';
               } else {
                 sltonthucte = 0;
                 slhuy = 0;
-                note = 'Reset về 0 (không có trong Excel - Rules.md)';
+                note = 'Người dùng can thiệp trước chốt: Reset về 0';
+              }
+            } else if (rulesConfig.resetNegativeStock && sltonhethong < 0) {
+              sltonhethong = 0;
+              sltonthucte = 0;
+              slhuy = 0;
+              note = 'Tự động reset kho âm về 0';
+            } else {
+              // Trường hợp B: Không có trong Excel (Áp dụng cấu hình động)
+              if (isAutoCarry) {
+                sltonthucte = sltonhethong;
+                note = 'Tự động đưa qua (không có trong Excel - Auto-carried)';
+              } else if (isConsolidationTarget) {
+                sltonthucte = sltonhethong;
+                note = `Tự động đưa qua (${matchedConsolidationGroup?.name || 'Sản phẩm gốc nhận gom'} - Target quy đổi)`;
+              } else if (isConsolidationSource) {
+                sltonthucte = 0;
+                slhuy = 0;
+                note = `Quy đổi về mã [${matchedConsolidationGroup?.targetMasp}] (${matchedConsolidationGroup?.name || 'Quy đổi'})`;
+              } else {
+                if (rulesConfig.defaultMissingAction === 'AUTO_CARRY') {
+                  sltonthucte = sltonhethong;
+                  note = 'Tự động đưa qua (Cấu hình mặc định: Giữ tồn)';
+                } else {
+                  sltonthucte = 0;
+                  slhuy = 0;
+                  note = 'Reset về 0 (không có trong Excel)';
+                }
               }
             }
           } else {
             // KHÔNG phải Excel Chotkho (điều chỉnh thủ công thông thường)
-            if (sltonhethong < 0) {
+            if (rulesConfig.resetNegativeStock && sltonhethong < 0) {
               sltonhethong = 0;
             }
             if (note === '') {
@@ -447,7 +628,9 @@ export class ChotkhoService {
             sanphamId: sp.id,
             masp,
             title: sp.title,
-            isThom,
+            isConsolidationSource,
+            isConsolidationTarget,
+            matchedConsolidationGroup,
             titleLower,
             sltonhethong,
             sltonthucte,
@@ -456,38 +639,43 @@ export class ChotkhoService {
           });
         }
 
-        // Quy đổi và cộng dồn nhóm Thơm (Pineapple Consolidation) - Chỉ chạy khi là Excel Chotkho
-        if (isExcelChotkho) {
-          const thomXanhProduct = sanphams.find(s => s.masp.trim() === TARGET_THOM_XANH_MASP);
-          let targetThomXanh = thomXanhProduct ? processedDetails.get(thomXanhProduct.id) : null;
+        // Quy đổi và cộng dồn các nhóm quy đổi (Dynamic Consolidation Engine) - Chỉ chạy khi là Excel Chotkho
+        if (isExcelChotkho && rulesConfig.consolidation.enabled && rulesConfig.consolidation.groups) {
+          for (const group of rulesConfig.consolidation.groups) {
+            const targetMaspClean = group.targetMasp?.trim();
+            if (!targetMaspClean) continue;
 
-          if (targetThomXanh) {
-            let extraActual = 0;
-            let extraSystem = 0;
-            let extraHuy = 0;
+            const targetProduct = sanphams.find(s => s.masp.trim().toLowerCase() === targetMaspClean.toLowerCase());
+            let targetDetail = targetProduct ? processedDetails.get(targetProduct.id) : null;
 
-            for (const p of processedDetails.values()) {
-              if (p.isThom && p.masp !== TARGET_THOM_XANH_MASP) {
-                const isThomGot = p.titleLower.includes('gọt');
-                if (!isThomGot) {
-                  extraActual += p.sltonthucte;
-                  extraSystem += p.sltonhethong;
-                  extraHuy += p.slhuy;
+            if (targetDetail) {
+              let extraActual = 0;
+              let extraSystem = 0;
+              let extraHuy = 0;
+              const ratio = Number(group.ratio) || 1;
+
+              for (const p of processedDetails.values()) {
+                if (p.isConsolidationSource && p.matchedConsolidationGroup?.id === group.id && p.masp.toLowerCase() !== targetMaspClean.toLowerCase()) {
+                  extraActual += p.sltonthucte * ratio;
+                  extraSystem += p.sltonhethong * ratio;
+                  extraHuy += p.slhuy * ratio;
 
                   p.sltonhethong = 0;
                   p.sltonthucte = 0;
                   p.slhuy = 0;
-                  p.ghichu = `Quy đổi tồn kho về Thơm trái xanh [${TARGET_THOM_XANH_MASP}] (Rules.md)`;
+                  p.ghichu = `Quy đổi tồn kho về [${targetMaspClean}] (${group.name})`;
                 }
               }
-            }
 
-            if (extraActual > 0 || extraSystem > 0 || extraHuy > 0) {
-              targetThomXanh.sltonthucte += extraActual;
-              targetThomXanh.sltonhethong += extraSystem;
-              targetThomXanh.slhuy += extraHuy;
-              targetThomXanh.ghichu += ` (Nhận quy đổi từ các loại thơm khác: +${extraActual} thực tế, +${extraSystem} hệ thống, +${extraHuy} hủy)`;
-              console.log(`[Thơm Consolidation] Consolidated to Thơm trái xanh [${TARGET_THOM_XANH_MASP}]: extraActual=+${extraActual}, extraSystem=+${extraSystem}, extraHuy=+${extraHuy}`);
+              if (extraActual > 0 || extraSystem > 0 || extraHuy > 0) {
+                targetDetail.sltonthucte += extraActual;
+                targetDetail.sltonhethong += extraSystem;
+                targetDetail.slhuy += extraHuy;
+                targetDetail.ghichu += ` (Nhận quy đổi từ ${group.name}: +${extraActual} thực tế, +${extraSystem} hệ thống, +${extraHuy} hủy)`;
+                console.log(`[Consolidation - ${group.name}] Consolidated to [${targetMaspClean}]: extraActual=+${extraActual}, extraSystem=+${extraSystem}, extraHuy=+${extraHuy}`);
+              }
+            } else {
+              console.warn(`[Consolidation - ${group.name}] Target product '${targetMaspClean}' not found in active session products!`);
             }
           }
         }

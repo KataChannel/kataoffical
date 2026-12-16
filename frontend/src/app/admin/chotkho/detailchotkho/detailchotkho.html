@@ -166,6 +166,10 @@
               </div>
             </mat-menu>
             <div class="flex flex-row gap-2 justify-items-center">
+              <button matTooltip="Cấu hình quy tắc chốt kho" (click)="openRulesConfigDialog()" color="primary" mat-icon-button>
+                <mat-icon>tune</mat-icon>
+              </button>
+
               <button matTooltip="Tải lên file excel" (click)="uploadfile.click()" color="primary" mat-icon-button>
                 <mat-icon>file_upload</mat-icon>
               </button>
@@ -254,10 +258,22 @@
           </div>
         </div>
 
-        <div *ngIf="activeTab() === 4" class="flex items-start gap-2.5 p-3 rounded-lg border bg-slate-100 border-slate-200 text-slate-800 text-[11px] font-medium leading-relaxed">
-          <mat-icon class="text-slate-500 scale-90 shrink-0" style="width: 16px; height: 16px; font-size: 16px">info</mat-icon>
-          <div>
-            <span class="font-black">⚠️ Cảnh báo mất tồn:</span> Các sản phẩm này có tồn trên hệ thống nhưng không có mặt trong file Excel kiểm kho. Hệ thống đã tự động reset tồn về 0 khi chốt kho!
+        <div *ngIf="activeTab() === 4" class="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3 rounded-lg border bg-slate-100 border-slate-200 text-slate-800 text-[11px] font-medium leading-relaxed">
+          <div class="flex items-start gap-2.5">
+            <mat-icon class="text-slate-500 scale-90 shrink-0" style="width: 16px; height: 16px; font-size: 16px">info</mat-icon>
+            <div>
+              <span class="font-black">⚠️ Cảnh báo mất tồn:</span> Các sản phẩm này có tồn trên hệ thống nhưng không có mặt trong file Excel kiểm kho.
+              <br>
+              <span class="text-slate-500">Mặc định hệ thống sẽ chốt về 0 (trừ các sản phẩm thuộc quy tắc Tự động giữ tồn). Bạn có thể can thiệp nhanh:</span>
+            </div>
+          </div>
+          <div *ngIf="isEdit()" class="flex items-center gap-2 shrink-0">
+            <button mat-stroked-button color="warn" class="!text-xs !py-1 !px-2.5 !h-8" (click)="bulkSetMissingAction('reset_zero')">
+              <mat-icon class="scale-75">delete_sweep</mat-icon> Đặt tất cả về 0
+            </button>
+            <button mat-flat-button color="primary" class="!text-xs !py-1 !px-2.5 !h-8" (click)="bulkSetMissingAction('keep_stock')">
+              <mat-icon class="scale-75">fast_forward</mat-icon> Giữ nguyên tồn hệ thống
+            </button>
           </div>
         </div>
 
@@ -376,10 +392,10 @@
                 (blur)="updateValue($event, idx, row, 'ghichu', 'string')"
                 (keydown.enter)="updateValue($event, idx, row, 'ghichu', 'string')"
                 class="ghichu-input p-2 min-w-40 bg-slate-200 focus:border rounded-lg focus:border-blue-600 focus:bg-slate-100 focus:outline-none cursor-text">
-                {{ row[column] || '' }}
+                {{ cleanGhichu(row[column]) }}
               </div>
               <span *ngIf="!isEdit()" class="max-w-40 line-clamp-4">
-                {{ row[column] || '' }}
+                {{ cleanGhichu(row[column]) }}
               </span>
               }
               @default {

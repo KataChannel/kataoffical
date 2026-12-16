@@ -237,6 +237,9 @@ let NhacungcapService = class NhacungcapService {
             if (isOne) {
                 const result = await this.prisma.nhacungcap.findFirst({
                     where,
+                    include: {
+                        Sanpham: true,
+                    },
                     orderBy: { createdAt: 'desc' },
                 });
                 return result;

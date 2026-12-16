@@ -8,30 +8,52 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { environment } from '../../../../environments/environment.development';
 import { StorageService } from '../../../shared/utils/storage.service';
 
+const COMMON_TEMPLATE_DEFAULTS = {
+  labelHtx: 'Kho Tây Ninh',
+  labelOffice: 'Văn Phòng',
+  labelKho1: 'Kho HCM',
+  labelKho2: 'Kho Đà Lạt',
+  documentTitle: 'BIÊN BẢN GIAO HÀNG VÀ XÁC NHẬN CÔNG NỢ NGÀY',
+  documentSubtitle: 'TÀI KHOẢN 131- PHẢI THU KHÁCH HÀNG',
+  documentContentLabel: 'Nội dung:',
+  documentContent:
+    'Hai bên cùng thống nhất lập biên bản ghi nhận việc giao hàng và xác nhận số dư công nợ phát sinh trên',
+  signer1Title: 'NGƯỜI GIAO HÀNG',
+  signer1Note: '',
+  signer2Title: 'ĐẠI DIỆN BÊN NHẬN',
+  signer2Note: '(Xác nhận SL và chụp hình gửi lên nhóm)',
+  signer3Title: 'ĐẠI DIỆN BÊN GIAO',
+  signer3Note: '',
+};
+
 const DEFAULT_COMPANY_PROFILES = {
   company1: {
+    code: 'TNHH',
     companyName: 'CÔNG TY TNHH NÔNG SẢN THỰC PHẨM TRẦN GIA',
     subName: 'Hợp Tác Xã Nông Nghiệp Công Nghệ Cao Trần Gia Farm',
-    addressHtx: 'Ấp Lộc Tiến, Xã Mỹ Lộc, Huyện Cần Giuộc, Tỉnh Long An',
-    addressOffice: 'Tầng 3, An Phú Plaza, 117-119 Lý Chính Thắng, P. Võ Thị Sáu, Q. 3, TPHCM',
-    addressKho1: '22 - 30 Kha Vạn Cân, P. Hiệp Bình Chánh, TP. Thủ Đức, TPHCM',
-    addressKho2: '61 Lạc Long Quân, TT. Liên Nghĩa, Huyện Đức Trọng, Tỉnh Lâm Đồng',
+    addressHtx: 'Ấp Lộc Trung, Xã Mỹ Lộc, Tỉnh Tây Ninh',
+    addressOffice: '30 Kha Vạn Cân, Phường Hiệp Bình, TP.HCM',
+    addressKho1: '30 Kha Vạn Cân, Phường Hiệp Bình, TP.HCM',
+    addressKho2: '59 Lạc Long Quân, Xã Đức Trọng, Tỉnh Lâm Đồng',
     website: 'http://rausachtrangia.com',
     hotline: '0868614214 – 0902458081',
     logoUrl: '/images/logo-dark.svg',
     qrUrl: '/images/qrcodedonhang.svg',
+    ...COMMON_TEMPLATE_DEFAULTS,
   },
   company2: {
+    code: 'COPHAN',
     companyName: 'CÔNG TY CỔ PHẦN NÔNG NGHIỆP THỰC PHẨM TRẦN GIA',
     subName: 'Hợp Tác Xã Nông Nghiệp Công Nghệ Cao Trần Gia Farm',
-    addressHtx: 'Ấp Lộc Tiến, Xã Mỹ Lộc, Huyện Cần Giuộc, Tỉnh Long An',
-    addressOffice: 'Tầng 3, An Phú Plaza, 117-119 Lý Chính Thắng, P. Võ Thị Sáu, Q. 3, TPHCM',
-    addressKho1: '22 - 30 Kha Vạn Cân, P. Hiệp Bình Chánh, TP. Thủ Đức, TPHCM',
-    addressKho2: '61 Lạc Long Quân, TT. Liên Nghĩa, Huyện Đức Trọng, Tỉnh Lâm Đồng',
+    addressHtx: 'Ấp Lộc Trung, Xã Mỹ Lộc, Tỉnh Tây Ninh',
+    addressOffice: '30 Kha Vạn Cân, Phường Hiệp Bình, TP.HCM',
+    addressKho1: '30 Kha Vạn Cân, Phường Hiệp Bình, TP.HCM',
+    addressKho2: '59 Lạc Long Quân, Xã Đức Trọng, Tỉnh Lâm Đồng',
     website: 'http://rausachtrangia.com',
     hotline: '0868614214 – 0902458081',
     logoUrl: '/images/logo-dark.svg',
     qrUrl: '/images/qr-congty2.jpg',
+    ...COMMON_TEMPLATE_DEFAULTS,
   },
 };
 
@@ -69,7 +91,10 @@ export class CompanySettingsComponent implements OnInit {
       if (res.ok) {
         const data = await res.json();
         if (data?.company1 && data?.company2) {
-          this.profiles.set(data);
+          this.profiles.set({
+            company1: { ...DEFAULT_COMPANY_PROFILES.company1, ...data.company1 },
+            company2: { ...DEFAULT_COMPANY_PROFILES.company2, ...data.company2 },
+          });
         }
       }
     } catch (e) {

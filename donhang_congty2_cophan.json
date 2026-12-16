@@ -1,0 +1,2253 @@
+[
+  {
+    "makh": "TG-KL00163",
+    "tenkh": "Minh Thu (0368189665)",
+    "totalOrders": 1,
+    "orders": [
+      {
+        "madonhang": "TG-AA65563",
+        "ngaygiao": "2026-09-30",
+        "status": "danhan",
+        "tongtien": 157500
+      }
+    ]
+  },
+  {
+    "makh": "TG-KL00164",
+    "tenkh": "Minh Hòa (0862053602)",
+    "totalOrders": 2,
+    "orders": [
+      {
+        "madonhang": "TG-AA65468",
+        "ngaygiao": "2026-09-30",
+        "status": "danhan",
+        "tongtien": 31500
+      },
+      {
+        "madonhang": "TG-AA65638",
+        "ngaygiao": "2026-10-03",
+        "status": "danhan",
+        "tongtien": 44100
+      }
+    ]
+  },
+  {
+    "makh": "TG-KL00165",
+    "tenkh": "THU THỦY (0963797868)",
+    "totalOrders": 1,
+    "orders": [
+      {
+        "madonhang": "TG-AA65845",
+        "ngaygiao": "2026-10-02",
+        "status": "danhan",
+        "tongtien": 36750
+      }
+    ]
+  },
+  {
+    "makh": "TG-KS00789",
+    "tenkh": "Nhà xe Mỹ Loan (0908833877)",
+    "totalOrders": 12,
+    "orders": [
+      {
+        "madonhang": "TG-AA05434",
+        "ngaygiao": "2025-10-03",
+        "status": "danhan",
+        "tongtien": 220000
+      },
+      {
+        "madonhang": "TG-AA19874",
+        "ngaygiao": "2025-12-27",
+        "status": "danhan",
+        "tongtien": 200000
+      },
+      {
+        "madonhang": "TG-AA26745",
+        "ngaygiao": "2026-02-04",
+        "status": "danhan",
+        "tongtien": 183750
+      },
+      {
+        "madonhang": "TG-AA29548",
+        "ngaygiao": "2026-02-26",
+        "status": "danhan",
+        "tongtien": 215250
+      },
+      {
+        "madonhang": "TG-AA32441",
+        "ngaygiao": "2026-03-15",
+        "status": "danhan",
+        "tongtien": 350000
+      },
+      {
+        "madonhang": "TG-AA34026",
+        "ngaygiao": "2026-03-26",
+        "status": "danhan",
+        "tongtien": 233625
+      },
+      {
+        "madonhang": "TG-AA38750",
+        "ngaygiao": "2026-04-24",
+        "status": "danhan",
+        "tongtien": 299250
+      },
+      {
+        "madonhang": "TG-AA39985",
+        "ngaygiao": "2026-05-02",
+        "status": "danhan",
+        "tongtien": 367500
+      },
+      {
+        "madonhang": "TG-AA44326",
+        "ngaygiao": "2026-05-28",
+        "status": "danhan",
+        "tongtien": 366975
+      },
+      {
+        "madonhang": "TG-AA51918",
+        "ngaygiao": "2026-07-10",
+        "status": "danhan",
+        "tongtien": 473025
+      },
+      {
+        "madonhang": "TG-AA62322",
+        "ngaygiao": "2026-09-10",
+        "status": "danhan",
+        "tongtien": 311850
+      },
+      {
+        "madonhang": "TG-AA66210",
+        "ngaygiao": "2026-10-04",
+        "status": "dagiao",
+        "tongtien": 449925
+      }
+    ]
+  },
+  {
+    "makh": "TG-KS01052",
+    "tenkh": "Minh Mẫn (Trần Gia)",
+    "totalOrders": 311,
+    "orders": [
+      {
+        "madonhang": "TG-AA10732",
+        "ngaygiao": "2025-11-06",
+        "status": "danhan",
+        "tongtien": 128000
+      },
+      {
+        "madonhang": "TG-AA10874",
+        "ngaygiao": "2025-11-07",
+        "status": "danhan",
+        "tongtien": 100800
+      },
+      {
+        "madonhang": "TG-AA11012",
+        "ngaygiao": "2025-11-08",
+        "status": "danhan",
+        "tongtien": 163000
+      },
+      {
+        "madonhang": "TG-AA11183",
+        "ngaygiao": "2025-11-09",
+        "status": "danhan",
+        "tongtien": 175000
+      },
+      {
+        "madonhang": "TG-AA11414",
+        "ngaygiao": "2025-11-09",
+        "status": "danhan",
+        "tongtien": 280000
+      },
+      {
+        "madonhang": "TG-AA11670",
+        "ngaygiao": "2025-11-10",
+        "status": "danhan",
+        "tongtien": 242800
+      },
+      {
+        "madonhang": "TG-AA11840",
+        "ngaygiao": "2025-11-11",
+        "status": "danhan",
+        "tongtien": 164800
+      },
+      {
+        "madonhang": "TG-AA12014",
+        "ngaygiao": "2025-11-12",
+        "status": "danhan",
+        "tongtien": 250200
+      },
+      {
+        "madonhang": "TG-AA12110",
+        "ngaygiao": "2025-11-13",
+        "status": "danhan",
+        "tongtien": 255000
+      },
+      {
+        "madonhang": "TG-AA12322",
+        "ngaygiao": "2025-11-15",
+        "status": "danhan",
+        "tongtien": 246400
+      },
+      {
+        "madonhang": "TG-AA12537",
+        "ngaygiao": "2025-11-16",
+        "status": "danhan",
+        "tongtien": 223000
+      },
+      {
+        "madonhang": "TG-AA12672",
+        "ngaygiao": "2025-11-16",
+        "status": "danhan",
+        "tongtien": 227000
+      },
+      {
+        "madonhang": "TG-AA12794",
+        "ngaygiao": "2025-11-17",
+        "status": "danhan",
+        "tongtien": 267000
+      },
+      {
+        "madonhang": "TG-AA12963",
+        "ngaygiao": "2025-11-18",
+        "status": "danhan",
+        "tongtien": 282400
+      },
+      {
+        "madonhang": "TG-AA13171",
+        "ngaygiao": "2025-11-19",
+        "status": "danhan",
+        "tongtien": 298400
+      },
+      {
+        "madonhang": "TG-AA13358",
+        "ngaygiao": "2025-11-20",
+        "status": "danhan",
+        "tongtien": 341000
+      },
+      {
+        "madonhang": "TG-AA13612",
+        "ngaygiao": "2025-11-21",
+        "status": "danhan",
+        "tongtien": 253000
+      },
+      {
+        "madonhang": "TG-AA13925",
+        "ngaygiao": "2025-11-23",
+        "status": "danhan",
+        "tongtien": 238000
+      },
+      {
+        "madonhang": "TG-AA14144",
+        "ngaygiao": "2025-11-24",
+        "status": "danhan",
+        "tongtien": 286000
+      },
+      {
+        "madonhang": "TG-AA14291",
+        "ngaygiao": "2025-11-25",
+        "status": "danhan",
+        "tongtien": 327000
+      },
+      {
+        "madonhang": "TG-AA14457",
+        "ngaygiao": "2025-11-26",
+        "status": "danhan",
+        "tongtien": 280200
+      },
+      {
+        "madonhang": "TG-AA14669",
+        "ngaygiao": "2025-11-27",
+        "status": "danhan",
+        "tongtien": 222000
+      },
+      {
+        "madonhang": "TG-AA14851",
+        "ngaygiao": "2025-11-28",
+        "status": "danhan",
+        "tongtien": 196400
+      },
+      {
+        "madonhang": "TG-AA15030",
+        "ngaygiao": "2025-11-29",
+        "status": "danhan",
+        "tongtien": 179000
+      },
+      {
+        "madonhang": "TG-AA15126",
+        "ngaygiao": "2025-11-30",
+        "status": "danhan",
+        "tongtien": 198200
+      },
+      {
+        "madonhang": "TG-AA15407",
+        "ngaygiao": "2025-12-01",
+        "status": "danhan",
+        "tongtien": 351000
+      },
+      {
+        "madonhang": "TG-AA15465",
+        "ngaygiao": "2025-12-02",
+        "status": "danhan",
+        "tongtien": 340000
+      },
+      {
+        "madonhang": "TG-AA15640",
+        "ngaygiao": "2025-12-03",
+        "status": "danhan",
+        "tongtien": 340000
+      },
+      {
+        "madonhang": "TG-AA15825",
+        "ngaygiao": "2025-12-04",
+        "status": "danhan",
+        "tongtien": 235000
+      },
+      {
+        "madonhang": "TG-AA16001",
+        "ngaygiao": "2025-12-05",
+        "status": "danhan",
+        "tongtien": 297500
+      },
+      {
+        "madonhang": "TG-AA16179",
+        "ngaygiao": "2025-12-06",
+        "status": "danhan",
+        "tongtien": 235000
+      },
+      {
+        "madonhang": "TG-AA16415",
+        "ngaygiao": "2025-12-07",
+        "status": "danhan",
+        "tongtien": 213000
+      },
+      {
+        "madonhang": "TG-AA16555",
+        "ngaygiao": "2025-12-08",
+        "status": "danhan",
+        "tongtien": 229000
+      },
+      {
+        "madonhang": "TG-AA16693",
+        "ngaygiao": "2025-12-09",
+        "status": "danhan",
+        "tongtien": 349000
+      },
+      {
+        "madonhang": "TG-AA16970",
+        "ngaygiao": "2025-12-10",
+        "status": "danhan",
+        "tongtien": 224000
+      },
+      {
+        "madonhang": "TG-AA17158",
+        "ngaygiao": "2025-12-11",
+        "status": "danhan",
+        "tongtien": 260000
+      },
+      {
+        "madonhang": "TG-AA17293",
+        "ngaygiao": "2025-12-12",
+        "status": "danhan",
+        "tongtien": 297500
+      },
+      {
+        "madonhang": "TG-AA17679",
+        "ngaygiao": "2025-12-14",
+        "status": "danhan",
+        "tongtien": 446000
+      },
+      {
+        "madonhang": "TG-AA17772",
+        "ngaygiao": "2025-12-15",
+        "status": "danhan",
+        "tongtien": 357000
+      },
+      {
+        "madonhang": "TG-AA17951",
+        "ngaygiao": "2025-12-16",
+        "status": "danhan",
+        "tongtien": 396240
+      },
+      {
+        "madonhang": "TG-AA18210",
+        "ngaygiao": "2025-12-17",
+        "status": "danhan",
+        "tongtien": 291500
+      },
+      {
+        "madonhang": "TG-AA18274",
+        "ngaygiao": "2025-12-18",
+        "status": "danhan",
+        "tongtien": 266500
+      },
+      {
+        "madonhang": "TG-AA18543",
+        "ngaygiao": "2025-12-19",
+        "status": "danhan",
+        "tongtien": 152700
+      },
+      {
+        "madonhang": "TG-AA18673",
+        "ngaygiao": "2025-12-20",
+        "status": "danhan",
+        "tongtien": 210000
+      },
+      {
+        "madonhang": "TG-AA18823",
+        "ngaygiao": "2025-12-21",
+        "status": "danhan",
+        "tongtien": 283600
+      },
+      {
+        "madonhang": "TG-AA19065",
+        "ngaygiao": "2025-12-22",
+        "status": "danhan",
+        "tongtien": 281500
+      },
+      {
+        "madonhang": "TG-AA19465",
+        "ngaygiao": "2025-12-24",
+        "status": "danhan",
+        "tongtien": 228200
+      },
+      {
+        "madonhang": "TG-AA19562",
+        "ngaygiao": "2025-12-25",
+        "status": "danhan",
+        "tongtien": 287800
+      },
+      {
+        "madonhang": "TG-AA19755",
+        "ngaygiao": "2025-12-26",
+        "status": "danhan",
+        "tongtien": 293000
+      },
+      {
+        "madonhang": "TG-AA19934",
+        "ngaygiao": "2025-12-27",
+        "status": "danhan",
+        "tongtien": 218000
+      },
+      {
+        "madonhang": "TG-AA20072",
+        "ngaygiao": "2025-12-28",
+        "status": "danhan",
+        "tongtien": 273000
+      },
+      {
+        "madonhang": "TG-AA20369",
+        "ngaygiao": "2025-12-29",
+        "status": "danhan",
+        "tongtien": 332000
+      },
+      {
+        "madonhang": "TG-AA20465",
+        "ngaygiao": "2025-12-30",
+        "status": "danhan",
+        "tongtien": 158200
+      },
+      {
+        "madonhang": "TG-AA20642",
+        "ngaygiao": "2025-12-31",
+        "status": "danhan",
+        "tongtien": 184000
+      },
+      {
+        "madonhang": "TG-AA20843",
+        "ngaygiao": "2026-01-01",
+        "status": "danhan",
+        "tongtien": 201100
+      },
+      {
+        "madonhang": "TG-AA20950",
+        "ngaygiao": "2026-01-02",
+        "status": "danhan",
+        "tongtien": 194000
+      },
+      {
+        "madonhang": "TG-AA21192",
+        "ngaygiao": "2026-01-03",
+        "status": "danhan",
+        "tongtien": 162000
+      },
+      {
+        "madonhang": "TG-AA21329",
+        "ngaygiao": "2026-01-04",
+        "status": "danhan",
+        "tongtien": 206000
+      },
+      {
+        "madonhang": "TG-AA21460",
+        "ngaygiao": "2026-01-05",
+        "status": "danhan",
+        "tongtien": 187900
+      },
+      {
+        "madonhang": "TG-AA21631",
+        "ngaygiao": "2026-01-06",
+        "status": "danhan",
+        "tongtien": 200300
+      },
+      {
+        "madonhang": "TG-AA21831",
+        "ngaygiao": "2026-01-07",
+        "status": "danhan",
+        "tongtien": 243200
+      },
+      {
+        "madonhang": "TG-AA22101",
+        "ngaygiao": "2026-01-08",
+        "status": "danhan",
+        "tongtien": 258400
+      },
+      {
+        "madonhang": "TG-AA22297",
+        "ngaygiao": "2026-01-09",
+        "status": "danhan",
+        "tongtien": 238800
+      },
+      {
+        "madonhang": "TG-AA22555",
+        "ngaygiao": "2026-01-11",
+        "status": "danhan",
+        "tongtien": 308000
+      },
+      {
+        "madonhang": "TG-AA22742",
+        "ngaygiao": "2026-01-12",
+        "status": "danhan",
+        "tongtien": 296000
+      },
+      {
+        "madonhang": "TG-AA22932",
+        "ngaygiao": "2026-01-13",
+        "status": "danhan",
+        "tongtien": 296000
+      },
+      {
+        "madonhang": "TG-AA23126",
+        "ngaygiao": "2026-01-14",
+        "status": "danhan",
+        "tongtien": 293900
+      },
+      {
+        "madonhang": "TG-AA23375",
+        "ngaygiao": "2026-01-15",
+        "status": "danhan",
+        "tongtien": 240000
+      },
+      {
+        "madonhang": "TG-AA23480",
+        "ngaygiao": "2026-01-16",
+        "status": "danhan",
+        "tongtien": 253200
+      },
+      {
+        "madonhang": "TG-AA23738",
+        "ngaygiao": "2026-01-17",
+        "status": "danhan",
+        "tongtien": 212800
+      },
+      {
+        "madonhang": "TG-AA23833",
+        "ngaygiao": "2026-01-18",
+        "status": "danhan",
+        "tongtien": 264100
+      },
+      {
+        "madonhang": "TG-AA23999",
+        "ngaygiao": "2026-01-19",
+        "status": "danhan",
+        "tongtien": 229600
+      },
+      {
+        "madonhang": "TG-AA24163",
+        "ngaygiao": "2026-01-20",
+        "status": "danhan",
+        "tongtien": 247200
+      },
+      {
+        "madonhang": "TG-AA24420",
+        "ngaygiao": "2026-01-21",
+        "status": "danhan",
+        "tongtien": 250000
+      },
+      {
+        "madonhang": "TG-AA24517",
+        "ngaygiao": "2026-01-22",
+        "status": "danhan",
+        "tongtien": 321400
+      },
+      {
+        "madonhang": "TG-AA24743",
+        "ngaygiao": "2026-01-23",
+        "status": "danhan",
+        "tongtien": 279600
+      },
+      {
+        "madonhang": "TG-AA24890",
+        "ngaygiao": "2026-01-24",
+        "status": "danhan",
+        "tongtien": 190600
+      },
+      {
+        "madonhang": "TG-AA25115",
+        "ngaygiao": "2026-01-25",
+        "status": "danhan",
+        "tongtien": 279600
+      },
+      {
+        "madonhang": "TG-AA25250",
+        "ngaygiao": "2026-01-26",
+        "status": "danhan",
+        "tongtien": 314100
+      },
+      {
+        "madonhang": "TG-AA25447",
+        "ngaygiao": "2026-01-27",
+        "status": "danhan",
+        "tongtien": 343800
+      },
+      {
+        "madonhang": "TG-AA25677",
+        "ngaygiao": "2026-01-28",
+        "status": "danhan",
+        "tongtien": 261600
+      },
+      {
+        "madonhang": "TG-AA25748",
+        "ngaygiao": "2026-01-29",
+        "status": "danhan",
+        "tongtien": 256000
+      },
+      {
+        "madonhang": "TG-AA25964",
+        "ngaygiao": "2026-01-30",
+        "status": "danhan",
+        "tongtien": 197200
+      },
+      {
+        "madonhang": "TG-AA26129",
+        "ngaygiao": "2026-01-31",
+        "status": "danhan",
+        "tongtien": 183800
+      },
+      {
+        "madonhang": "TG-AA26336",
+        "ngaygiao": "2026-02-01",
+        "status": "danhan",
+        "tongtien": 231200
+      },
+      {
+        "madonhang": "TG-AA26431",
+        "ngaygiao": "2026-02-02",
+        "status": "danhan",
+        "tongtien": 274470
+      },
+      {
+        "madonhang": "TG-AA26706",
+        "ngaygiao": "2026-02-03",
+        "status": "danhan",
+        "tongtien": 295260
+      },
+      {
+        "madonhang": "TG-AA26805",
+        "ngaygiao": "2026-02-04",
+        "status": "danhan",
+        "tongtien": 199500
+      },
+      {
+        "madonhang": "TG-AA27062",
+        "ngaygiao": "2026-02-05",
+        "status": "danhan",
+        "tongtien": 219450
+      },
+      {
+        "madonhang": "TG-AA27206",
+        "ngaygiao": "2026-02-06",
+        "status": "danhan",
+        "tongtien": 273000
+      },
+      {
+        "madonhang": "TG-AA27355",
+        "ngaygiao": "2026-02-07",
+        "status": "danhan",
+        "tongtien": 159180
+      },
+      {
+        "madonhang": "TG-AA27501",
+        "ngaygiao": "2026-02-08",
+        "status": "danhan",
+        "tongtien": 176610
+      },
+      {
+        "madonhang": "TG-AA27700",
+        "ngaygiao": "2026-02-09",
+        "status": "danhan",
+        "tongtien": 240450
+      },
+      {
+        "madonhang": "TG-AA27854",
+        "ngaygiao": "2026-02-10",
+        "status": "danhan",
+        "tongtien": 225330
+      },
+      {
+        "madonhang": "TG-AA28037",
+        "ngaygiao": "2026-02-11",
+        "status": "danhan",
+        "tongtien": 181650
+      },
+      {
+        "madonhang": "TG-AA28199",
+        "ngaygiao": "2026-02-12",
+        "status": "danhan",
+        "tongtien": 199500
+      },
+      {
+        "madonhang": "TG-AA28252",
+        "ngaygiao": "2026-02-13",
+        "status": "danhan",
+        "tongtien": 116550
+      },
+      {
+        "madonhang": "TG-AA28722",
+        "ngaygiao": "2026-02-20",
+        "status": "danhan",
+        "tongtien": 173880
+      },
+      {
+        "madonhang": "TG-AA28815",
+        "ngaygiao": "2026-02-21",
+        "status": "danhan",
+        "tongtien": 253575
+      },
+      {
+        "madonhang": "TG-AA29030",
+        "ngaygiao": "2026-02-22",
+        "status": "danhan",
+        "tongtien": 292845
+      },
+      {
+        "madonhang": "TG-AA29198",
+        "ngaygiao": "2026-02-23",
+        "status": "danhan",
+        "tongtien": 183645
+      },
+      {
+        "madonhang": "TG-AA29296",
+        "ngaygiao": "2026-02-24",
+        "status": "danhan",
+        "tongtien": 124215
+      },
+      {
+        "madonhang": "TG-AA29651",
+        "ngaygiao": "2026-02-26",
+        "status": "danhan",
+        "tongtien": 144270
+      },
+      {
+        "madonhang": "TG-AA29800",
+        "ngaygiao": "2026-02-27",
+        "status": "danhan",
+        "tongtien": 95760
+      },
+      {
+        "madonhang": "TG-AA29957",
+        "ngaygiao": "2026-02-28",
+        "status": "danhan",
+        "tongtien": 196875
+      },
+      {
+        "madonhang": "TG-AA30109",
+        "ngaygiao": "2026-03-01",
+        "status": "danhan",
+        "tongtien": 231840
+      },
+      {
+        "madonhang": "TG-AA30355",
+        "ngaygiao": "2026-03-02",
+        "status": "danhan",
+        "tongtien": 318255
+      },
+      {
+        "madonhang": "TG-AA30493",
+        "ngaygiao": "2026-03-03",
+        "status": "danhan",
+        "tongtien": 383250
+      },
+      {
+        "madonhang": "TG-AA30639",
+        "ngaygiao": "2026-03-04",
+        "status": "danhan",
+        "tongtien": 315105
+      },
+      {
+        "madonhang": "TG-AA30844",
+        "ngaygiao": "2026-03-05",
+        "status": "danhan",
+        "tongtien": 253575
+      },
+      {
+        "madonhang": "TG-AA30979",
+        "ngaygiao": "2026-03-06",
+        "status": "danhan",
+        "tongtien": 192675
+      },
+      {
+        "madonhang": "TG-AA31171",
+        "ngaygiao": "2026-03-07",
+        "status": "danhan",
+        "tongtien": 253575
+      },
+      {
+        "madonhang": "TG-AA31301",
+        "ngaygiao": "2026-03-08",
+        "status": "danhan",
+        "tongtien": 260505
+      },
+      {
+        "madonhang": "TG-AA31461",
+        "ngaygiao": "2026-03-09",
+        "status": "danhan",
+        "tongtien": 264075
+      },
+      {
+        "madonhang": "TG-AA31542",
+        "ngaygiao": "2026-03-10",
+        "status": "danhan",
+        "tongtien": 276780
+      },
+      {
+        "madonhang": "TG-AA31758",
+        "ngaygiao": "2026-03-11",
+        "status": "danhan",
+        "tongtien": 271005
+      },
+      {
+        "madonhang": "TG-AA31956",
+        "ngaygiao": "2026-03-12",
+        "status": "danhan",
+        "tongtien": 222600
+      },
+      {
+        "madonhang": "TG-AA32128",
+        "ngaygiao": "2026-03-13",
+        "status": "danhan",
+        "tongtien": 176925
+      },
+      {
+        "madonhang": "TG-AA32287",
+        "ngaygiao": "2026-03-14",
+        "status": "danhan",
+        "tongtien": 211050
+      },
+      {
+        "madonhang": "TG-AA32462",
+        "ngaygiao": "2026-03-15",
+        "status": "danhan",
+        "tongtien": 232575
+      },
+      {
+        "madonhang": "TG-AA32560",
+        "ngaygiao": "2026-03-16",
+        "status": "danhan",
+        "tongtien": 232470
+      },
+      {
+        "madonhang": "TG-AA32710",
+        "ngaygiao": "2026-03-17",
+        "status": "danhan",
+        "tongtien": 222180
+      },
+      {
+        "madonhang": "TG-AA32876",
+        "ngaygiao": "2026-03-18",
+        "status": "danhan",
+        "tongtien": 212625
+      },
+      {
+        "madonhang": "TG-AA33067",
+        "ngaygiao": "2026-03-19",
+        "status": "danhan",
+        "tongtien": 193515
+      },
+      {
+        "madonhang": "TG-AA33197",
+        "ngaygiao": "2026-03-20",
+        "status": "danhan",
+        "tongtien": 199080
+      },
+      {
+        "madonhang": "TG-AA33352",
+        "ngaygiao": "2026-03-21",
+        "status": "danhan",
+        "tongtien": 205170
+      },
+      {
+        "madonhang": "TG-AA33547",
+        "ngaygiao": "2026-03-22",
+        "status": "danhan",
+        "tongtien": 233625
+      },
+      {
+        "madonhang": "TG-AA33687",
+        "ngaygiao": "2026-03-23",
+        "status": "danhan",
+        "tongtien": 240870
+      },
+      {
+        "madonhang": "TG-AA33808",
+        "ngaygiao": "2026-03-24",
+        "status": "danhan",
+        "tongtien": 163275
+      },
+      {
+        "madonhang": "TG-AA33972",
+        "ngaygiao": "2026-03-25",
+        "status": "danhan",
+        "tongtien": 180495
+      },
+      {
+        "madonhang": "TG-AA34118",
+        "ngaygiao": "2026-03-26",
+        "status": "danhan",
+        "tongtien": 229740
+      },
+      {
+        "madonhang": "TG-AA34316",
+        "ngaygiao": "2026-03-27",
+        "status": "danhan",
+        "tongtien": 198975
+      },
+      {
+        "madonhang": "TG-AA34492",
+        "ngaygiao": "2026-03-28",
+        "status": "danhan",
+        "tongtien": 184170
+      },
+      {
+        "madonhang": "TG-AA34626",
+        "ngaygiao": "2026-03-29",
+        "status": "danhan",
+        "tongtien": 202650
+      },
+      {
+        "madonhang": "TG-AA34781",
+        "ngaygiao": "2026-03-30",
+        "status": "danhan",
+        "tongtien": 214620
+      },
+      {
+        "madonhang": "TG-AA35000",
+        "ngaygiao": "2026-03-31",
+        "status": "danhan",
+        "tongtien": 204645
+      },
+      {
+        "madonhang": "TG-AA35104",
+        "ngaygiao": "2026-04-01",
+        "status": "danhan",
+        "tongtien": 209265
+      },
+      {
+        "madonhang": "TG-AA35310",
+        "ngaygiao": "2026-04-02",
+        "status": "danhan",
+        "tongtien": 176925
+      },
+      {
+        "madonhang": "TG-AA35466",
+        "ngaygiao": "2026-04-03",
+        "status": "danhan",
+        "tongtien": 134925
+      },
+      {
+        "madonhang": "TG-AA35754",
+        "ngaygiao": "2026-04-05",
+        "status": "danhan",
+        "tongtien": 137655
+      },
+      {
+        "madonhang": "TG-AA35881",
+        "ngaygiao": "2026-04-06",
+        "status": "danhan",
+        "tongtien": 238245
+      },
+      {
+        "madonhang": "TG-AA36072",
+        "ngaygiao": "2026-04-07",
+        "status": "danhan",
+        "tongtien": 208425
+      },
+      {
+        "madonhang": "TG-AA36201",
+        "ngaygiao": "2026-04-08",
+        "status": "danhan",
+        "tongtien": 233415
+      },
+      {
+        "madonhang": "TG-AA36366",
+        "ngaygiao": "2026-04-09",
+        "status": "danhan",
+        "tongtien": 225015
+      },
+      {
+        "madonhang": "TG-AA36590",
+        "ngaygiao": "2026-04-10",
+        "status": "danhan",
+        "tongtien": 197085
+      },
+      {
+        "madonhang": "TG-AA36737",
+        "ngaygiao": "2026-04-11",
+        "status": "danhan",
+        "tongtien": 230265
+      },
+      {
+        "madonhang": "TG-AA36888",
+        "ngaygiao": "2026-04-12",
+        "status": "danhan",
+        "tongtien": 197505
+      },
+      {
+        "madonhang": "TG-AA37005",
+        "ngaygiao": "2026-04-13",
+        "status": "danhan",
+        "tongtien": 268275
+      },
+      {
+        "madonhang": "TG-AA37173",
+        "ngaygiao": "2026-04-14",
+        "status": "danhan",
+        "tongtien": 247905
+      },
+      {
+        "madonhang": "TG-AA37378",
+        "ngaygiao": "2026-04-15",
+        "status": "danhan",
+        "tongtien": 221655
+      },
+      {
+        "madonhang": "TG-AA37544",
+        "ngaygiao": "2026-04-16",
+        "status": "danhan",
+        "tongtien": 239295
+      },
+      {
+        "madonhang": "TG-AA37705",
+        "ngaygiao": "2026-04-17",
+        "status": "danhan",
+        "tongtien": 220605
+      },
+      {
+        "madonhang": "TG-AA37867",
+        "ngaygiao": "2026-04-18",
+        "status": "danhan",
+        "tongtien": 156975
+      },
+      {
+        "madonhang": "TG-AA37992",
+        "ngaygiao": "2026-04-19",
+        "status": "danhan",
+        "tongtien": 237405
+      },
+      {
+        "madonhang": "TG-AA38173",
+        "ngaygiao": "2026-04-20",
+        "status": "danhan",
+        "tongtien": 265545
+      },
+      {
+        "madonhang": "TG-AA38359",
+        "ngaygiao": "2026-04-21",
+        "status": "danhan",
+        "tongtien": 286755
+      },
+      {
+        "madonhang": "TG-AA38483",
+        "ngaygiao": "2026-04-22",
+        "status": "danhan",
+        "tongtien": 233625
+      },
+      {
+        "madonhang": "TG-AA38686",
+        "ngaygiao": "2026-04-23",
+        "status": "danhan",
+        "tongtien": 183015
+      },
+      {
+        "madonhang": "TG-AA38825",
+        "ngaygiao": "2026-04-24",
+        "status": "danhan",
+        "tongtien": 183015
+      },
+      {
+        "madonhang": "TG-AA38979",
+        "ngaygiao": "2026-04-25",
+        "status": "danhan",
+        "tongtien": 107835
+      },
+      {
+        "madonhang": "TG-AA39112",
+        "ngaygiao": "2026-04-26",
+        "status": "hoanthanh",
+        "tongtien": 249522
+      },
+      {
+        "madonhang": "TG-AA39270",
+        "ngaygiao": "2026-04-27",
+        "status": "hoanthanh",
+        "tongtien": 198765
+      },
+      {
+        "madonhang": "TG-AA39473",
+        "ngaygiao": "2026-04-28",
+        "status": "hoanthanh",
+        "tongtien": 176925
+      },
+      {
+        "madonhang": "TG-AA39633",
+        "ngaygiao": "2026-04-29",
+        "status": "hoanthanh",
+        "tongtien": 141225
+      },
+      {
+        "madonhang": "TG-AA39740",
+        "ngaygiao": "2026-04-30",
+        "status": "hoanthanh",
+        "tongtien": 128625
+      },
+      {
+        "madonhang": "TG-AA39853",
+        "ngaygiao": "2026-05-01",
+        "status": "hoanthanh",
+        "tongtien": 177345
+      },
+      {
+        "madonhang": "TG-AA40042",
+        "ngaygiao": "2026-05-02",
+        "status": "hoanthanh",
+        "tongtien": 163485
+      },
+      {
+        "madonhang": "TG-AA40219",
+        "ngaygiao": "2026-05-03",
+        "status": "hoanthanh",
+        "tongtien": 197400
+      },
+      {
+        "madonhang": "TG-AA40317",
+        "ngaygiao": "2026-05-04",
+        "status": "hoanthanh",
+        "tongtien": 216825
+      },
+      {
+        "madonhang": "TG-AA40519",
+        "ngaygiao": "2026-05-05",
+        "status": "hoanthanh",
+        "tongtien": 227325
+      },
+      {
+        "madonhang": "TG-AA40663",
+        "ngaygiao": "2026-05-06",
+        "status": "hoanthanh",
+        "tongtien": 194775
+      },
+      {
+        "madonhang": "TG-AA40835",
+        "ngaygiao": "2026-05-07",
+        "status": "hoanthanh",
+        "tongtien": 179235
+      },
+      {
+        "madonhang": "TG-AA41029",
+        "ngaygiao": "2026-05-08",
+        "status": "hoanthanh",
+        "tongtien": 202965
+      },
+      {
+        "madonhang": "TG-AA41156",
+        "ngaygiao": "2026-05-09",
+        "status": "hoanthanh",
+        "tongtien": 204645
+      },
+      {
+        "madonhang": "TG-AA41360",
+        "ngaygiao": "2026-05-10",
+        "status": "hoanthanh",
+        "tongtien": 227325
+      },
+      {
+        "madonhang": "TG-AA41527",
+        "ngaygiao": "2026-05-11",
+        "status": "hoanthanh",
+        "tongtien": 202335
+      },
+      {
+        "madonhang": "TG-AA41724",
+        "ngaygiao": "2026-05-12",
+        "status": "hoanthanh",
+        "tongtien": 203385
+      },
+      {
+        "madonhang": "TG-AA41837",
+        "ngaygiao": "2026-05-13",
+        "status": "hoanthanh",
+        "tongtien": 213465
+      },
+      {
+        "madonhang": "TG-AA42026",
+        "ngaygiao": "2026-05-14",
+        "status": "hoanthanh",
+        "tongtien": 221655
+      },
+      {
+        "madonhang": "TG-AA42194",
+        "ngaygiao": "2026-05-15",
+        "status": "hoanthanh",
+        "tongtien": 241605
+      },
+      {
+        "madonhang": "TG-AA42351",
+        "ngaygiao": "2026-05-16",
+        "status": "hoanthanh",
+        "tongtien": 186585
+      },
+      {
+        "madonhang": "TG-AA42502",
+        "ngaygiao": "2026-05-17",
+        "status": "hoanthanh",
+        "tongtien": 245175
+      },
+      {
+        "madonhang": "TG-AA42701",
+        "ngaygiao": "2026-05-18",
+        "status": "hoanthanh",
+        "tongtien": 210735
+      },
+      {
+        "madonhang": "TG-AA42865",
+        "ngaygiao": "2026-05-19",
+        "status": "hoanthanh",
+        "tongtien": 249165
+      },
+      {
+        "madonhang": "TG-AA43062",
+        "ngaygiao": "2026-05-20",
+        "status": "hoanthanh",
+        "tongtien": 372435
+      },
+      {
+        "madonhang": "TG-AA43186",
+        "ngaygiao": "2026-05-21",
+        "status": "hoanthanh",
+        "tongtien": 272475
+      },
+      {
+        "madonhang": "TG-AA43353",
+        "ngaygiao": "2026-05-22",
+        "status": "hoanthanh",
+        "tongtien": 249585
+      },
+      {
+        "madonhang": "TG-AA43706",
+        "ngaygiao": "2026-05-24",
+        "status": "hoanthanh",
+        "tongtien": 223545
+      },
+      {
+        "madonhang": "TG-AA43890",
+        "ngaygiao": "2026-05-25",
+        "status": "hoanthanh",
+        "tongtien": 277305
+      },
+      {
+        "madonhang": "TG-AA44016",
+        "ngaygiao": "2026-05-26",
+        "status": "hoanthanh",
+        "tongtien": 313425
+      },
+      {
+        "madonhang": "TG-AA44189",
+        "ngaygiao": "2026-05-27",
+        "status": "hoanthanh",
+        "tongtien": 323715
+      },
+      {
+        "madonhang": "TG-AA44346",
+        "ngaygiao": "2026-05-28",
+        "status": "hoanthanh",
+        "tongtien": 264705
+      },
+      {
+        "madonhang": "TG-AA44486",
+        "ngaygiao": "2026-05-29",
+        "status": "hoanthanh",
+        "tongtien": 301455
+      },
+      {
+        "madonhang": "TG-AA44650",
+        "ngaygiao": "2026-05-30",
+        "status": "hoanthanh",
+        "tongtien": 124425
+      },
+      {
+        "madonhang": "TG-AA44793",
+        "ngaygiao": "2026-05-31",
+        "status": "hoanthanh",
+        "tongtien": 180705
+      },
+      {
+        "madonhang": "TG-AA44977",
+        "ngaygiao": "2026-06-01",
+        "status": "hoanthanh",
+        "tongtien": 198555
+      },
+      {
+        "madonhang": "TG-AA45206",
+        "ngaygiao": "2026-06-02",
+        "status": "hoanthanh",
+        "tongtien": 374955
+      },
+      {
+        "madonhang": "TG-AA45341",
+        "ngaygiao": "2026-06-03",
+        "status": "hoanthanh",
+        "tongtien": 247065
+      },
+      {
+        "madonhang": "TG-AA45547",
+        "ngaygiao": "2026-06-04",
+        "status": "hoanthanh",
+        "tongtien": 326655
+      },
+      {
+        "madonhang": "TG-AA45770",
+        "ngaygiao": "2026-06-05",
+        "status": "hoanthanh",
+        "tongtien": 279825
+      },
+      {
+        "madonhang": "TG-AA45928",
+        "ngaygiao": "2026-06-06",
+        "status": "hoanthanh",
+        "tongtien": 280665
+      },
+      {
+        "madonhang": "TG-AA46117",
+        "ngaygiao": "2026-06-07",
+        "status": "hoanthanh",
+        "tongtien": 229425
+      },
+      {
+        "madonhang": "TG-AA46285",
+        "ngaygiao": "2026-06-08",
+        "status": "hoanthanh",
+        "tongtien": 262710
+      },
+      {
+        "madonhang": "TG-AA46456",
+        "ngaygiao": "2026-06-09",
+        "status": "hoanthanh",
+        "tongtien": 331380
+      },
+      {
+        "madonhang": "TG-AA46615",
+        "ngaygiao": "2026-06-10",
+        "status": "hoanthanh",
+        "tongtien": 310275
+      },
+      {
+        "madonhang": "TG-AA46829",
+        "ngaygiao": "2026-06-11",
+        "status": "hoanthanh",
+        "tongtien": 251580
+      },
+      {
+        "madonhang": "TG-AA46971",
+        "ngaygiao": "2026-06-12",
+        "status": "hoanthanh",
+        "tongtien": 247800
+      },
+      {
+        "madonhang": "TG-AA47163",
+        "ngaygiao": "2026-06-13",
+        "status": "hoanthanh",
+        "tongtien": 159075
+      },
+      {
+        "madonhang": "TG-AA47292",
+        "ngaygiao": "2026-06-14",
+        "status": "hoanthanh",
+        "tongtien": 263025
+      },
+      {
+        "madonhang": "TG-AA47502",
+        "ngaygiao": "2026-06-15",
+        "status": "hoanthanh",
+        "tongtien": 298998
+      },
+      {
+        "madonhang": "TG-AA47668",
+        "ngaygiao": "2026-06-16",
+        "status": "hoanthanh",
+        "tongtien": 326865
+      },
+      {
+        "madonhang": "TG-AA47844",
+        "ngaygiao": "2026-06-17",
+        "status": "hoanthanh",
+        "tongtien": 369180
+      },
+      {
+        "madonhang": "TG-AA48011",
+        "ngaygiao": "2026-06-18",
+        "status": "hoanthanh",
+        "tongtien": 211260
+      },
+      {
+        "madonhang": "TG-AA48175",
+        "ngaygiao": "2026-06-19",
+        "status": "hoanthanh",
+        "tongtien": 328125
+      },
+      {
+        "madonhang": "TG-AA48385",
+        "ngaygiao": "2026-06-20",
+        "status": "hoanthanh",
+        "tongtien": 162834
+      },
+      {
+        "madonhang": "TG-AA48609",
+        "ngaygiao": "2026-06-21",
+        "status": "hoanthanh",
+        "tongtien": 277200
+      },
+      {
+        "madonhang": "TG-AA48725",
+        "ngaygiao": "2026-06-22",
+        "status": "hoanthanh",
+        "tongtien": 263235
+      },
+      {
+        "madonhang": "TG-AA48955",
+        "ngaygiao": "2026-06-23",
+        "status": "hoanthanh",
+        "tongtien": 246750
+      },
+      {
+        "madonhang": "TG-AA49041",
+        "ngaygiao": "2026-06-24",
+        "status": "hoanthanh",
+        "tongtien": 328545
+      },
+      {
+        "madonhang": "TG-AA49307",
+        "ngaygiao": "2026-06-25",
+        "status": "hoanthanh",
+        "tongtien": 207585
+      },
+      {
+        "madonhang": "TG-AA49453",
+        "ngaygiao": "2026-06-26",
+        "status": "hoanthanh",
+        "tongtien": 277147.5
+      },
+      {
+        "madonhang": "TG-AA49805",
+        "ngaygiao": "2026-06-28",
+        "status": "hoanthanh",
+        "tongtien": 161595
+      },
+      {
+        "madonhang": "TG-AA49985",
+        "ngaygiao": "2026-06-29",
+        "status": "hoanthanh",
+        "tongtien": 223965
+      },
+      {
+        "madonhang": "TG-AA50198",
+        "ngaygiao": "2026-06-30",
+        "status": "hoanthanh",
+        "tongtien": 259035
+      },
+      {
+        "madonhang": "TG-AA50367",
+        "ngaygiao": "2026-07-01",
+        "status": "hoanthanh",
+        "tongtien": 293475
+      },
+      {
+        "madonhang": "TG-AA50546",
+        "ngaygiao": "2026-07-02",
+        "status": "hoanthanh",
+        "tongtien": 275625
+      },
+      {
+        "madonhang": "TG-AA50698",
+        "ngaygiao": "2026-07-03",
+        "status": "hoanthanh",
+        "tongtien": 292950
+      },
+      {
+        "madonhang": "TG-AA51602",
+        "ngaygiao": "2026-07-08",
+        "status": "hoanthanh",
+        "tongtien": 278880
+      },
+      {
+        "madonhang": "TG-AA51745",
+        "ngaygiao": "2026-07-09",
+        "status": "hoanthanh",
+        "tongtien": 299040
+      },
+      {
+        "madonhang": "TG-AA51989",
+        "ngaygiao": "2026-07-10",
+        "status": "hoanthanh",
+        "tongtien": 272790
+      },
+      {
+        "madonhang": "TG-AA52301",
+        "ngaygiao": "2026-07-12",
+        "status": "hoanthanh",
+        "tongtien": 303660
+      },
+      {
+        "madonhang": "TG-AA52476",
+        "ngaygiao": "2026-07-13",
+        "status": "hoanthanh",
+        "tongtien": 257292
+      },
+      {
+        "madonhang": "TG-AA52645",
+        "ngaygiao": "2026-07-14",
+        "status": "hoanthanh",
+        "tongtien": 257775
+      },
+      {
+        "madonhang": "TG-AA52778",
+        "ngaygiao": "2026-07-15",
+        "status": "hoanthanh",
+        "tongtien": 261555
+      },
+      {
+        "madonhang": "TG-AA52955",
+        "ngaygiao": "2026-07-16",
+        "status": "hoanthanh",
+        "tongtien": 230265
+      },
+      {
+        "madonhang": "TG-AA53127",
+        "ngaygiao": "2026-07-17",
+        "status": "hoanthanh",
+        "tongtien": 220605
+      },
+      {
+        "madonhang": "TG-AA53384",
+        "ngaygiao": "2026-07-18",
+        "status": "hoanthanh",
+        "tongtien": 208425
+      },
+      {
+        "madonhang": "TG-AA53489",
+        "ngaygiao": "2026-07-19",
+        "status": "hoanthanh",
+        "tongtien": 306915
+      },
+      {
+        "madonhang": "TG-AA53744",
+        "ngaygiao": "2026-07-20",
+        "status": "hoanthanh",
+        "tongtien": 238875
+      },
+      {
+        "madonhang": "TG-AA53859",
+        "ngaygiao": "2026-07-21",
+        "status": "hoanthanh",
+        "tongtien": 191205
+      },
+      {
+        "madonhang": "TG-AA54044",
+        "ngaygiao": "2026-07-22",
+        "status": "hoanthanh",
+        "tongtien": 222285
+      },
+      {
+        "madonhang": "TG-AA54238",
+        "ngaygiao": "2026-07-23",
+        "status": "hoanthanh",
+        "tongtien": 215355
+      },
+      {
+        "madonhang": "TG-AA54456",
+        "ngaygiao": "2026-07-24",
+        "status": "hoanthanh",
+        "tongtien": 238875
+      },
+      {
+        "madonhang": "TG-AA54534",
+        "ngaygiao": "2026-07-25",
+        "status": "hoanthanh",
+        "tongtien": 188685
+      },
+      {
+        "madonhang": "TG-AA54727",
+        "ngaygiao": "2026-07-26",
+        "status": "hoanthanh",
+        "tongtien": 219135
+      },
+      {
+        "madonhang": "TG-AA54869",
+        "ngaygiao": "2026-07-27",
+        "status": "hoanthanh",
+        "tongtien": 212310
+      },
+      {
+        "madonhang": "TG-AA55092",
+        "ngaygiao": "2026-07-28",
+        "status": "hoanthanh",
+        "tongtien": 172095
+      },
+      {
+        "madonhang": "TG-AA55261",
+        "ngaygiao": "2026-07-29",
+        "status": "hoanthanh",
+        "tongtien": 214305
+      },
+      {
+        "madonhang": "TG-AA55463",
+        "ngaygiao": "2026-07-30",
+        "status": "hoanthanh",
+        "tongtien": 237405
+      },
+      {
+        "madonhang": "TG-AA55603",
+        "ngaygiao": "2026-07-31",
+        "status": "hoanthanh",
+        "tongtien": 208740
+      },
+      {
+        "madonhang": "TG-AA55720",
+        "ngaygiao": "2026-08-01",
+        "status": "hoanthanh",
+        "tongtien": 167475
+      },
+      {
+        "madonhang": "TG-AA55895",
+        "ngaygiao": "2026-08-02",
+        "status": "hoanthanh",
+        "tongtien": 226275
+      },
+      {
+        "madonhang": "TG-AA56065",
+        "ngaygiao": "2026-08-03",
+        "status": "hoanthanh",
+        "tongtien": 218505
+      },
+      {
+        "madonhang": "TG-AA56252",
+        "ngaygiao": "2026-08-04",
+        "status": "hoanthanh",
+        "tongtien": 257460
+      },
+      {
+        "madonhang": "TG-AA56437",
+        "ngaygiao": "2026-08-05",
+        "status": "hoanthanh",
+        "tongtien": 200655
+      },
+      {
+        "madonhang": "TG-AA56746",
+        "ngaygiao": "2026-08-07",
+        "status": "hoanthanh",
+        "tongtien": 239925
+      },
+      {
+        "madonhang": "TG-AA56952",
+        "ngaygiao": "2026-08-08",
+        "status": "hoanthanh",
+        "tongtien": 186375
+      },
+      {
+        "madonhang": "TG-AA57137",
+        "ngaygiao": "2026-08-09",
+        "status": "hoanthanh",
+        "tongtien": 301140
+      },
+      {
+        "madonhang": "TG-AA57228",
+        "ngaygiao": "2026-08-10",
+        "status": "hoanthanh",
+        "tongtien": 307020
+      },
+      {
+        "madonhang": "TG-AA57396",
+        "ngaygiao": "2026-08-11",
+        "status": "hoanthanh",
+        "tongtien": 277725
+      },
+      {
+        "madonhang": "TG-AA57621",
+        "ngaygiao": "2026-08-12",
+        "status": "hoanthanh",
+        "tongtien": 208845
+      },
+      {
+        "madonhang": "TG-AA57791",
+        "ngaygiao": "2026-08-13",
+        "status": "hoanthanh",
+        "tongtien": 155925
+      },
+      {
+        "madonhang": "TG-AA57946",
+        "ngaygiao": "2026-08-14",
+        "status": "hoanthanh",
+        "tongtien": 213675
+      },
+      {
+        "madonhang": "TG-AA58146",
+        "ngaygiao": "2026-08-15",
+        "status": "hoanthanh",
+        "tongtien": 173250
+      },
+      {
+        "madonhang": "TG-AA58261",
+        "ngaygiao": "2026-08-16",
+        "status": "hoanthanh",
+        "tongtien": 292950
+      },
+      {
+        "madonhang": "TG-AA58389",
+        "ngaygiao": "2026-08-17",
+        "status": "hoanthanh",
+        "tongtien": 292950
+      },
+      {
+        "madonhang": "TG-AA58589",
+        "ngaygiao": "2026-08-18",
+        "status": "hoanthanh",
+        "tongtien": 289275
+      },
+      {
+        "madonhang": "TG-AA58756",
+        "ngaygiao": "2026-08-19",
+        "status": "hoanthanh",
+        "tongtien": 240975
+      },
+      {
+        "madonhang": "TG-AA58916",
+        "ngaygiao": "2026-08-20",
+        "status": "hoanthanh",
+        "tongtien": 218505
+      },
+      {
+        "madonhang": "TG-AA59288",
+        "ngaygiao": "2026-08-22",
+        "status": "hoanthanh",
+        "tongtien": 248850
+      },
+      {
+        "madonhang": "TG-AA59412",
+        "ngaygiao": "2026-08-23",
+        "status": "hoanthanh",
+        "tongtien": 292950
+      },
+      {
+        "madonhang": "TG-AA59577",
+        "ngaygiao": "2026-08-24",
+        "status": "hoanthanh",
+        "tongtien": 292950
+      },
+      {
+        "madonhang": "TG-AA59753",
+        "ngaygiao": "2026-08-25",
+        "status": "hoanthanh",
+        "tongtien": 274575
+      },
+      {
+        "madonhang": "TG-AA59895",
+        "ngaygiao": "2026-08-26",
+        "status": "hoanthanh",
+        "tongtien": 292950
+      },
+      {
+        "madonhang": "TG-AA60093",
+        "ngaygiao": "2026-08-27",
+        "status": "hoanthanh",
+        "tongtien": 274575
+      },
+      {
+        "madonhang": "TG-AA60253",
+        "ngaygiao": "2026-08-28",
+        "status": "hoanthanh",
+        "tongtien": 222075
+      },
+      {
+        "madonhang": "TG-AA60413",
+        "ngaygiao": "2026-08-29",
+        "status": "hoanthanh",
+        "tongtien": 169575
+      },
+      {
+        "madonhang": "TG-AA60699",
+        "ngaygiao": "2026-08-31",
+        "status": "hoanthanh",
+        "tongtien": 209475
+      },
+      {
+        "madonhang": "TG-AA60849",
+        "ngaygiao": "2026-09-01",
+        "status": "hoanthanh",
+        "tongtien": 169575
+      },
+      {
+        "madonhang": "TG-AA60963",
+        "ngaygiao": "2026-09-02",
+        "status": "hoanthanh",
+        "tongtien": 297675
+      },
+      {
+        "madonhang": "TG-AA61120",
+        "ngaygiao": "2026-09-03",
+        "status": "hoanthanh",
+        "tongtien": 257775
+      },
+      {
+        "madonhang": "TG-AA61282",
+        "ngaygiao": "2026-09-04",
+        "status": "hoanthanh",
+        "tongtien": 240450
+      },
+      {
+        "madonhang": "TG-AA61481",
+        "ngaygiao": "2026-09-05",
+        "status": "hoanthanh",
+        "tongtien": 213675
+      },
+      {
+        "madonhang": "TG-AA61607",
+        "ngaygiao": "2026-09-06",
+        "status": "hoanthanh",
+        "tongtien": 313530
+      },
+      {
+        "madonhang": "TG-AA61804",
+        "ngaygiao": "2026-09-07",
+        "status": "hoanthanh",
+        "tongtien": 318150
+      },
+      {
+        "madonhang": "TG-AA61967",
+        "ngaygiao": "2026-09-08",
+        "status": "hoanthanh",
+        "tongtien": 292950
+      },
+      {
+        "madonhang": "TG-AA62084",
+        "ngaygiao": "2026-09-09",
+        "status": "hoanthanh",
+        "tongtien": 292950
+      },
+      {
+        "madonhang": "TG-AA62271",
+        "ngaygiao": "2026-09-10",
+        "status": "hoanthanh",
+        "tongtien": 343350
+      },
+      {
+        "madonhang": "TG-AA62456",
+        "ngaygiao": "2026-09-11",
+        "status": "hoanthanh",
+        "tongtien": 268275
+      },
+      {
+        "madonhang": "TG-AA62738",
+        "ngaygiao": "2026-09-13",
+        "status": "hoanthanh",
+        "tongtien": 229950
+      },
+      {
+        "madonhang": "TG-AA62933",
+        "ngaygiao": "2026-09-14",
+        "status": "hoanthanh",
+        "tongtien": 268275
+      },
+      {
+        "madonhang": "TG-AA63124",
+        "ngaygiao": "2026-09-15",
+        "status": "hoanthanh",
+        "tongtien": 395430
+      },
+      {
+        "madonhang": "TG-AA63290",
+        "ngaygiao": "2026-09-16",
+        "status": "hoanthanh",
+        "tongtien": 291795
+      },
+      {
+        "madonhang": "TG-AA63469",
+        "ngaygiao": "2026-09-17",
+        "status": "hoanthanh",
+        "tongtien": 334950
+      },
+      {
+        "madonhang": "TG-AA63638",
+        "ngaygiao": "2026-09-18",
+        "status": "hoanthanh",
+        "tongtien": 294525
+      },
+      {
+        "madonhang": "TG-AA63765",
+        "ngaygiao": "2026-09-19",
+        "status": "hoanthanh",
+        "tongtien": 274575
+      },
+      {
+        "madonhang": "TG-AA63877",
+        "ngaygiao": "2026-09-20",
+        "status": "hoanthanh",
+        "tongtien": 292950
+      },
+      {
+        "madonhang": "TG-AA64133",
+        "ngaygiao": "2026-09-21",
+        "status": "hoanthanh",
+        "tongtien": 292425
+      },
+      {
+        "madonhang": "TG-AA64258",
+        "ngaygiao": "2026-09-22",
+        "status": "hoanthanh",
+        "tongtien": 291900
+      },
+      {
+        "madonhang": "TG-AA64419",
+        "ngaygiao": "2026-09-23",
+        "status": "hoanthanh",
+        "tongtien": 282450
+      },
+      {
+        "madonhang": "TG-AA64594",
+        "ngaygiao": "2026-09-24",
+        "status": "hoanthanh",
+        "tongtien": 271425
+      },
+      {
+        "madonhang": "TG-AA64757",
+        "ngaygiao": "2026-09-25",
+        "status": "hoanthanh",
+        "tongtien": 276150
+      },
+      {
+        "madonhang": "TG-AA64950",
+        "ngaygiao": "2026-09-26",
+        "status": "hoanthanh",
+        "tongtien": 252525
+      },
+      {
+        "madonhang": "TG-AA65077",
+        "ngaygiao": "2026-09-27",
+        "status": "hoanthanh",
+        "tongtien": 301350
+      },
+      {
+        "madonhang": "TG-AA65275",
+        "ngaygiao": "2026-09-28",
+        "status": "hoanthanh",
+        "tongtien": 334950
+      },
+      {
+        "madonhang": "TG-AA65404",
+        "ngaygiao": "2026-09-29",
+        "status": "hoanthanh",
+        "tongtien": 172725
+      },
+      {
+        "madonhang": "TG-AA65612",
+        "ngaygiao": "2026-09-30",
+        "status": "hoanthanh",
+        "tongtien": 320250
+      },
+      {
+        "madonhang": "TG-AA65752",
+        "ngaygiao": "2026-10-01",
+        "status": "danhan",
+        "tongtien": 319200
+      },
+      {
+        "madonhang": "TG-AA65978",
+        "ngaygiao": "2026-10-02",
+        "status": "danhan",
+        "tongtien": 303450
+      },
+      {
+        "madonhang": "TG-AA66135",
+        "ngaygiao": "2026-10-03",
+        "status": "danhan",
+        "tongtien": 238980
+      },
+      {
+        "madonhang": "TG-AA66271",
+        "ngaygiao": "2026-10-04",
+        "status": "dagiao",
+        "tongtien": 261240
+      }
+    ]
+  },
+  {
+    "makh": "TG-KS01441",
+    "tenkh": "GHIỀN QUÁN (Quận 10)",
+    "totalOrders": 5,
+    "orders": [
+      {
+        "madonhang": "TG-AA65547",
+        "ngaygiao": "2026-09-30",
+        "status": "danhan",
+        "tongtien": 132400
+      },
+      {
+        "madonhang": "TG-AA65691",
+        "ngaygiao": "2026-10-01",
+        "status": "danhan",
+        "tongtien": 621870
+      },
+      {
+        "madonhang": "TG-AA65833",
+        "ngaygiao": "2026-10-02",
+        "status": "danhan",
+        "tongtien": 1825000
+      },
+      {
+        "madonhang": "TG-AA66045",
+        "ngaygiao": "2026-10-03",
+        "status": "danhan",
+        "tongtien": 492600
+      },
+      {
+        "madonhang": "TG-AA66199",
+        "ngaygiao": "2026-10-04",
+        "status": "dagiao",
+        "tongtien": 598800
+      }
+    ]
+  },
+  {
+    "makh": "TG-KS01442",
+    "tenkh": "GHIỀN QUÁN (Phú Nhuận)",
+    "totalOrders": 4,
+    "orders": [
+      {
+        "madonhang": "TG-AA65692",
+        "ngaygiao": "2026-10-01",
+        "status": "danhan",
+        "tongtien": 918400
+      },
+      {
+        "madonhang": "TG-AA65834",
+        "ngaygiao": "2026-10-02",
+        "status": "danhan",
+        "tongtien": 739850
+      },
+      {
+        "madonhang": "TG-AA66047",
+        "ngaygiao": "2026-10-03",
+        "status": "danhan",
+        "tongtien": 526900
+      },
+      {
+        "madonhang": "TG-AA66200",
+        "ngaygiao": "2026-10-04",
+        "status": "dagiao",
+        "tongtien": 766300
+      }
+    ]
+  },
+  {
+    "makh": "TG-KS01443",
+    "tenkh": "GHIỀN QUÁN (Quận 3)",
+    "totalOrders": 3,
+    "orders": [
+      {
+        "madonhang": "TG-AA65687",
+        "ngaygiao": "2026-10-01",
+        "status": "danhan",
+        "tongtien": 721700
+      },
+      {
+        "madonhang": "TG-AA65828",
+        "ngaygiao": "2026-10-02",
+        "status": "danhan",
+        "tongtien": 313300
+      },
+      {
+        "madonhang": "TG-AA66043",
+        "ngaygiao": "2026-10-03",
+        "status": "danhan",
+        "tongtien": 245600
+      }
+    ]
+  },
+  {
+    "makh": "TG-KS01444",
+    "tenkh": "COCHIN ZEN BOUTIQUE HOTEL",
+    "totalOrders": 5,
+    "orders": [
+      {
+        "madonhang": "TG-AA65558",
+        "ngaygiao": "2026-09-30",
+        "status": "danhan",
+        "tongtien": 542700
+      },
+      {
+        "madonhang": "TG-AA65697",
+        "ngaygiao": "2026-10-01",
+        "status": "danhan",
+        "tongtien": 463460
+      },
+      {
+        "madonhang": "TG-AA65820",
+        "ngaygiao": "2026-10-03",
+        "status": "danhan",
+        "tongtien": 322300
+      },
+      {
+        "madonhang": "TG-AA65823",
+        "ngaygiao": "2026-10-04",
+        "status": "dagiao",
+        "tongtien": 750200
+      },
+      {
+        "madonhang": "TG-AA65839",
+        "ngaygiao": "2026-10-02",
+        "status": "danhan",
+        "tongtien": 219200
+      }
+    ]
+  },
+  {
+    "makh": "TG-KS01445",
+    "tenkh": "COCHIN SANG HOTEL",
+    "totalOrders": 5,
+    "orders": [
+      {
+        "madonhang": "TG-AA65559",
+        "ngaygiao": "2026-09-30",
+        "status": "danhan",
+        "tongtien": 143200
+      },
+      {
+        "madonhang": "TG-AA65698",
+        "ngaygiao": "2026-10-01",
+        "status": "danhan",
+        "tongtien": 155100
+      },
+      {
+        "madonhang": "TG-AA65821",
+        "ngaygiao": "2026-10-03",
+        "status": "danhan",
+        "tongtien": 239600
+      },
+      {
+        "madonhang": "TG-AA65824",
+        "ngaygiao": "2026-10-04",
+        "status": "dagiao",
+        "tongtien": 245600
+      },
+      {
+        "madonhang": "TG-AA65840",
+        "ngaygiao": "2026-10-02",
+        "status": "danhan",
+        "tongtien": 216100
+      }
+    ]
+  },
+  {
+    "makh": "TG-KS01446",
+    "tenkh": "KHÁCH SẠN ALUNA BẾN THÀNH",
+    "totalOrders": 5,
+    "orders": [
+      {
+        "madonhang": "TG-AA65560",
+        "ngaygiao": "2026-09-30",
+        "status": "danhan",
+        "tongtien": 107300
+      },
+      {
+        "madonhang": "TG-AA65699",
+        "ngaygiao": "2026-10-01",
+        "status": "hoanthanh",
+        "tongtien": 153500
+      },
+      {
+        "madonhang": "TG-AA65825",
+        "ngaygiao": "2026-10-04",
+        "status": "dagiao",
+        "tongtien": 212000
+      },
+      {
+        "madonhang": "TG-AA65841",
+        "ngaygiao": "2026-10-02",
+        "status": "danhan",
+        "tongtien": 57600
+      },
+      {
+        "madonhang": "TG-AA66148",
+        "ngaygiao": "2026-10-04",
+        "status": "danhan",
+        "tongtien": 418700
+      }
+    ]
+  },
+  {
+    "makh": "TG-KS01447",
+    "tenkh": "GHIỀN QUÁN (Tân Định)",
+    "totalOrders": 4,
+    "orders": [
+      {
+        "madonhang": "TG-AA65693",
+        "ngaygiao": "2026-10-01",
+        "status": "danhan",
+        "tongtien": 241100
+      },
+      {
+        "madonhang": "TG-AA65836",
+        "ngaygiao": "2026-10-02",
+        "status": "danhan",
+        "tongtien": 286260
+      },
+      {
+        "madonhang": "TG-AA66046",
+        "ngaygiao": "2026-10-03",
+        "status": "danhan",
+        "tongtien": 214500
+      },
+      {
+        "madonhang": "TG-AA66201",
+        "ngaygiao": "2026-10-04",
+        "status": "dagiao",
+        "tongtien": 141200
+      }
+    ]
+  },
+  {
+    "makh": "TG-KS01448",
+    "tenkh": "NIUNIU",
+    "totalOrders": 2,
+    "orders": [
+      {
+        "madonhang": "TG-AA65688",
+        "ngaygiao": "2026-10-01",
+        "status": "danhan",
+        "tongtien": 938100
+      },
+      {
+        "madonhang": "TG-AA66050",
+        "ngaygiao": "2026-10-03",
+        "status": "danhan",
+        "tongtien": 1034700
+      }
+    ]
+  }
+]
