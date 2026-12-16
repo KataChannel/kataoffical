@@ -54,6 +54,20 @@ export declare class AppService {
     }>;
     getDefaultPrintCompanyProfiles(): {
         company1: {
+            labelHtx: string;
+            labelOffice: string;
+            labelKho1: string;
+            labelKho2: string;
+            documentTitle: string;
+            documentSubtitle: string;
+            documentContentLabel: string;
+            documentContent: string;
+            signer1Title: string;
+            signer1Note: string;
+            signer2Title: string;
+            signer2Note: string;
+            signer3Title: string;
+            signer3Note: string;
             code: string;
             companyName: string;
             subName: string;
@@ -67,6 +81,20 @@ export declare class AppService {
             qrUrl: string;
         };
         company2: {
+            labelHtx: string;
+            labelOffice: string;
+            labelKho1: string;
+            labelKho2: string;
+            documentTitle: string;
+            documentSubtitle: string;
+            documentContentLabel: string;
+            documentContent: string;
+            signer1Title: string;
+            signer1Note: string;
+            signer2Title: string;
+            signer2Note: string;
+            signer3Title: string;
+            signer3Note: string;
             code: string;
             companyName: string;
             subName: string;

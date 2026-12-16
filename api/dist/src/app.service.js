@@ -220,6 +220,22 @@ let AppService = class AppService {
         return updated;
     }
     getDefaultPrintCompanyProfiles() {
+        const commonTemplate = {
+            labelHtx: 'Kho Tây Ninh',
+            labelOffice: 'Văn Phòng',
+            labelKho1: 'Kho HCM',
+            labelKho2: 'Kho Đà Lạt',
+            documentTitle: 'BIÊN BẢN GIAO HÀNG VÀ XÁC NHẬN CÔNG NỢ NGÀY',
+            documentSubtitle: 'TÀI KHOẢN 131- PHẢI THU KHÁCH HÀNG',
+            documentContentLabel: 'Nội dung:',
+            documentContent: 'Hai bên cùng thống nhất lập biên bản ghi nhận việc giao hàng và xác nhận số dư công nợ phát sinh trên',
+            signer1Title: 'NGƯỜI GIAO HÀNG',
+            signer1Note: '',
+            signer2Title: 'ĐẠI DIỆN BÊN NHẬN',
+            signer2Note: '(Xác nhận SL và chụp hình gửi lên nhóm)',
+            signer3Title: 'ĐẠI DIỆN BÊN GIAO',
+            signer3Note: '',
+        };
         return {
             company1: {
                 code: 'TNHH',
@@ -232,7 +248,8 @@ let AppService = class AppService {
                 hotline: '0868614214 – 0902458081',
                 website: 'http://rausachtrangia.com',
                 logoUrl: '/images/logo-dark.svg',
-                qrUrl: '/images/qrcodedonhang.svg'
+                qrUrl: '/images/qrcodedonhang.svg',
+                ...commonTemplate,
             },
             company2: {
                 code: 'COPHAN',
@@ -245,7 +262,8 @@ let AppService = class AppService {
                 hotline: '0868614214 – 0902458081',
                 website: 'http://rausachtrangia.com',
                 logoUrl: '/images/logo-dark.svg',
-                qrUrl: '/images/qr-congty2.jpg'
+                qrUrl: '/images/qr-congty2.jpg',
+                ...commonTemplate,
             }
         };
     }
